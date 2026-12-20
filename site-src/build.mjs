@@ -20,7 +20,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const strip = (s) => fill(s).replace(/<[^>]+>/g, '');
 const json = (o) => JSON.stringify(o, null, 1).replace(/</g, '\\u003c');
 // Only our own files and the booking API; no outside scripts can run on the site.
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://freshfadez-api.onrender.com http://localhost:3000; manifest-src 'self'; form-action 'none'; base-uri 'none'";
+const CSP = "default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://freshfadez-api.onrender.com http://localhost:3000 https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; form-action 'none'; base-uri 'none'";
 const MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Fresh Fadez, ${C.street}, ${C.postcode} ${C.city}`)}`;
 
 const ICONS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -220,6 +220,7 @@ ${body}
 ${footer(lang, base)}
 <script type="application/json" id="ff-data">${json({ lang, base, services: C.services, t: runtime }).replace(/\n\s*/g, '')}</script>
 <script src="${base}js/site.js" defer></script>
+<script src="${base}js/track.js" defer></script>
 <!-- chat-demo (hidden; uncomment to show): <script src="${base}chat-demo.js" defer></script> -->
 </body>
 </html>
