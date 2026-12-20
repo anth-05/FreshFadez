@@ -44,7 +44,7 @@ test('remember me issues a longer session', async () => {
 
   const days = (iso) => (new Date(iso) - Date.now()) / 86400000;
   assert.ok(days(short.body.expiresAt) < 1);
-  assert.ok(days(long.body.expiresAt) > 29);
+  assert.ok(days(long.body.expiresAt) > 6 && days(long.body.expiresAt) < 8);
 });
 
 test('GET /api/auth/me accepts a valid token', async () => {

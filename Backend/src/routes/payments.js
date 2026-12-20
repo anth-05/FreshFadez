@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import Booking from '../models/Booking.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import { ApiError } from '../middleware/errors.js';
-import { bookingFee, paymentsEnabled, syncPayment } from '../lib/mollie.js';
+import { bookingFee, openCheckoutUrl, paymentsEnabled, syncPayment } from '../lib/mollie.js';
 
 const router = Router();
 
@@ -42,7 +42,11 @@ router.get(
     if (['open', 'pending', 'authorized'].includes(booking.payment.status) && paymentsEnabled()) {
       booking = await syncPayment(booking.payment.molliePaymentId);
     }
+    // Still open: let the customer pick up the payment where they left it.
+    const waiting = booking.status === 'confirmed' && booking.payment.status === 'open' && paymentsEnabled();
+    const checkoutUrl = waiting ? await openCheckoutUrl(booking.payment.molliePaymentId).catch(() => undefined) : undefined;
     res.json({
+      ...(checkoutUrl && { checkoutUrl }),
       status: booking.status,
       paymentStatus: booking.payment.status,
       fee: booking.payment.amount,

@@ -42,6 +42,9 @@ export async function createBooking({ customer, serviceSlugs, date, time, maxDay
   if (!Array.isArray(serviceSlugs) || serviceSlugs.length === 0) {
     throw new ApiError(400, 'Select at least one service');
   }
+  if (serviceSlugs.length > 10 || serviceSlugs.some((s) => typeof s !== 'string')) {
+    throw new ApiError(400, 'One or more selected services are invalid');
+  }
   const services = await Service.find({ slug: { $in: serviceSlugs }, active: true }).lean();
   if (services.length !== serviceSlugs.length) {
     throw new ApiError(400, 'One or more selected services are invalid');

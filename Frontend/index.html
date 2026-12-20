@@ -1,1778 +1,309 @@
 <!DOCTYPE html>
+<!-- Built by site-src/build.mjs. Edit the files in site-src/, not this one. -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Barbershop in Lelystad | Fresh Fadez</title>
-<meta name="description" content="Fresh Fadez is een barbershop in Lelystad (De Waag 8) voor knipbeurten, skin fades en baardtrims. Bekijk de prijzen en boek direct online je afspraak.">
-<link rel="canonical" href="https://freshfadezstudios.nl/">
+<title>Kapper Lelystad voor fades en baard | Fresh Fadez</title>
+<meta name="description" content="Kapper in Lelystad voor taper fades, skin fades en baard. Barbershop Fresh Fadez, De Waag 8. Knippen met baard € 25. Boek direct online.">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://freshfadez-api.onrender.com http://localhost:3000; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#121417">
-<link rel="icon" type="image/png" sizes="512x512" href="./images/ff-icon.png">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32.png">
 <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
-<link rel="preload" as="image" href="./images/hero-redesign.jpg" fetchpriority="high">
-
+<link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://freshfadezstudios.nl/">
+<link rel="alternate" hreflang="nl" href="https://freshfadezstudios.nl/">
+<link rel="alternate" hreflang="en" href="https://freshfadezstudios.nl/en/">
+<link rel="alternate" hreflang="x-default" href="https://freshfadezstudios.nl/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fresh Fadez">
-<meta property="og:title" content="Barbershop in Lelystad | Fresh Fadez">
-<meta property="og:description" content="Knipbeurten, skin fades en baardtrims in Lelystad. Kies je dienst en boek direct online.">
+<meta property="og:title" content="Kapper Lelystad voor fades en baard | Fresh Fadez">
+<meta property="og:description" content="Knippen, skin fades en baard aan De Waag 8 in Lelystad. Bekijk de prijzen en boek direct online.">
 <meta property="og:url" content="https://freshfadezstudios.nl/">
 <meta property="og:image" content="https://freshfadezstudios.nl/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Barber aan het werk bij Fresh Fadez in Lelystad">
+<meta property="og:image:alt" content="De barber van Fresh Fadez knipt een klant met de tondeuse">
 <meta property="og:locale" content="nl_NL">
-<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Barbershop in Lelystad | Fresh Fadez">
-<meta name="twitter:description" content="Knipbeurten, skin fades en baardtrims in Lelystad. Kies je dienst en boek direct online.">
-<meta name="twitter:image" content="https://freshfadezstudios.nl/images/og-image.jpg">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HairSalon",
-  "@id": "https://freshfadezstudios.nl/#business",
-  "name": "Fresh Fadez",
-  "description": "Barbershop in Lelystad voor knipbeurten, skin fades en baardtrims. Alleen op afspraak, online te boeken.",
-  "url": "https://freshfadezstudios.nl/",
-  "image": "https://freshfadezstudios.nl/images/og-image.jpg",
-  "logo": "https://freshfadezstudios.nl/images/ff-logo-dark.png",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "De Waag 8",
-    "postalCode": "8232 DG",
-    "addressLocality": "Lelystad",
-    "addressRegion": "Flevoland",
-    "addressCountry": "NL"
+<link rel="stylesheet" href="./css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "HairSalon",
+ "@id": "https://freshfadezstudios.nl/#business",
+ "name": "Fresh Fadez",
+ "description": "Kapper in Lelystad voor taper fades, skin fades en baard. Barbershop Fresh Fadez, De Waag 8. Knippen met baard € 25. Boek direct online.",
+ "url": "https://freshfadezstudios.nl/",
+ "image": "https://freshfadezstudios.nl/images/og-image.jpg",
+ "logo": "https://freshfadezstudios.nl/images/ff-logo-dark.png",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "De Waag 8",
+  "postalCode": "8232 DG",
+  "addressLocality": "Lelystad",
+  "addressRegion": "Flevoland",
+  "addressCountry": "NL"
+ },
+ "hasMap": "https://www.google.com/maps/search/?api=1&query=Fresh%20Fadez%2C%20De%20Waag%208%2C%208232%20DG%20Lelystad",
+ "telephone": "+31686386417",
+ "email": "barbersaph@hotmail.com",
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday"
+   ],
+   "opens": "11:00",
+   "closes": "21:00"
   },
-  "hasMap": "https://www.google.com/maps/search/?api=1&query=De+Waag+8%2C+8232+DG+Lelystad",
-  "telephone": "+31686386417",
-  "email": "barbersaph@hotmail.com",
-  "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "11:00", "closes": "21:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "11:00", "closes": "20:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00" }
-  ],
-  "currenciesAccepted": "EUR",
-  "knowsLanguage": ["nl", "en"],
-  "makesOffer": [
-    { "@type": "Offer", "price": "25.00", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Knippen (inclusief baard)" } },
-    { "@type": "Offer", "price": "12.50", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Contour (alleen)" } },
-    { "@type": "Offer", "price": "12.50", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Baard trimmen" } },
-    { "@type": "Offer", "price": "20.00", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Knipbeurt kinderen (tot 11 jaar)" } }
-  ]
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
-<style>
-/* Layout: full-bleed photo hero, then alternating light/dark marketing sections in a 1200px column. Booking opens as a popup. */
-:root{
-  --ink:#121417;
-  --ink-2:#1E2226;
-  --paper:#F2F3F1;
-  --line:#D4D8DB;
-  --muted:#5B6168;
-  --muted-2:#7A8087;
-  --mist:#C4C9CE;
-  --ice:#D7D9DB;
-  --ice-ink:#121417;
-  --link:#5B6168;
-  --white:#FFFFFF;
-  --danger:#F2A399;
-  --font:'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  color-scheme: light;
-}
-*{box-sizing:border-box}
-:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.56,.64,1)}
-section[id],header[id]{scroll-margin-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:var(--link)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:6px}
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding-inline:24px}
-h1,h2,h3{text-wrap:balance;margin:0}
-.h2{font-size:clamp(34px,4vw,44px);line-height:1.05;font-weight:650;font-stretch:114%;letter-spacing:-0.02em}
-.lede{font-size:17px;line-height:1.65;color:var(--muted);max-width:44ch;text-wrap:pretty}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;font:600 16px/1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms var(--ease-out)}
-@media (hover:hover) and (pointer:fine){
-  a:hover{color:var(--ink)}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
-  .btn-white:hover{background:#E6EAED;color:var(--ink)}
-  .btn-ice:hover{background:#C7CACD;color:var(--ice-ink)}
-  .brand:hover{color:var(--white)}
-  .nav-links a:hover{color:var(--ice)}
-  .nav-cta:hover{background:rgba(255,255,255,.1);color:var(--white)}
-  .svc-tab:hover{color:var(--ink)}
-  .powered a:hover,.footer-links a:hover{color:var(--ink)}
-  .book-link:hover{color:var(--ice)}
-}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button,.btn,.nav-cta,.svc-tab,.menu-btn,.to-top{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-
-/* Mobile menu */
-.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--white);cursor:pointer;border-radius:12px}
-.menu-btn .bar{display:block;width:20px;height:1.5px;background:currentColor;border-radius:2px;transition:transform 250ms var(--ease-out)}
-.menu-btn .bars{display:flex;flex-direction:column;gap:6px}
-.menu-btn[aria-expanded="true"] .bar:first-child{transform:translateY(3.75px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] .bar:last-child{transform:translateY(-3.75px) rotate(-45deg)}
-.menu-sheet{background:rgba(18,20,23,.94);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:8px 24px 28px;animation:sheetIn 280ms var(--ease-out);transform-origin:top center}
-.menu-sheet a{display:block;padding:14px 0;color:var(--white);text-decoration:none;font-size:28px;font-weight:600;font-stretch:112%;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.1)}
-.menu-sheet a:last-child{border-bottom:0}
-.menu-sheet .btn{margin-top:20px;width:100%;font-size:16px;letter-spacing:0;padding:0}
-@keyframes sheetIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
-.topbar.open{background:rgba(18,20,23,.94)}
-
-/* Back to top */
-.to-top{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:45;width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(18,20,23,.78);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(12px) scale(.9);transition:opacity .4s var(--ease-out),transform .45s var(--spring),visibility 0s linear .4s,background-color .2s}
-.to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease-out),transform .45s var(--spring),visibility 0s,background-color .2s}
-.to-top:active{transform:scale(.92)}
-@media (hover:hover) and (pointer:fine){.to-top:hover{background:rgba(18,20,23,.92)}}
-@media (max-width:760px){.to-top{right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}
-@media (prefers-reduced-motion: reduce){.to-top,.to-top.show{transition:none}}
-
-/* Mobile sticky booking bar */
-.mobile-cta{display:none}
-@media (max-width:760px){
-  .mobile-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(242,243,241,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(18,20,23,.08);transform:translateY(100%);transition:transform 400ms var(--ease-drawer)}
-  .mobile-cta.show{transform:none}
-  .mobile-cta .btn{width:100%;background:var(--ink);color:var(--white)}
-}
-.btn:active,.nav-cta:active,.menu-btn:active{transform:scale(.97);transition-duration:100ms}
-.svc-tab:active span:first-child{transform:scale(.98)}
-.svc-tab span:first-child{display:inline-block;transition:transform 160ms var(--ease-out)}
-
-/* Frosted top bar */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background-color 250ms ease,box-shadow 250ms ease}
-.topbar .nav{transition:transform 250ms var(--ease-out),padding-block 250ms var(--ease-out)}
-.topbar.scrolled{background:rgba(18,20,23,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
-.topbar.scrolled{margin-top:0}
-.topbar .mark{transition:transform 250ms var(--ease-out);transform-origin:left center}
-.topbar.scrolled .mark{transform:scale(.86)}
-
-@media (prefers-reduced-transparency: reduce){
-  .topbar.scrolled,.menu-sheet,.to-top,.bk-panel{background:#16191C;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .mobile-cta{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
-}
-@media (prefers-contrast: more){.bk-panel{background:#16191C;border-color:rgba(255,255,255,.6)}}
-
-/* Scroll reveal (only applied by script to content below the first screen) */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out);transition-delay:var(--d,0ms)}
-.reveal.in{opacity:1;transform:none}
-
-/* Service switch */
-@keyframes svcIn{from{opacity:.4;filter:blur(3px);transform:translateY(4px)}to{opacity:1;filter:none;transform:none}}
-.svc-anim{animation:svcIn 260ms var(--ease-out)}
-
-@keyframes riseIn{from{opacity:.001;transform:translateY(18px)}to{opacity:1;transform:none}}
-.book-copy > *{animation:riseIn 800ms var(--ease-out) both}
-.book-copy > *:nth-child(2){animation-delay:.08s}
-.book-copy > *:nth-child(3){animation-delay:.16s}
-.book-copy > *:nth-child(4){animation-delay:.24s}
-@media (prefers-reduced-motion: reduce){
-  .book-copy > *,.svc-anim,.svc-blob.squish{animation:none}
-  .svc-indicator.ready{transition:none}
-  .reveal{transform:none;transition:opacity 300ms ease}
-  .menu-sheet{animation:none}
-  .btn,.nav-cta,.topbar,.topbar .nav{transition:none}
-  .bk-check-badge,.bk-panel,.bk-step,.bk-overlay{animation:none!important;transition:none!important}
-}
-.btn-white{background:var(--white);color:var(--ink)}
-.btn-ice{background:var(--ice);color:var(--ice-ink)}
-.mark{display:block;flex:0 0 auto}
-
-/* NAV */
-.nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:18px}
-.topbar.scrolled .nav{padding-block:14px}
-.brand{display:flex;align-items:center;gap:14px;color:var(--white);text-decoration:none;line-height:1}
-.brand-words{display:flex;flex-direction:column;gap:6px}
-.brand-name{font-size:18px;font-weight:700;font-stretch:112%;letter-spacing:.02em}
-.nav-links{display:flex;gap:36px;font-size:15px}
-.nav-links a{color:var(--white);text-decoration:none}
-.nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.5);color:var(--white);background:none;font-family:var(--font);text-decoration:none;font-size:15px;font-weight:500;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease}
-
-/* HERO (homepage) */
-.book-hero{position:relative;display:flex;align-items:flex-end;min-height:min(100svh,880px);overflow:hidden;background:var(--ink);color:var(--white)}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
-.book-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,20,23,.55) 0,rgba(18,20,23,0) 28%),linear-gradient(90deg,rgba(18,20,23,.88) 0,rgba(18,20,23,.5) 42%,rgba(18,20,23,0) 72%)}
-.book-hero-inner{position:relative;z-index:1;padding-block:clamp(112px,20vh,160px) clamp(48px,9vh,88px)}
-.book-copy{max-width:520px;min-width:0}
-.kicker{display:block;margin:0 0 20px;font-size:16px;line-height:1.5;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--mist)}
-.book-hero h1{margin:0;font-size:clamp(38px,5vw,64px);line-height:1.03;font-weight:650;font-stretch:116%;letter-spacing:-.025em}
-.book-lede{margin:24px 0 0;max-width:40ch;font-size:17px;line-height:1.6;color:#DDE1E4}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:36px}
-.book-link{display:inline-block;color:var(--white);font-size:15px;font-weight:500;text-underline-offset:6px;text-decoration:underline}
-/* A bigger touch area for the text link without moving it. */
-@media (pointer:coarse){.book-link{padding-block:11px;margin-block:-11px}}
-
-/* TICKER */
-.ticker{background:var(--ice);color:var(--ice-ink);overflow:hidden;padding-block:9px}
-.ticker-track{display:flex;width:max-content;animation:marquee 28s linear infinite;will-change:transform}
-.ticker-item{display:inline-flex;align-items:center;gap:20px;padding-right:20px;white-space:nowrap;font-size:16px;font-weight:600;font-stretch:116%;letter-spacing:-.01em}
-.ticker-item svg{width:16px;height:16px}
-@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@media (prefers-reduced-motion: reduce){.ticker-track{animation:none}}
-
-/* SERVICES */
-.services{display:flex;flex-wrap:wrap;align-items:center;gap:64px;padding-block:96px}
-.svc-left{flex:999 1 420px;min-width:0}
-.svc-left .lede{margin:18px 0 40px}
-.svc-tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.svc-tab{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:18px 0;background:none;border:0;border-bottom:1px solid var(--line);font-family:var(--font);text-align:left;cursor:pointer;font-size:clamp(28px,3.4vw,42px);font-weight:600;font-stretch:114%;letter-spacing:-.02em;color:var(--muted-2);transition:color 160ms ease}
-.svc-tab[aria-selected="true"]{color:var(--ink)}
-.svc-tabs{position:relative}
-.svc-indicator{display:none}
-.svc-time{font-size:15px;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--muted)}
-.svc-card{flex:1 1 340px;max-width:400px;min-width:0;background:var(--ink);color:var(--white);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
-.svc-card{align-self:stretch}
-/* Without a photo the card reads like a price card on the shop wall: name, what it is, price and time. */
-.svc-body{flex:1;padding:30px;display:flex;flex-direction:column;gap:22px}
-.svc-mark{opacity:.55}
-.svc-intro{margin-top:auto}
-.svc-intro h3{font-size:clamp(30px,2.6vw,36px);line-height:1.08;font-weight:650;font-stretch:114%;letter-spacing:-.02em;text-wrap:balance}
-.svc-desc{margin:12px 0 0;max-width:36ch;font-size:16px;line-height:1.6;color:var(--mist)}
-.svc-spec{margin:0;border-top:1px solid rgba(255,255,255,.14)}
-.svc-spec div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
-.svc-spec dt{font-size:15px;color:var(--mist)}
-.svc-spec dd{margin:0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
-.svc-body > .btn{width:100%;min-height:52px;padding:0 24px}
-
-/* ABOUT */
-.about{background:var(--ink);color:var(--white)}
-.about-inner{display:flex;flex-wrap:wrap;align-items:center;gap:72px;padding-block:96px}
-.about-img{flex:1 1 280px;max-width:360px;min-width:0;width:100%;height:auto;aspect-ratio:975/1039;object-fit:cover;border-radius:20px}
-.about-copy{flex:999 1 420px;min-width:0;max-width:560px}
-.about-copy .eyebrow{margin:0 0 16px;font-size:16px;color:var(--ice)}
-.about-copy p.body{margin:20px 0 0;font-size:17px;line-height:1.7;color:var(--mist);max-width:62ch}
-.about-sign{margin:32px 0 0;font-size:18px;font-weight:600;font-stretch:110%}
-.about-copy .text-link{display:inline-block;margin-top:28px;padding:0;border:0;background:none;color:var(--ice);font:500 16px/1.5 var(--font);text-decoration:underline;text-underline-offset:6px;cursor:pointer}
-
-/* TEAM */
-.team{padding-bottom:96px}
-.team-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px 72px}
-.team-head{flex:1 1 300px;max-width:420px}
-.team-head .lede{margin:16px 0 0}
-.team-people{flex:999 1 520px;max-width:640px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
-.person{min-width:0}
-/* Until a photo is added (or if it fails to load) the frame shows the logo instead of a broken image. */
-.person-photo{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--ink);display:flex;align-items:center;justify-content:center}
-.person-photo .mark{width:56px;height:auto;opacity:.22}
-.person-photo img:not(.mark){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.person-name{margin:18px 0 0;font-size:24px;line-height:1.2;font-weight:650;font-stretch:112%;letter-spacing:-.01em}
-.person-role{margin:4px 0 0;font-size:16px;color:var(--muted)}
-.person-link{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:44px;margin-top:6px;color:var(--ink);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:6px}
-.person-link svg{width:16px;height:16px;flex:none}
-/* A booking link that hasn't been filled in yet stays visible but can't be clicked. */
-.person-link:not([href^="http"]){opacity:.4;pointer-events:none}
-@media (max-width:760px){
-  .team{padding-bottom:64px}
-  .team-people{gap:16px}
-  .person-name{font-size:19px}
-  .person-role{font-size:15px}
-  .person-link{gap:6px;font-size:15px;line-height:1.3}
-}
-
-/* WORK */
-.work{padding-block:96px}
-.work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
-.work-head .lede{margin:16px 0 0}
-.work-head a{font-size:16px;font-weight:500;text-underline-offset:6px}
-.gallery{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
-.gallery .shot{margin:0;display:flex;justify-content:center}
-.gallery .shot img{display:block;width:100%;max-width:240px;height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;object-position:50% var(--y,50%);background:var(--line);outline:1px solid rgba(18,20,23,.08);outline-offset:-1px}
-
-/* VISIT */
-.visit{padding-bottom:96px}
-.visit-card{position:relative;overflow:hidden;background:var(--ink);color:var(--white);border-radius:28px;padding:64px 56px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;justify-content:space-between}
-.visit-card .watermark{position:absolute;right:-60px;bottom:-70px;opacity:.05;pointer-events:none;width:420px;height:auto}
-.visit-copy{position:relative;flex:1 1 340px;max-width:440px;min-width:0}
-.visit-copy p{margin:18px 0 32px;font-size:17px;line-height:1.6;color:var(--mist)}
-.facts{position:relative;flex:1 1 360px;max-width:460px;min-width:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.facts dt{font-size:14px;color:var(--ice);margin-bottom:10px}
-.facts dd{margin:0;font-size:16px;line-height:1.6;user-select:text;overflow-wrap:anywhere}
-.facts dd a{color:var(--white);text-underline-offset:4px}
-@media (hover:hover) and (pointer:fine){.facts dd a:hover{color:var(--ice)}}
-
-/* POLICY */
-.policy{display:flex;flex-wrap:wrap;align-items:flex-start;gap:48px 72px;padding-bottom:96px}
-.policy-head{flex:1 1 340px;max-width:440px;min-width:0;position:sticky;top:104px}
-.policy-head .lede{margin:18px 0 0}
-.pol-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px}
-.pol-fact{display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:20px;background:var(--ink);color:var(--white)}
-.pol-fact svg{color:var(--ice);margin-bottom:10px}
-.pol-fact strong{font-size:30px;line-height:1;font-weight:650;font-stretch:116%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.pol-fact span{font-size:14px;line-height:1.45;color:var(--mist)}
-.policy-body{flex:999 1 480px;min-width:0}
-.pol-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.pol-item{border-bottom:1px solid var(--line)}
-.pol-h{margin:0;font:inherit}
-.pol-q{display:flex;align-items:center;gap:20px;width:100%;padding:24px 0;background:none;border:0;font-family:var(--font);text-align:left;color:var(--ink);cursor:pointer}
-.pol-num{flex:none;width:28px;font-size:15px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.pol-title{flex:1;min-width:0;font-size:clamp(20px,2.2vw,26px);line-height:1.2;font-weight:600;font-stretch:112%;letter-spacing:-.015em;color:var(--muted);transition:color 200ms ease}
-.pol-q[aria-expanded="true"] .pol-title{color:var(--ink)}
-.pol-icon{position:relative;flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);transition:background-color 250ms var(--ease-out),border-color 250ms var(--ease-out),transform 350ms var(--ease-out)}
-.pol-icon::before,.pol-icon::after{content:"";position:absolute;top:50%;left:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;border-radius:2px;background:var(--ink);transition:transform 350ms var(--ease-out),background-color 250ms ease}
-.pol-icon::after{transform:rotate(90deg)}
-.pol-q[aria-expanded="true"] .pol-icon{background:var(--ink);border-color:var(--ink);transform:rotate(180deg)}
-.pol-q[aria-expanded="true"] .pol-icon::before,.pol-q[aria-expanded="true"] .pol-icon::after{background:var(--white)}
-.pol-q[aria-expanded="true"] .pol-icon::after{transform:rotate(0)}
-@media (hover:hover) and (pointer:fine){
-  .pol-q:hover .pol-title{color:var(--ink)}
-  .pol-q:hover .pol-icon{border-color:var(--ink)}
-}
-.pol-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 380ms var(--ease-out)}
-.pol-a.open{grid-template-rows:1fr}
-.pol-a-inner{overflow:hidden;min-height:0;padding-left:48px}
-.pol-a-inner p{margin:0 0 12px;max-width:60ch;font-size:16px;line-height:1.65;color:var(--muted)}
-.pol-a-inner p:last-child{margin-bottom:28px}
-.policy-thanks{margin:28px 0 0;max-width:60ch;font-size:15px;line-height:1.65;color:var(--muted)}
-@media (max-width:760px){
-  .policy{padding-bottom:64px;gap:32px}
-  .policy-head{position:static;max-width:none}
-  .pol-facts{margin-top:28px}
-  .pol-fact{padding:18px 16px 16px}
-  .pol-fact strong{font-size:26px}
-  .pol-q{gap:14px;padding:20px 0}
-  .pol-num{width:24px;font-size:14px}
-  .pol-title{font-size:18px}
-  .pol-icon{width:36px;height:36px}
-  .pol-a-inner{padding-left:38px}
-  .pol-a-inner p{font-size:15.5px}
-}
-@media (prefers-reduced-motion: reduce){.pol-a,.pol-icon,.pol-icon::before,.pol-icon::after{transition:none}}
-
-/* FOOTER */
-.footer{border-top:1px solid var(--line)}
-.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-block:32px calc(96px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}
-.footer-brand{display:flex;align-items:center;gap:16px}
-.footer-brand .bw{display:flex;flex-direction:column;gap:5px;line-height:1}
-.footer-brand .bn{color:var(--ink);font-size:15px;font-weight:700;font-stretch:112%;letter-spacing:.02em}
-.footer-links{display:flex;flex-wrap:wrap;gap:28px}
-.footer-links a{color:var(--muted)}
-.footer-links .footer-barber{display:inline-flex;align-items:center;gap:6px;padding-left:28px;border-left:1px solid var(--line)}
-.powered{margin:0;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.powered a{color:var(--ink);font-weight:600;text-underline-offset:4px;display:inline-flex;align-items:center;gap:6px}
-.powered img{width:16px;height:16px;object-fit:contain}
-
-/* LANGUAGE TOGGLE */
-.lang-toggle{position:relative}
-.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:transparent;color:var(--white);font:600 13px/1 var(--font);letter-spacing:.04em;cursor:pointer}
-.lang-menu{position:absolute;right:0;top:calc(100% + 8px);width:150px;border-radius:12px;background:rgba(18,20,23,.96);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:hidden;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
-.lang-opt{display:block;width:100%;text-align:left;padding:10px 14px;background:none;border:0;color:var(--white);font:500 14px/1 var(--font);cursor:pointer}
-.lang-opt:hover{background:rgba(255,255,255,.08)}
-.lang-opt[aria-pressed="true"]{color:var(--ice)}
-.menu-sheet .lang-row{display:flex;gap:10px;padding:16px 0 4px}
-.menu-sheet .lang-row button{flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:none;color:var(--white);font:600 14px/1 var(--font);cursor:pointer}
-.menu-sheet .lang-row button[aria-pressed="true"]{border-color:var(--ice);color:var(--ice)}
-
-@media (max-width: 760px){
-  .wrap{padding-inline:20px}
-  .nav-links{display:none}
-  .menu-btn{display:inline-flex}
-  .nav{padding-block:16px}
-  .topbar .mark{width:40px;height:29px}
-  .book-hero{min-height:88svh}
-  .hero-img{object-position:68% 30%}
-  .book-hero::after{background:linear-gradient(180deg,rgba(18,20,23,.5) 0,rgba(18,20,23,.1) 30%,rgba(18,20,23,.55) 55%,rgba(18,20,23,.94) 100%)}
-  .book-hero-inner{padding-block:120px 40px}
-  .book-hero h1{font-size:clamp(32px,10vw,44px)}
-  .book-lede{font-size:16px}
-  .hero-actions .btn{width:100%}
-  .ticker{padding-block:7px}
-  .ticker-item{font-size:13px;gap:16px;padding-right:16px}
-  .ticker-item svg{width:13px;height:13px}
-  .services{padding-block:64px;gap:40px}
-  .services{gap:20px}
-  .svc-left .lede{margin:14px 0 24px}
-  .svc-tabs{flex-direction:row;border-top:0;background:#E3E6E4;border-radius:14px;padding:4px;gap:4px}
-  .svc-tab{flex:1 1 0;justify-content:center;min-height:44px;padding:0 8px;border:0;border-radius:10px;font-size:15px;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--muted);transition:color .25s var(--ease-out),background-color .3s var(--ease-out),box-shadow .3s var(--ease-out)}
-  .svc-tab{position:relative;z-index:1;background:transparent}
-  .svc-tab[aria-selected="true"]{color:var(--ink)}
-  .svc-indicator{display:block;position:absolute;top:4px;bottom:4px;left:0;width:0;z-index:0;pointer-events:none}
-  .svc-indicator.ready{transition:transform 420ms cubic-bezier(.34,1.35,.5,1),width 420ms cubic-bezier(.34,1.35,.5,1)}
-  .svc-blob{display:block;width:100%;height:100%;border-radius:10px;background:var(--white);box-shadow:0 1px 3px rgba(18,20,23,.14),0 6px 14px -8px rgba(18,20,23,.3)}
-  .svc-blob.squish{animation:blobSquish 420ms var(--ease-out)}
-  @keyframes blobSquish{0%{transform:none}35%{transform:scale(1.06,.9)}70%{transform:scale(.99,1.02)}100%{transform:none}}
-  .svc-tab span.svc-time{display:none}
-  .svc-body{padding:24px;gap:22px}
-  .svc-intro h3{font-size:28px}
-  .svc-card{max-width:none;flex-basis:100%}
-  .about-inner{padding-block:64px;gap:36px}
-  .about-img{max-width:280px}
-  .work{padding-block:64px}
-  .work-head{align-items:flex-start}
-  .gallery{margin-top:32px;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
-  .visit{padding-bottom:64px}
-  .visit-card{padding:40px 22px;border-radius:22px;gap:36px}
-  .visit-card .watermark{width:260px;right:-50px;bottom:-40px}
-  .visit-copy .btn{width:100%}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-  .footer-inner{flex-direction:column;align-items:flex-start;gap:16px;padding-block:28px calc(96px + env(safe-area-inset-bottom,0px))}
-}
-@media (max-width: 480px){
-  .nav-cta{display:none}
-}
-@media (max-width: 380px){
-  .facts{grid-template-columns:1fr}
-  .topbar .lang-toggle{display:none}
-}
-
-/* ============ BOOKING POPUP ============ */
-.bk-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,9,11,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity 260ms var(--ease-out),visibility 0s linear 260ms}
-.bk-overlay.open{opacity:1;visibility:visible;transition:opacity 260ms var(--ease-out),visibility 0s}
-.bk-panel{width:100%;max-width:480px;max-height:min(720px,calc(100svh - 48px));overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:#16191C;color:var(--white);border:1px solid rgba(255,255,255,.12);border-radius:24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);transform:translateY(16px) scale(.97);transition:transform 320ms var(--ease-out)}
-.bk-overlay.open .bk-panel{transform:none}
-.bk-panel:focus{outline:none}
-.bk-panel{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
-.bk-panel::-webkit-scrollbar{width:8px}
-.bk-panel::-webkit-scrollbar-track{background:transparent}
-.bk-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:999px}
-.bk-panel::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.32)}
-.bk-panel button:focus-visible,.bk-panel input:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
-
-.bk-progress{display:flex;align-items:center;justify-content:center;gap:8px;padding-top:16px}
-.bk-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.22);transition:background-color .25s ease,width .25s ease}
-.bk-dot.active{background:var(--ice);width:18px}
-.bk-dot.done{background:rgba(255,255,255,.35)}
-
-.bk-step{display:none}
-.bk-step.show{display:block}
-.bk-step.show.in{animation:bkStepIn .28s var(--ease-out)}
-@keyframes bkStepIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-.bk-step.step4{display:none;flex-direction:column;align-items:center;text-align:center;padding:64px 32px 48px;position:relative;overflow:hidden}
-.bk-step.step4.show{display:flex}
-
-.bk-head{display:flex;align-items:center;justify-content:center;position:relative;padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
-.bk-head-title{font-family:var(--font);font-size:16px;font-weight:650;font-stretch:114%;letter-spacing:.02em}
-.bk-icon-btn{position:absolute;top:10px;width:32px;height:32px;border-radius:999px;border:0;background:none;color:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .15s ease,color .15s ease}
-.bk-icon-btn:hover{background:rgba(255,255,255,.1);color:var(--white)}
-.bk-icon-btn.left{left:20px}
-.bk-icon-btn.right{right:20px}
-
-.bk-service-groups{padding:0 20px}
-.bk-cat-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);margin:18px 0 10px}
-.bk-service-groups > div:first-child .bk-cat-label{margin-top:14px}
-.bk-service-row{display:flex;align-items:center;gap:14px;padding:14px 8px;margin:0 -8px;border-radius:12px;text-decoration:none;color:inherit;cursor:pointer;background:none;border:0;width:calc(100% + 16px);text-align:left;font-family:var(--font);transition:background-color .15s ease}
-.bk-service-row:hover{background:rgba(255,255,255,.05)}
-.bk-check{width:22px;height:22px;flex:none;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;color:var(--ice-ink)}
-.bk-check.on{background:var(--ice);border-color:var(--ice)}
-.bk-check.on svg{animation:bkCheckPop .35s cubic-bezier(.16,1,.3,1)}
-@keyframes bkCheckPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-.bk-svc-name{font-weight:650;font-size:14.5px}
-.bk-svc-meta{font-size:12.5px;color:var(--mist);margin-top:2px}
-.bk-svc-price{font-size:14.5px;white-space:nowrap;margin-left:auto}
-
-.bk-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-top:1px solid rgba(255,255,255,.1);position:sticky;bottom:0;background:rgba(18,20,23,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.bk-total-label{font-size:11px;color:var(--mist)}
-.bk-total-price{font-family:var(--font);font-size:18px;font-weight:650;font-stretch:112%}
-.bk-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--ice);color:var(--ice-ink);font:650 13.5px/1 var(--font);font-stretch:112%;cursor:pointer;transition:transform .15s ease,opacity .2s ease}
-.bk-cta:hover{transform:translateY(-1px)}
-.bk-cta[disabled],.bk-cta.disabled{opacity:.35;pointer-events:none}
-.bk-cta.outline{background:none;border:1px solid rgba(255,255,255,.4);color:var(--white)}
-
-.bk-info-row{display:flex;align-items:center;gap:12px;margin:18px 20px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
-.bk-info-mark{width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:var(--ice)}
-.bk-info-name{font-weight:700;font-size:14px}
-.bk-info-sub{font-size:12px;color:var(--mist)}
-
-.bk-date-row{display:flex;align-items:center;gap:4px;padding:0 12px}
-.bk-date-strip{display:flex;gap:8px;overflow-x:auto;flex:1;padding:4px 0;scrollbar-width:none}
-.bk-date-strip::-webkit-scrollbar{display:none}
-.bk-date-chip{flex:none;width:58px;padding:10px 0;border-radius:10px;text-align:center;border:1px solid rgba(255,255,255,.12);background:none;color:var(--white);font-family:var(--font);cursor:pointer;transition:transform .15s ease,background-color .15s ease,border-color .15s ease}
-.bk-date-chip:hover:not(:disabled){border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
-.bk-date-chip.on{background:var(--ice);color:var(--ice-ink);border-color:var(--ice)}
-.bk-date-chip .d1{font-size:10.5px;opacity:.75}
-.bk-date-chip .d2{font-family:var(--font);font-size:17px;font-weight:650;margin:2px 0}
-.bk-date-chip .d3{font-size:9px;opacity:.7}
-.bk-date-closed{flex:none;width:58px;padding:10px 0;border-radius:10px;text-align:center;opacity:.4;border:1px solid rgba(255,255,255,.08);background-image:repeating-linear-gradient(135deg,#000 0 6px,#17191c 6px 12px)}
-.bk-date-closed .d1{font-size:10.5px;opacity:.75}
-.bk-date-closed .d2{font-family:var(--font);font-size:17px;font-weight:650;margin:2px 0}
-.bk-date-closed .d3{font-size:9px;opacity:.7}
-.bk-date-nav{flex:none;width:32px;height:32px;border-radius:999px;border:0;background:none;color:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.bk-date-nav:hover{background:rgba(255,255,255,.1);color:var(--white)}
-.bk-date-nav:disabled{opacity:.25;pointer-events:none}
-
-.bk-time-section{padding:24px 20px 28px}
-.bk-time-label{font-size:13.5px;color:var(--mist);text-align:center;margin-bottom:14px}
-.bk-time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.bk-time-chip{padding:12px 0;text-align:center;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:none;color:var(--ice);font:650 13.5px/1 var(--font);cursor:pointer;transition:transform .12s ease,background-color .15s ease,border-color .15s ease}
-.bk-time-chip:hover:not(:disabled){border-color:var(--ice);transform:translateY(-1px)}
-.bk-time-chip.on{background:var(--ice);color:var(--ice-ink);border-color:var(--ice)}
-.bk-time-chip:disabled{color:rgba(255,255,255,.25);border-color:rgba(255,255,255,.08);opacity:.5;cursor:not-allowed}
-
-.bk-form{display:flex;flex-direction:column;gap:12px;padding:20px}
-.bk-required{text-align:right;font-size:11px;color:rgba(255,255,255,.6);padding:0 20px;margin-top:-8px}
-.bk-row{display:flex;gap:12px}
-.bk-field{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 14px;color:var(--white);font:400 14px/1.3 var(--font);caret-color:var(--ice);transition:border-color .15s ease,background-color .15s ease}
-.bk-field::placeholder{color:var(--mist)}
-.bk-field:focus{outline:none;border-color:var(--ice);background:rgba(255,255,255,.09)}
-.bk-field.invalid,.bk-field.invalid:focus{border-color:var(--danger)}
-@media (max-width:760px){.bk-field{font-size:16px}}
-.bk-summary{border-top:1px solid rgba(255,255,255,.1);padding-top:16px;margin-top:6px}
-.bk-summary-line{font-weight:700;font-size:14.5px}
-.bk-summary-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mist);margin:4px 0 12px}
-.bk-summary-item{display:flex;justify-content:space-between;font-size:13.5px;color:rgba(255,255,255,.82);padding:4px 0}
-.bk-summary-total{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px;padding-top:10px;margin-top:6px;border-top:1px solid rgba(255,255,255,.12)}
-.bk-checkline{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.78);cursor:pointer}
-.bk-checkline input{width:18px;height:18px;accent-color:var(--ice)}
-.bk-policy{font-size:13px;color:rgba(255,255,255,.78);margin-top:-2px}
-.bk-policy summary{display:inline-block;padding:4px 0;color:var(--ice);text-decoration:underline;text-underline-offset:4px;cursor:pointer;list-style:none}
-.bk-policy summary::-webkit-details-marker{display:none}
-.bk-policy .pol-list{margin-top:10px;border-top-color:rgba(255,255,255,.1)}
-.bk-policy .pol-item{border-bottom-color:rgba(255,255,255,.1);padding:12px 0}
-.bk-policy .pol-h{display:flex;gap:8px;font-size:14px;font-weight:650;font-stretch:105%;color:var(--white)}
-.bk-policy .pol-num{width:22px;font-size:12.5px;color:var(--mist)}
-.bk-policy .pol-icon{display:none}
-.bk-policy .pol-a-inner{padding-left:30px}
-.bk-policy .pol-a-inner p,.bk-policy .pol-a-inner p:last-child{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--mist)}
-.bk-error{color:var(--danger);font-size:13px;text-align:center;display:none}
-.bk-error.show{display:block}
-.bk-time-error{margin:16px 20px 0;padding:10px 12px;border-radius:12px;background:rgba(242,163,153,.1);border:1px solid rgba(242,163,153,.3)}
-
-.bk-loading{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mist);font-size:13.5px;padding:40px 0}
-.bk-spin{animation:bkSpin .8s linear infinite}
-@keyframes bkSpin{to{transform:rotate(360deg)}}
-.bk-retry{padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:none;color:var(--white);font:600 12.5px/1 var(--font);cursor:pointer}
-.bk-retry:hover{border-color:rgba(255,255,255,.4)}
-
-.bk-glow{position:absolute;top:-60px;width:220px;height:220px;border-radius:999px;background:rgba(255,255,255,.18);filter:blur(70px);pointer-events:none}
-.bk-check-badge{position:relative;width:72px;height:72px;border-radius:999px;background:var(--ice);color:var(--ice-ink);display:flex;align-items:center;justify-content:center;margin-bottom:24px;animation:bkCheckPop .35s cubic-bezier(.16,1,.3,1)}
-.bk-step4-title{position:relative;font-family:var(--font);font-size:24px;font-weight:650;font-stretch:112%;margin-bottom:28px}
-.bk-receipt{position:relative;width:100%;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:16px 0;text-align:left;margin-bottom:28px}
-.bk-receipt-line{font-weight:700;font-size:14.5px;margin-bottom:4px}
-.bk-receipt-sub{font-size:13px;color:var(--mist)}
-.bk-done-actions{position:relative;display:flex;flex-direction:column;gap:12px;width:100%}
-.bk-check-badge.wait{background:rgba(255,255,255,.1);color:var(--white)}
-.bk-check-badge.fail{background:var(--danger);color:var(--ice-ink)}
-.bk-fee{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-.bk-fee-row{display:flex;justify-content:space-between;gap:12px;font-weight:650;font-size:14px}
-.bk-fee-note{margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--mist)}
-
-@media (max-width:760px){
-  .bk-overlay{align-items:flex-end;padding:0}
-  .bk-panel{max-width:none;max-height:calc(100svh - 24px);border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(100%);transition:transform 420ms var(--ease-drawer)}
-}
-@media (max-width:480px){
-  .bk-time-grid{grid-template-columns:repeat(3,1fr)}
-}
-</style>
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Friday"
+   ],
+   "opens": "11:00",
+   "closes": "20:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Saturday"
+   ],
+   "opens": "10:00",
+   "closes": "14:00"
+  }
+ ],
+ "currenciesAccepted": "EUR",
+ "priceRange": "€12,50–€25",
+ "knowsLanguage": [
+  "nl",
+  "en"
+ ],
+ "makesOffer": [
+  {
+   "@type": "Offer",
+   "price": "25.00",
+   "priceCurrency": "EUR",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Knippen met baard",
+    "description": "Een volledige knipbeurt met baardtrim, netjes op elkaar afgestemd."
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "12.50",
+   "priceCurrency": "EUR",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Contour",
+    "description": "Alleen de lijnen strak: haarlijn, contouren en nek. Handig tussen twee knipbeurten door."
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "12.50",
+   "priceCurrency": "EUR",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Baard trimmen",
+    "description": "Scherpe lijnen en een nette afwerking die bij je gezicht past."
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "20.00",
+   "priceCurrency": "EUR",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Kids",
+    "description": "Een knipbeurt voor kinderen tot 11 jaar."
+   }
+  }
+ ]
+}</script>
+<link rel="preconnect" href="https://freshfadez-api.onrender.com" crossorigin>
 <!-- chat-demo (hidden; uncomment to show): <link rel="stylesheet" href="./chat-demo.css"> -->
 </head>
-<body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="ff-scissors" viewBox="20 2 24 32">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <path d="M25 5l12 20"/><path d="M39 5L27 25"/>
-        <circle cx="26" cy="29.5" r="3.3"/><circle cx="38" cy="29.5" r="3.3"/>
-      </g>
-    </symbol>
-    <symbol id="ff-external" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-    <symbol id="ff-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-    <symbol id="ff-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-    <symbol id="ff-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-    <symbol id="ff-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
-    <symbol id="ff-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-    <symbol id="ff-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.75" fill="none"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  </defs>
-</svg>
-
+<body id="body">
+<a class="skip" href="#main">Naar de inhoud</a>
+<noscript><p class="noscript">Online boeken werkt alleen met JavaScript. Bel voor een afspraak <a href="tel:+31686386417">06 86 38 64 17</a>.</p></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ff-scissors" viewBox="20 2 24 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M25 5l12 20"/><path d="M39 5L27 25"/><circle cx="26" cy="29.5" r="3.3"/><circle cx="38" cy="29.5" r="3.3"/></g></symbol>
+<symbol id="ff-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="ff-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="ff-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="ff-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="ff-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="ff-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="ff-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="ff-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.75" fill="none"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+</defs></svg>
 <div class="topbar" id="topbar">
-  <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="#top" aria-label="Fresh Fadez, home">
-      <img class="mark" src="./images/ff-logo-white.svg" alt="" width="46" height="34">
-      <span class="brand-words"><span class="brand-name">FRESHFADEZ</span></span>
-    </a>
-    <div class="nav-links">
-      <a href="#services" data-i18n="nav_services">Diensten</a>
-      <a href="#about" data-i18n="nav_about">Over ons</a>
-      <a href="#work" data-i18n="nav_work">Ons werk</a>
-      <a href="#visit" data-i18n="nav_visit">Bezoek</a>
-    </div>
-    <div style="display:flex;align-items:center;gap:12px">
-      <div class="lang-toggle">
-        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">
-          <span id="lang-btn-label">NL</span>
-        </button>
-        <div class="lang-menu" id="lang-menu" hidden>
-          <button type="button" class="lang-opt" data-lang="nl" aria-pressed="true">Nederlands</button>
-          <button type="button" class="lang-opt" data-lang="en" aria-pressed="false">English</button>
-        </div>
-      </div>
-      <button type="button" class="nav-cta" id="nav-book-btn" data-i18n="nav_book">Boek nu</button>
+  <nav class="nav wrap" aria-label="Hoofdmenu">
+    <a class="brand" href="#top" aria-label="Fresh Fadez, home"><img class="mark" src="./images/ff-logo-white.svg" alt="" width="46" height="34"><span class="brand-words"><span class="brand-name">FRESHFADEZ</span></span></a>
+    <div class="nav-links"><a href="./ons-werk.html">Ons werk</a><a href="./prijzen.html">Prijzen</a><a href="./over-ons.html">Over ons</a><a href="./vragen.html">Vragen</a><a href="./contact.html">Contact</a></div>
+    <div class="nav-right">
+      <div class="langs" role="group" aria-label="Taal"><span aria-current="true">NL</span><span aria-hidden="true">|</span><a href="./en/" hreflang="en" lang="en" aria-label="English">EN</a></div>
+      <button type="button" class="nav-cta" data-open-booking>Afspraak maken</button>
       <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-sheet" aria-label="Menu openen"><span class="bars"><span class="bar"></span><span class="bar"></span></span></button>
     </div>
   </nav>
-  <div class="menu-sheet" id="menu-sheet" hidden>
-    <a href="#services" data-i18n="nav_services">Diensten</a>
-    <a href="#about" data-i18n="nav_about">Over ons</a>
-    <a href="#work" data-i18n="nav_work">Ons werk</a>
-    <a href="#visit" data-i18n="nav_visit">Bezoek</a>
-    <button type="button" class="btn btn-ice" id="menu-book-btn" data-i18n="hero_cta" style="width:100%;margin-top:8px">Afspraak maken</button>
-    <div class="lang-row">
-      <button type="button" data-lang="nl" aria-pressed="true">NL</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
-  </div>
+  <div class="menu-sheet" id="menu-sheet" hidden><a href="./ons-werk.html">Ons werk</a><a href="./prijzen.html">Prijzen</a><a href="./over-ons.html">Over ons</a><a href="./vragen.html">Vragen</a><a href="./contact.html">Contact</a><button type="button" class="btn btn-ice" data-open-booking>Afspraak maken</button></div>
 </div>
-
 <header class="book-hero" id="top">
-  <img class="hero-img" src="./images/hero-redesign.jpg" alt="Barber aan het werk bij Fresh Fadez" data-i18n-alt="hero_img_alt" width="2000" height="1114" fetchpriority="high">
-  <div class="wrap book-hero-inner">
-    <div class="book-copy">
-      <h1><span class="kicker" data-i18n="kicker">Premium barbershop in Lelystad</span> <span data-i18n="hero_title">Boek je afspraak direct online</span></h1>
-      <p class="book-lede" data-i18n="hero_desc">Kies je dienst en een tijd die jou uitkomt. Geen account nodig, klaar in een paar klikken.</p>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-white" id="hero-book-btn" data-i18n="hero_cta">Afspraak maken</button>
-        <a class="book-link" href="#services" data-i18n="hero_link">Bekijk diensten</a>
-      </div>
-    </div>
-  </div>
+  <picture><source media="(max-width:760px)" srcset="./images/hero-phone.webp"><img class="hero-img" src="./images/hero-1600.webp" srcset="./images/hero-900.webp 900w, ./images/hero-1600.webp 1600w, ./images/hero-2000.webp 2000w" sizes="100vw" alt="De barber van Fresh Fadez knipt een klant met de tondeuse" width="2000" height="1114" fetchpriority="high"></picture>
+  <div class="wrap book-hero-inner"><div class="book-copy">
+    <h1>Kapper in Lelystad voor strakke fades</h1>
+    <p class="book-lede">Fresh Fadez is de barbershop aan De Waag 8. Je boekt online en je eigen tijd staat vast.</p>
+    <div class="hero-actions"><button type="button" class="btn btn-white" data-open-booking>Afspraak maken</button><a class="book-link" href="./prijzen.html">Bekijk de prijzen</a></div>
+    <p class="hero-note">Geen account nodig. Je ziet de prijs voordat je boekt.</p>
+  </div></div>
 </header>
-
-<!-- BOOKING POPUP -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="ticker-item">Knipbeurten<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Skin fades<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Baard verzorging<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Alleen op afspraak<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Ma–Za geopend<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Knipbeurten<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Skin fades<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Baard verzorging<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Alleen op afspraak<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Ma–Za geopend<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Knipbeurten<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Skin fades<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Baard verzorging<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Alleen op afspraak<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Ma–Za geopend<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Knipbeurten<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Skin fades<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Baard verzorging<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Alleen op afspraak<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span><span class="ticker-item">Ma–Za geopend<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span></div></div>
 <div class="bk-overlay" id="bk-overlay" aria-hidden="true">
-    <section class="bk-panel" id="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bk-title-1" tabindex="-1">
+  <section class="bk-panel" id="bk-panel" role="dialog" aria-modal="true" aria-label="Afspraak maken" tabindex="-1">
+    <div class="bk-progress" id="bk-progress" aria-hidden="true"><span class="bk-dot" data-dot="1"></span><span class="bk-dot" data-dot="2"></span><span class="bk-dot" data-dot="3"></span></div>
 
-      <div class="bk-progress" id="bk-progress">
-        <span class="bk-dot" data-dot="1"></span>
-        <span class="bk-dot" data-dot="2"></span>
-        <span class="bk-dot" data-dot="3"></span>
-      </div>
-
-      <!-- STEP 1 -->
-      <div class="bk-step" id="bk-step-1" data-step="1">
-        <div class="bk-head">
-          <div class="bk-head-title" id="bk-title-1" data-i18n="modal_step1_title">KIES DIENSTEN</div>
-          <button type="button" class="bk-icon-btn right" data-bk-close aria-label="Sluiten"><svg width="18" height="18" aria-hidden="true"><use href="#ff-close"/></svg></button>
-        </div>
-        <div class="bk-service-groups" id="bk-service-groups"></div>
-        <div class="bk-footer">
-          <div>
-            <div class="bk-total-label" data-i18n="modal_total">Totaal</div>
-            <div class="bk-total-price" id="bk-total-price">€ 0,00</div>
-          </div>
-          <button type="button" class="bk-cta disabled" id="bk-go-time" data-i18n="modal_choose_time">Kies een tijd</button>
-        </div>
-      </div>
-
-      <!-- STEP 2 -->
-      <div class="bk-step" id="bk-step-2" data-step="2">
-        <div class="bk-head">
-          <button type="button" class="bk-icon-btn left" id="bk-back-2" aria-label="Terug"><svg width="18" height="18" aria-hidden="true"><use href="#ff-back"/></svg></button>
-          <div class="bk-head-title" id="bk-title-2" data-i18n="modal_step2_title">KIES DATUM EN TIJD</div>
-          <button type="button" class="bk-icon-btn right" data-bk-close aria-label="Sluiten"><svg width="18" height="18" aria-hidden="true"><use href="#ff-close"/></svg></button>
-        </div>
-        <div class="bk-info-row">
-          <span class="bk-info-mark"><img src="./images/ff-logo-white.svg" alt="" width="23" height="17"></span>
-          <div><div class="bk-info-name">Fresh Fadez</div><div class="bk-info-sub">Lelystad</div></div>
-        </div>
-        <div class="bk-date-row">
-          <button type="button" class="bk-date-nav" id="bk-date-prev" aria-label="Vorige week"><svg width="16" height="16" aria-hidden="true"><use href="#ff-chev-l"/></svg></button>
-          <div class="bk-date-strip" id="bk-date-strip"></div>
-          <button type="button" class="bk-date-nav" id="bk-date-next" aria-label="Volgende week"><svg width="16" height="16" aria-hidden="true"><use href="#ff-chev-r"/></svg></button>
-        </div>
-        <!-- Shown when the chosen time was taken just before confirming and the client is sent back here. -->
-        <div class="bk-error bk-time-error" id="time-error" role="alert"></div>
-        <div class="bk-time-section" id="bk-time-section" hidden>
-          <div class="bk-time-label" id="bk-time-label"></div>
-          <div class="bk-time-grid" id="bk-time-grid"></div>
-        </div>
-      </div>
-
-      <!-- STEP 3 -->
-      <div class="bk-step" id="bk-step-3" data-step="3">
-        <div class="bk-head">
-          <button type="button" class="bk-icon-btn left" id="bk-back-3" aria-label="Terug"><svg width="18" height="18" aria-hidden="true"><use href="#ff-back"/></svg></button>
-          <div class="bk-head-title" id="bk-title-3" data-i18n="modal_step3_title">JOUW GEGEVENS</div>
-          <button type="button" class="bk-icon-btn right" data-bk-close aria-label="Sluiten"><svg width="18" height="18" aria-hidden="true"><use href="#ff-close"/></svg></button>
-        </div>
-        <div class="bk-required" data-i18n="modal_required">*Verplicht</div>
-        <div class="bk-form">
-          <div class="bk-row">
-            <input class="bk-field" id="f-first" placeholder="Voornaam*" data-i18n-ph="ph_first" autocomplete="given-name" maxlength="50">
-            <input class="bk-field" id="f-last" placeholder="Achternaam*" data-i18n-ph="ph_last" autocomplete="family-name" maxlength="50">
-          </div>
-          <input class="bk-field" id="f-email" type="email" placeholder="E-mailadres*" data-i18n-ph="ph_email" autocomplete="email" maxlength="254">
-          <input class="bk-field" id="f-phone" type="tel" placeholder="Telefoonnummer*" data-i18n-ph="ph_phone" autocomplete="tel" maxlength="20">
-          <input class="bk-field" id="f-notes" placeholder="Opmerkingen" data-i18n-ph="ph_notes" maxlength="500">
-
-          <div class="bk-summary">
-            <div class="bk-summary-line" id="summary-line"></div>
-            <div class="bk-summary-meta" id="summary-duration"></div>
-            <div id="summary-items"></div>
-            <div class="bk-summary-total"><span data-i18n="modal_total">Totaal</span><span id="summary-total"></span></div>
-            <div class="bk-fee" id="summary-fee" hidden>
-              <div class="bk-fee-row"><span data-i18n="pay_fee_label">Reserveringskosten (nu online)</span><span id="summary-fee-amount"></span></div>
-              <div class="bk-fee-note" id="summary-fee-note"></div>
-            </div>
-          </div>
-
-          <label class="bk-checkline">
-            <input id="f-agree" type="checkbox" required>
-            <span data-i18n="modal_agree">Ik ga akkoord met de policy &amp; voorwaarden*</span>
-          </label>
-          <details class="bk-policy">
-            <summary data-i18n="modal_read_policy">Lees de voorwaarden</summary>
-            <div id="bk-policy-body"></div>
-          </details>
-
-          <div class="bk-error" id="booking-error"></div>
-          <button type="button" class="bk-cta disabled" id="confirm-btn" style="margin-top:4px">Afspraak bevestigen</button>
-        </div>
-      </div>
-
-      <!-- STEP 4 -->
-      <div class="bk-step step4" id="bk-step-4" data-step="4">
-        <div class="bk-glow" aria-hidden="true"></div>
-        <div class="bk-check-badge" id="bk-result-badge"><svg width="32" height="32" aria-hidden="true"><use href="#ff-check"/></svg></div>
-        <div class="bk-step4-title" id="bk-result-title" role="status">Afspraak bevestigd</div>
-        <div class="bk-receipt" id="bk-receipt">
-          <div class="bk-receipt-line" id="confirm-line"></div>
-          <div class="bk-receipt-sub" id="confirm-total"></div>
-        </div>
-        <div class="bk-done-actions" id="bk-done-actions">
-          <button type="button" class="bk-cta" data-bk-close data-i18n="modal_close">Sluiten</button>
-          <button type="button" class="bk-cta outline" id="bk-restart" data-i18n="modal_restart">Nog een afspraak boeken</button>
-        </div>
-      </div>
-
-    </section>
-</div>
-
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="ticker-track"></div>
-</div>
-
-<main>
-  <section class="services wrap" id="services">
-    <div class="svc-left">
-      <h2 class="h2" data-i18n="svc_h2">Vind jouw knipbeurt</h2>
-      <p class="lede" data-i18n="svc_lede">Elke dienst begint met een kort gesprek, zodat het resultaat past bij jouw gezicht, haar en routine.</p>
-      <div class="svc-tabs" role="tablist" aria-label="Diensten">
-        <span class="svc-indicator" aria-hidden="true"><span class="svc-blob"></span></span>
-        <button type="button" role="tab" class="svc-tab" id="tab-knippen-baard" data-slug="knippen-baard" aria-selected="true" aria-controls="svc-panel" tabindex="0"><span><span class="svc-long" data-i18n="chip_haircut">Knippen</span></span><span class="svc-time" data-time-for="knippen-baard">···</span></button>
-        <button type="button" role="tab" class="svc-tab" id="tab-contour" data-slug="contour" aria-selected="false" aria-controls="svc-panel" tabindex="-1"><span><span class="svc-long" data-i18n="chip_contour">Contour</span></span><span class="svc-time" data-time-for="contour">···</span></button>
-        <button type="button" role="tab" class="svc-tab" id="tab-baard" data-slug="baard" aria-selected="false" aria-controls="svc-panel" tabindex="-1"><span><span class="svc-long" data-i18n="chip_beard">Baard</span></span><span class="svc-time" data-time-for="baard">···</span></button>
+    <div class="bk-step" id="bk-step-1" data-step="1">
+      <div class="bk-head"><h2 class="bk-head-title">Kies diensten</h2><button type="button" class="bk-icon-btn right" data-bk-close aria-label="Sluiten"><svg width="18" height="18" aria-hidden="true"><use href="#ff-close"/></svg></button></div>
+      <div class="bk-service-groups" id="bk-service-groups"></div>
+      <div class="bk-footer">
+        <div><div class="bk-total-label">Totaal</div><div class="bk-total-price" id="bk-total-price">€ 0,00</div></div>
+        <button type="button" class="bk-cta disabled" id="bk-go-time">Kies een tijd</button>
       </div>
     </div>
 
-    <article class="svc-card" id="svc-panel" role="tabpanel" aria-labelledby="tab-knippen-baard">
-      <div class="svc-body">
-        <img class="svc-mark" src="./images/ff-logo-white.svg" alt="" width="34" height="25">
-        <div class="svc-intro">
-          <h3 id="svc-name">···</h3>
-          <p class="svc-desc" id="svc-desc"></p>
-        </div>
-        <dl class="svc-spec">
-          <div><dt data-i18n="svc_price_label">Prijs</dt><dd id="svc-price">···</dd></div>
-          <div><dt data-i18n="svc_time_label">Duur</dt><dd id="svc-time">···</dd></div>
-        </dl>
-        <button type="button" class="btn btn-ice" id="svc-book">···</button>
+    <div class="bk-step" id="bk-step-2" data-step="2">
+      <div class="bk-head"><button type="button" class="bk-icon-btn left" id="bk-back-2" aria-label="Terug"><svg width="18" height="18" aria-hidden="true"><use href="#ff-back"/></svg></button><h2 class="bk-head-title">Kies datum en tijd</h2><button type="button" class="bk-icon-btn right" data-bk-close aria-label="Sluiten"><svg width="18" height="18" aria-hidden="true"><use href="#ff-close"/></svg></button></div>
+      <div class="bk-info-row"><span class="bk-info-mark"><img src="./images/ff-logo-white.svg" alt="" width="23" height="17"></span><div><div class="bk-info-name">Fresh Fadez</div><div class="bk-info-sub">De Waag 8, Lelystad</div></div></div>
+      <div class="bk-date-row">
+        <button type="button" class="bk-date-nav" id="bk-date-prev" aria-label="Vorige week"><svg width="16" height="16" aria-hidden="true"><use href="#ff-chev-l"/></svg></button>
+        <div class="bk-date-strip" id="bk-date-strip"></div>
+        <button type="button" class="bk-date-nav" id="bk-date-next" aria-label="Volgende week"><svg width="16" height="16" aria-hidden="true"><use href="#ff-chev-r"/></svg></button>
       </div>
-    </article>
+      <div class="bk-error bk-time-error" id="time-error" role="alert"></div>
+      <div class="bk-time-section" id="bk-time-section" hidden><div class="bk-time-label" id="bk-time-label"></div><div class="bk-time-grid" id="bk-time-grid" aria-live="polite"></div></div>
+    </div>
+
+    <div class="bk-step" id="bk-step-3" data-step="3">
+      <div class="bk-head"><button type="button" class="bk-icon-btn left" id="bk-back-3" aria-label="Terug"><svg width="18" height="18" aria-hidden="true"><use href="#ff-back"/></svg></button><h2 class="bk-head-title">Jouw gegevens</h2><button type="button" class="bk-icon-btn right" data-bk-close aria-label="Sluiten"><svg width="18" height="18" aria-hidden="true"><use href="#ff-close"/></svg></button></div>
+      <div class="bk-required">*Verplicht</div>
+      <div class="bk-form">
+        <div class="bk-row">
+          <label class="bk-label" for="f-first">Voornaam*<input class="bk-field" id="f-first" autocomplete="given-name" maxlength="50" required aria-describedby="f-first-msg"><span class="bk-msg" id="f-first-msg" role="alert"></span></label>
+          <label class="bk-label" for="f-last">Achternaam*<input class="bk-field" id="f-last" autocomplete="family-name" maxlength="50" required aria-describedby="f-last-msg"><span class="bk-msg" id="f-last-msg" role="alert"></span></label>
+        </div>
+        <label class="bk-label" for="f-email">E-mailadres*<input class="bk-field" id="f-email" type="email" autocomplete="email" maxlength="254" required aria-describedby="f-email-msg"><span class="bk-msg" id="f-email-msg" role="alert"></span></label>
+        <label class="bk-label" for="f-phone">Telefoonnummer*<input class="bk-field" id="f-phone" type="tel" autocomplete="tel" maxlength="20" required aria-describedby="f-phone-msg"><span class="bk-msg" id="f-phone-msg" role="alert"></span></label>
+        <label class="bk-label" for="f-notes">Opmerkingen (niet verplicht)<input class="bk-field" id="f-notes" maxlength="500"></label>
+        <div class="bk-hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="bk-summary">
+          <div class="bk-summary-line" id="summary-line"></div>
+          <div class="bk-summary-meta" id="summary-duration"></div>
+          <div id="summary-items"></div>
+          <div class="bk-summary-total"><span>Totaal</span><span id="summary-total"></span></div>
+          <div class="bk-fee" id="summary-fee" hidden><div class="bk-fee-row"><span>Reserveringskosten (nu online)</span><span id="summary-fee-amount"></span></div><div class="bk-fee-note" id="summary-fee-note"></div></div>
+        </div>
+        <label class="bk-checkline"><input id="f-agree" type="checkbox" required aria-describedby="f-agree-msg"><span>Ik ga akkoord met de policy &amp; voorwaarden*</span></label>
+        <span class="bk-msg" id="f-agree-msg" role="alert"></span>
+        <details class="bk-policy"><summary>Lees de voorwaarden</summary><ol class="bk-terms"><li><strong>Op tijd aanwezig zijn</strong><p>Wij verzoeken iedere klant om op tijd aanwezig te zijn op de geplande afspraak. Te laat komen wordt niet gewaardeerd. Bij een vertraging van 15 minuten of langer wordt de afspraak automatisch geannuleerd. Dit is nodig om de planning en de afspraken van andere klanten te respecteren. Bij het niet nakomen van de afspraak wordt het volledige bedrag in rekening gebracht.</p></li><li><strong>Annuleren en wijzigen van afspraken</strong><p>Het annuleren of verplaatsen van een afspraak is uitsluitend kosteloos mogelijk tot uiterlijk 24 uur vóór het geplande tijdstip.</p><p>Bij annulering of wijziging binnen 24 uur vóór de afspraak wordt het volledige bedrag van de geboekte behandeling in rekening gebracht.</p><p>Annuleringen kunnen worden doorgegeven via een rechtstreeks bericht aan de kapper of via het online boekingssysteem.</p></li><li><strong>Haarverzorging voorafgaand aan de behandeling</strong><p>Klanten dienen ervoor te zorgen dat het haar vóór aanvang van de behandeling schoon en gewassen is. Indien hier niet aan wordt voldaan, kan dit invloed hebben op de uitvoering en kwaliteit van de behandeling.</p></li><li><strong>Verstrekken van correcte contactgegevens</strong><p>Bij het maken van een afspraak is de klant verplicht om juiste en actuele contactgegevens te verstrekken. Deze gegevens worden gebruikt om indien nodig contact op te nemen met de klant.</p></li><li><strong>Akkoordverklaring</strong><p>Door een afspraak te maken, verklaart de klant kennis te hebben genomen van deze voorwaarden en hiermee akkoord te gaan.</p></li></ol></details>
+        <p class="bk-privacy">We gebruiken je gegevens alleen voor je afspraak. <a href="./privacy.html" target="_blank">Lees de privacyverklaring</a>.</p>
+        <div class="bk-error" id="booking-error" role="alert"></div>
+        <button type="button" class="bk-cta" id="confirm-btn">Afspraak bevestigen</button>
+      </div>
+    </div>
+
+    <div class="bk-step step4" id="bk-step-4" data-step="4">
+      <div class="bk-check-badge" id="bk-result-badge"><svg width="32" height="32" aria-hidden="true"><use href="#ff-check"/></svg></div>
+      <h2 class="bk-step4-title" id="bk-result-title" role="status">Afspraak bevestigd</h2>
+      <div class="bk-receipt" id="bk-receipt"><div class="bk-receipt-line" id="confirm-line"></div><div class="bk-receipt-sub" id="confirm-total"></div></div>
+      <p class="bk-keep" id="bk-keep">Je krijgt geen bevestiging per mail of app. Maak een screenshot of zet de afspraak in je agenda. Iets wijzigen? Bel <a href="tel:+31686386417">06 86 38 64 17</a>.</p>
+      <div class="bk-done-actions" id="bk-done-actions"><button type="button" class="bk-cta" data-bk-close>Sluiten</button><button type="button" class="bk-cta outline" id="bk-restart">Nog een afspraak boeken</button></div>
+    </div>
+  </section>
+</div>
+<main id="main">
+  <section class="prices wrap" id="prices"><h2 class="h2">Prijzen</h2><p class="lede">Dit kost een behandeling bij Fresh Fadez. Kies er een en boek meteen een tijd.</p><ul class="price-list">
+      <li class="price-row"><div><h3 class="price-name">Knippen met baard</h3><p>Een volledige knipbeurt met baardtrim, netjes op elkaar afgestemd.</p></div><span class="price-time" data-time-for="knippen-baard">60 min</span><span class="price-amount" data-price-for="knippen-baard">€ 25,00</span><button type="button" class="btn btn-ink" data-book="knippen-baard" aria-label="Boek knippen met baard">Boek</button></li>
+      <li class="price-row"><div><h3 class="price-name">Contour</h3><p>Alleen de lijnen strak: haarlijn, contouren en nek. Handig tussen twee knipbeurten door.</p></div><span class="price-time" data-time-for="contour">60 min</span><span class="price-amount" data-price-for="contour">€ 12,50</span><button type="button" class="btn btn-ink" data-book="contour" aria-label="Boek contour">Boek</button></li>
+      <li class="price-row"><div><h3 class="price-name">Baard trimmen</h3><p>Scherpe lijnen en een nette afwerking die bij je gezicht past.</p></div><span class="price-time" data-time-for="baard">30 min</span><span class="price-amount" data-price-for="baard">€ 12,50</span><button type="button" class="btn btn-ink" data-book="baard" aria-label="Boek baard trimmen">Boek</button></li>
+      <li class="price-row"><div><h3 class="price-name">Kids</h3><p>Een knipbeurt voor kinderen tot 11 jaar.</p></div><span class="price-time" data-time-for="kids">60 min</span><span class="price-amount" data-price-for="kids">€ 20,00</span><button type="button" class="btn btn-ink" data-book="kids" aria-label="Boek kids">Boek</button></li>
+    </ul>
+    <p class="price-note" id="fee-note" hidden></p><p class="more"><a href="./prijzen.html">Meer over de prijzen</a></p></section>
+
+  <section class="work wrap" id="work">
+    <div class="work-head"><h2 class="h2">Geknipt in deze zaak</h2><p class="lede">Vier klanten, net uit de stoel bij Fresh Fadez in Lelystad.</p></div>
+    <ul class="rounds"><li><figure><img class="round" src="./images/work/fade1-640.webp" srcset="./images/work/fade1-360.webp 360w, ./images/work/fade1-640.webp 640w" sizes="(max-width:760px) 44vw, 270px" width="640" height="640" alt="Skin fade met krullen" loading="lazy" decoding="async"><figcaption>Skin fade met krullen</figcaption></figure></li><li><figure><img class="round" src="./images/work/fade2-640.webp" srcset="./images/work/fade2-360.webp 360w, ./images/work/fade2-640.webp 640w" sizes="(max-width:760px) 44vw, 270px" width="640" height="640" alt="Drop fade met highlights en baard" loading="lazy" decoding="async"><figcaption>Drop fade met highlights en baard</figcaption></figure></li><li><figure><img class="round" src="./images/work/fade3-640.webp" srcset="./images/work/fade3-360.webp 360w, ./images/work/fade3-640.webp 640w" sizes="(max-width:760px) 44vw, 270px" width="640" height="640" alt="Taper fade met textuur" loading="lazy" decoding="async"><figcaption>Taper fade met textuur</figcaption></figure></li><li><figure><img class="round" src="./images/work/fade4-640.webp" srcset="./images/work/fade4-360.webp 360w, ./images/work/fade4-640.webp 640w" sizes="(max-width:760px) 44vw, 270px" width="640" height="640" alt="Locs met lijnwerk en baard" loading="lazy" decoding="async"><figcaption>Locs met lijnwerk en baard</figcaption></figure></li></ul>
+    <p class="more"><a href="./ons-werk.html">Meer over onze fades</a></p>
   </section>
 
-  <!-- Team: de braider en de tweede barber hebben elk hun eigen Salonized-agenda. -->
-  <section class="team wrap" id="team">
-    <div class="team-inner">
-      <div class="team-head">
-        <h2 class="h2" data-i18n="team_title">Ons team</h2>
-        <p class="lede" data-i18n="team_lede">Naast mij werkt er nog een barber in de zaak, met een eigen agenda: boek direct via Salonized.</p>
-      </div>
-      <ul class="team-people">
-        <!-- Jayjay (braider) staat tijdelijk uit. Terugzetten: haal deze commentaarregels weg en zet in de
-             team_lede-teksten "twee vakmensen" terug.
-        <li class="person">
-          <div class="person-photo">
-            <img class="mark" src="./images/ff-logo-white.svg" alt="" width="56" height="41">
-            [FOTO: zet de foto in Frontend/images/team-braider.jpg (staand, bijv. 1200 × 1500).]
-            <img src="./images/team-braider.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-          </div>
-          <h3 class="person-name" id="team-braider">Jayjay</h3>
-          <p class="person-role" data-i18n="team_role_braider">Braider</p>
-          [LINK: vervang # door de Salonized-link, bijv. https://widget.salonized.com/...]
-          <a class="person-link" href="#" target="_blank" rel="noopener" aria-describedby="team-braider"><span data-i18n="team_book">Boek via Salonized</span><svg aria-hidden="true"><use href="#ff-external"/></svg></a>
-        </li>
-        -->
-        <li class="person">
-          <div class="person-photo">
-            <img class="mark" src="./images/ff-logo-white.svg" alt="" width="56" height="41">
-            <!-- FOTO: zet de foto in Frontend/images/team-barber.jpg (staand, bijv. 1200 × 1500). -->
-            <img src="./images/team-barber.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-          </div>
-          <h3 class="person-name" id="team-barber">Jonevan</h3>
-          <p class="person-role" data-i18n="team_role_barber">Barber</p>
-          <!-- LINK: vervang # door de Salonized-link, bijv. https://widget.salonized.com/... -->
-          <a class="person-link" href="#" target="_blank" rel="noopener" aria-describedby="team-barber"><span data-i18n="team_book">Boek via Salonized</span><svg aria-hidden="true"><use href="#ff-external"/></svg></a>
-        </li>
-      </ul>
-    </div>
+  <section class="how wrap" id="how">
+    <h2 class="h2">Je stoel staat klaar als je binnenkomt</h2>
+    <ol class="how-list"><li class="how-step"><h3>Boek je tijd</h3><p>Kies je behandeling, dag en uur. Dat kan ook ’s avonds laat, want boeken gaat online.</p></li><li class="how-step"><h3>Vertel wat je wilt</h3><p>Elke afspraak begint met een kort gesprek. Neem gerust een foto mee van de cut die je zoekt.</p></li><li class="how-step"><h3>Loop strak naar buiten</h3><p>Een fade, lijnen en baard die passen bij jouw haar en je gezicht.</p></li></ol>
   </section>
 
   <section class="about" id="about">
     <div class="about-inner wrap">
-      <img class="about-img" src="./images/about-redesign.jpg" width="975" height="1039" loading="lazy" decoding="async" alt="De oprichter van Fresh Fadez, gezeten voor de logo-wand van de zaak">
-      <div class="about-copy">
-        <p class="eyebrow" data-i18n="about_eyebrow">Over mij</p>
-        <h2 class="h2" data-i18n="about_title">Elke knipbeurt met aandacht</h2>
-        <p class="body" data-i18n="about_p1">Fresh Fadez is een barbershop in Lelystad, aan De Waag 8. Hier draait alles om strakke fades, scherpe lijnen en een baard die bij je gezicht past. Je zit hier alleen op afspraak, dus je hoeft nooit te wachten en de stoel is helemaal voor jou.</p>
-        <p class="body" data-i18n="about_p2">Elke afspraak begint met een kort gesprek over wat je wilt, zodat het resultaat past bij jouw haar en jouw routine. Of je nu komt voor een skin fade, een complete knipbeurt met baard of een kids cut: je loopt naar buiten met een cut waar je zelf blij mee bent.</p>
-        <p class="about-sign" data-i18n="about_sign">Oprichter van Fresh Fadez</p>
-        <button type="button" class="text-link" id="about-book-link" data-i18n="about_link">Boek een stoel bij mij</button>
-      </div>
+      <img class="about-img" src="./images/about.webp" width="760" height="810" loading="lazy" decoding="async" alt="De oprichter van Fresh Fadez in een kappersstoel voor de muur met het logo">
+      <div class="about-copy"><h2 class="h2">Elke knipbeurt met aandacht</h2><p class="body">Fresh Fadez is een barbershop in Lelystad, aan De Waag 8. Hier draait alles om strakke fades, scherpe lijnen en een baard die bij je gezicht past. Je komt hier alleen op afspraak, dus de stoel is op dat moment helemaal voor jou.</p><p class="about-sign">Oprichter van Fresh Fadez</p><p class="more"><a href="./over-ons.html">Lees meer over de zaak</a></p></div>
     </div>
   </section>
 
-  <section class="work wrap" id="work">
-    <div class="work-head">
-      <div>
-        <h2 class="h2" data-i18n="work_title">Echte klanten, echte resultaten</h2>
-        <p class="lede" data-i18n="work_lede">Een paar recente knipbeurten uit de zaak.</p>
-      </div>
-    </div>
-    <div class="gallery">
-      <figure class="shot"><img src="./images/fade1.jpeg" width="942" height="2048" alt="Skin fade met krullen" data-i18n-alt="gallery_1" loading="lazy" decoding="async" style="--y:66%"></figure>
-      <figure class="shot"><img src="./images/fade2.jpeg" width="735" height="1600" alt="Drop fade met highlights en baard" data-i18n-alt="gallery_2" loading="lazy" decoding="async" style="--y:68%"></figure>
-      <figure class="shot"><img src="./images/fade3.jpeg" width="735" height="1600" alt="Taper fade met textuur" data-i18n-alt="gallery_3" loading="lazy" decoding="async" style="--y:68%"></figure>
-      <figure class="shot"><img src="./images/fade4.jpeg" width="942" height="2048" alt="Locs met lijnwerk en baard" data-i18n-alt="gallery_4" loading="lazy" decoding="async" style="--y:72%"></figure>
+  <section class="why wrap" id="why">
+    <div class="why-grid">
+      <div><h2 class="h2">Op afspraak of een inloopkapper?</h2><p class="lede">Allebei kan goed zijn. Dit is het verschil als je bij ons boekt.</p></div>
+      <table class="cmp">
+        <thead><tr><td></td><th scope="col" class="us">Fresh Fadez, op afspraak</th><th scope="col">Inloopkapper</th></tr></thead>
+        <tbody><tr><th scope="row">Wachten</th><td class="us" data-h="Fresh Fadez, op afspraak">Je kiest zelf je tijd en die is voor jou gereserveerd</td><td class="them" data-h="Inloopkapper">Je wacht op je beurt, kort of lang</td></tr><tr><th scope="row">Afspraak regelen</th><td class="us" data-h="Fresh Fadez, op afspraak">Online, ook buiten openingstijden</td><td class="them" data-h="Inloopkapper">Langsgaan als de zaak open is</td></tr><tr><th scope="row">Tijd in de stoel</th><td class="us" data-h="Fresh Fadez, op afspraak">Een uur gereserveerd voor je afspraak</td><td class="them" data-h="Inloopkapper">Hangt af van hoe druk het is</td></tr><tr><th scope="row">Prijs</th><td class="us" data-h="Fresh Fadez, op afspraak">Staat vast en zie je bij het boeken</td><td class="them" data-h="Inloopkapper">Zie je meestal in de zaak</td></tr></tbody>
+      </table>
     </div>
   </section>
 
-  <section class="policy wrap" id="policy">
-    <div class="policy-head">
-      <h2 class="h2" data-i18n="policy_title">Policy &amp; voorwaarden</h2>
-      <p class="lede" data-i18n="policy_intro">Om de kwaliteit van onze dienstverlening te waarborgen en onze planning efficiënt te laten verlopen, verzoeken wij iedere klant onderstaande voorwaarden zorgvuldig door te nemen. Bij het maken van een afspraak gaat de klant akkoord met de onderstaande bepalingen.</p>
-      <div class="pol-facts">
-        <div class="pol-fact"><svg width="20" height="20" aria-hidden="true"><use href="#ff-clock"/></svg><strong data-i18n="pol_fact1_num">15 min</strong><span data-i18n="pol_fact1_label">Te laat? Dan vervalt je afspraak.</span></div>
-        <div class="pol-fact"><svg width="20" height="20" aria-hidden="true"><use href="#ff-check"/></svg><strong data-i18n="pol_fact2_num">24 uur</strong><span data-i18n="pol_fact2_label">Tot zo lang vooraf kosteloos annuleren.</span></div>
-      </div>
-    </div>
-    <div class="policy-body">
-      <ol class="pol-list" id="policy-list">
-      <li class="pol-item">
-        <h3 class="pol-h"><button type="button" class="pol-q" id="pol-q1" aria-expanded="false" aria-controls="pol-a1"><span class="pol-num">01</span><span class="pol-title" data-i18n="pol1_title">Op tijd aanwezig zijn</span><span class="pol-icon" aria-hidden="true"></span></button></h3>
-        <div class="pol-a" id="pol-a1" role="region" aria-labelledby="pol-q1" inert>
-          <div class="pol-a-inner">
-            <p data-i18n="pol1_body">Wij verzoeken iedere klant om op tijd aanwezig te zijn op de geplande afspraak. Te laat komen wordt niet gewaardeerd. Bij een vertraging van 15 minuten of langer wordt de afspraak automatisch geannuleerd. Dit is nodig om de planning en de afspraken van andere klanten te respecteren. Bij het niet nakomen van de afspraak wordt het volledige bedrag in rekening gebracht.</p>
-          </div>
-        </div>
-      </li>
-      <li class="pol-item">
-        <h3 class="pol-h"><button type="button" class="pol-q" id="pol-q2" aria-expanded="false" aria-controls="pol-a2"><span class="pol-num">02</span><span class="pol-title" data-i18n="pol2_title">Annuleren en wijzigen van afspraken</span><span class="pol-icon" aria-hidden="true"></span></button></h3>
-        <div class="pol-a" id="pol-a2" role="region" aria-labelledby="pol-q2" inert>
-          <div class="pol-a-inner">
-            <p data-i18n="pol2_body1">Het annuleren of verplaatsen van een afspraak is uitsluitend kosteloos mogelijk tot uiterlijk 24 uur vóór het geplande tijdstip.</p>
-            <p data-i18n="pol2_body2">Bij annulering of wijziging binnen 24 uur vóór de afspraak wordt het volledige bedrag van de geboekte behandeling in rekening gebracht.</p>
-            <p data-i18n="pol2_body3">Annuleringen kunnen worden doorgegeven via een rechtstreeks bericht aan de kapper of via het online boekingssysteem.</p>
-          </div>
-        </div>
-      </li>
-      <li class="pol-item">
-        <h3 class="pol-h"><button type="button" class="pol-q" id="pol-q3" aria-expanded="false" aria-controls="pol-a3"><span class="pol-num">03</span><span class="pol-title" data-i18n="pol3_title">Haarverzorging voorafgaand aan de behandeling</span><span class="pol-icon" aria-hidden="true"></span></button></h3>
-        <div class="pol-a" id="pol-a3" role="region" aria-labelledby="pol-q3" inert>
-          <div class="pol-a-inner">
-            <p data-i18n="pol3_body">Klanten dienen ervoor te zorgen dat het haar vóór aanvang van de behandeling schoon en gewassen is. Indien hier niet aan wordt voldaan, kan dit invloed hebben op de uitvoering en kwaliteit van de behandeling.</p>
-          </div>
-        </div>
-      </li>
-      <li class="pol-item">
-        <h3 class="pol-h"><button type="button" class="pol-q" id="pol-q4" aria-expanded="false" aria-controls="pol-a4"><span class="pol-num">04</span><span class="pol-title" data-i18n="pol4_title">Verstrekken van correcte contactgegevens</span><span class="pol-icon" aria-hidden="true"></span></button></h3>
-        <div class="pol-a" id="pol-a4" role="region" aria-labelledby="pol-q4" inert>
-          <div class="pol-a-inner">
-            <p data-i18n="pol4_body">Bij het maken van een afspraak is de klant verplicht om juiste en actuele contactgegevens te verstrekken. Deze gegevens worden gebruikt om indien nodig contact op te nemen met de klant.</p>
-          </div>
-        </div>
-      </li>
-      <li class="pol-item">
-        <h3 class="pol-h"><button type="button" class="pol-q" id="pol-q5" aria-expanded="false" aria-controls="pol-a5"><span class="pol-num">05</span><span class="pol-title" data-i18n="pol5_title">Akkoordverklaring</span><span class="pol-icon" aria-hidden="true"></span></button></h3>
-        <div class="pol-a" id="pol-a5" role="region" aria-labelledby="pol-q5" inert>
-          <div class="pol-a-inner">
-            <p data-i18n="pol5_body">Door een afspraak te maken, verklaart de klant kennis te hebben genomen van deze voorwaarden en hiermee akkoord te gaan.</p>
-          </div>
-        </div>
-      </li>
-      </ol>
-      <p class="policy-thanks" data-i18n="policy_thanks">Wij danken u voor uw begrip en medewerking en streven ernaar iedere klant een professionele en kwalitatieve behandeling te bieden.</p>
-    </div>
-  </section>
+  <section class="faq wrap" id="faq"><div class="faq-grid">
+    <div><h2 class="h2">Vragen voor je boekt</h2><p class="lede">Staat je vraag er niet bij? Bel <a href="tel:+31686386417">06 86 38 64 17</a>.</p><p class="more"><a href="./vragen.html">Alle vragen en antwoorden</a></p></div>
+    <div><details open><summary><h3>Wat kost een knipbeurt bij Fresh Fadez?</h3><svg width="22" height="22" aria-hidden="true"><use href="#ff-plus"/></svg></summary><p>Knippen inclusief baard kost € 25. Een contour of baardtrim kost € 12,50 en een knipbeurt voor kinderen tot 11 jaar € 20.</p></details>
+      <details><summary><h3>Kan ik ook zonder afspraak langskomen?</h3><svg width="22" height="22" aria-hidden="true"><use href="#ff-plus"/></svg></summary><p>Nee, Fresh Fadez werkt alleen op afspraak. Je boekt online en kunt tot 14 dagen vooruit een tijd kiezen.</p></details>
+      <details><summary><h3>Hoe lang duurt een afspraak?</h3><svg width="22" height="22" aria-hidden="true"><use href="#ff-plus"/></svg></summary><p>Voor knippen met baard, een contour of een kids cut staat een uur. Een baardtrim duurt ongeveer 30 minuten.</p></details>
+      <details><summary><h3>Kan ik mijn afspraak verzetten of annuleren?</h3><svg width="22" height="22" aria-hidden="true"><use href="#ff-plus"/></svg></summary><p>Ja, tot 24 uur van tevoren kan dat kosteloos. Bel of stuur een bericht naar 06 86 38 64 17. Daarna gelden de <a href="./voorwaarden.html">voorwaarden</a>.</p></details></div>
+  </div></section>
 
   <section class="visit wrap" id="visit">
     <div class="visit-card">
-      <img class="watermark" src="./images/ff-logo-white.svg" width="430" height="317" alt="" aria-hidden="true">
-      <div class="visit-copy">
-        <h2 class="h2" data-i18n="visit_title">Jouw volgende knipbeurt is een klik verwijderd</h2>
-        <p data-i18n="visit_body">Kies een tijd die jou uitkomt en laat de rest aan ons over.</p>
-        <button type="button" class="btn btn-white" id="visit-book-btn" data-i18n="hero_cta">Afspraak maken</button>
-      </div>
+      <div class="visit-copy"><h2 class="h2">Kies je tijd en kom langs</h2><p>De eerstvolgende vrije tijden zie je meteen als je een behandeling kiest.</p><button type="button" class="btn btn-white" data-open-booking>Afspraak maken</button></div>
       <dl class="facts">
-        <div><dt data-i18n="fact_location">Locatie</dt><dd>De Waag 8<br>8232 DG Lelystad</dd></div>
-        <div><dt data-i18n="fact_hours">Openingstijden</dt><dd data-i18n="fact_hours_val">Ma–Do 11:00–21:00<br>Vr 11:00–20:00<br>Za 10:00–14:00<br>Zo gesloten</dd></div>
-        <div><dt data-i18n="fact_contact">Contact</dt><dd><a href="tel:+31686386417">06 86 38 64 17</a><br><a href="mailto:barbersaph@hotmail.com">barbersaph@hotmail.com</a></dd></div>
-        <div><dt data-i18n="fact_bookings">Boekingen</dt><dd data-i18n="fact_bookings_val">Alleen op afspraak</dd></div>
+        <div><dt>Adres</dt><dd>De Waag 8<br>8232 DG Lelystad<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Fresh%20Fadez%2C%20De%20Waag%208%2C%208232%20DG%20Lelystad" target="_blank" rel="noopener">Open de route</a></dd></div>
+        <div><dt>Openingstijden</dt><dd><table class="hours"><tr><th scope="row">Ma–Do</th><td>11:00–21:00</td></tr><tr><th scope="row">Vr</th><td>11:00–20:00</td></tr><tr><th scope="row">Za</th><td>10:00–14:00</td></tr><tr><th scope="row">Zo</th><td>gesloten</td></tr></table></dd></div>
+        <div><dt>Contact</dt><dd><a href="tel:+31686386417">06 86 38 64 17</a><br><a href="mailto:barbersaph@hotmail.com">barbersaph@hotmail.com</a></dd></div>
+        <div><dt>Afspraken</dt><dd>Alleen op afspraak</dd></div>
       </dl>
     </div>
   </section>
 </main>
-
-<button type="button" class="to-top" id="to-top" aria-label="Terug naar boven" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
-<div class="mobile-cta" id="mobile-cta"><button type="button" class="btn" id="mobile-cta-btn" tabindex="-1" data-i18n="hero_cta">Afspraak maken</button></div>
-
+<button type="button" class="to-top" id="to-top" aria-label="Naar boven" tabindex="-1"><svg width="20" height="20" aria-hidden="true"><use href="#ff-up"/></svg></button>
+<div class="mobile-cta" id="mobile-cta"><button type="button" class="btn" id="mobile-cta-btn" tabindex="-1" data-open-booking>Afspraak maken</button></div>
 <footer class="footer">
   <div class="footer-inner wrap">
-    <div class="footer-brand">
-      <img class="mark" src="./images/ff-logo-dark.svg" alt="" width="39" height="29">
-      <span class="bw"><span class="bn">FRESHFADEZ</span></span>
-      <span style="margin-left:8px">© 2026</span>
+    <div>
+      <div class="footer-brand"><img class="mark" src="./images/ff-logo-dark.svg" alt="" width="39" height="29"><span class="bw"><span class="bn">FRESHFADEZ</span></span><span>© 2026</span></div>
+      <p class="footer-biz">De Waag 8, 8232 DG Lelystad</p>
     </div>
-    <p class="powered"><span data-i18n="footer_powered">Aangedreven door</span> <a href="https://branch.nu" target="_blank" rel="noopener"><img src="./images/branch-logo-icon.png" alt="" width="16" height="9">Branch</a></p>
     <div class="footer-links">
-      <a href="#policy" data-i18n="footer_policy">Voorwaarden</a>
-      <a class="footer-barber" href="./barber-login.html" data-i18n="footer_barber">Barber login</a>
+      <a href="./voorwaarden.html">Voorwaarden</a>
+      <a href="./privacy.html">Privacy</a>
+      <a class="footer-barber" href="./barber-login.html" rel="nofollow">Barber login</a>
     </div>
+    <p class="powered"><span>Aangedreven door</span> <a href="https://branch.nu" target="_blank" rel="noopener"><img src="./images/branch-logo-icon.png" alt="" width="16" height="9">Branch</a></p>
   </div>
 </footer>
-
-<script>
-(function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ================= i18n ================= */
-  var I18N = {
-    nl: {
-      nav_services:'Diensten', nav_about:'Over ons', nav_work:'Ons werk', nav_visit:'Bezoek', nav_book:'Boek nu',
-      kicker:'Premium barbershop in Lelystad',
-      hero_title:'Boek je afspraak direct online',
-      hero_desc:'Kies je dienst en een tijd die jou uitkomt. Geen account nodig, klaar in een paar klikken.',
-      hero_cta:'Afspraak maken', hero_link:'Bekijk diensten', hero_img_alt:'Barber aan het werk bij Fresh Fadez',
-      ticker_1:'Knipbeurten', ticker_2:'Skin fades', ticker_3:'Baard verzorging', ticker_4:'Alleen op afspraak', ticker_5:'Ma–Za geopend',
-      svc_h2:'Vind jouw knipbeurt',
-      svc_lede:'Elke dienst begint met een kort gesprek, zodat het resultaat past bij jouw gezicht, haar en routine.',
-      svc_price_label:'Prijs', svc_time_label:'Duur', svc_time_value:'ca. {n} min',
-      about_eyebrow:'Over mij', about_title:'Elke knipbeurt met aandacht',
-      about_p1:'Fresh Fadez is een barbershop in Lelystad, aan De Waag 8. Hier draait alles om strakke fades, scherpe lijnen en een baard die bij je gezicht past. Je zit hier alleen op afspraak, dus je hoeft nooit te wachten en de stoel is helemaal voor jou.',
-      about_p2:'Elke afspraak begint met een kort gesprek over wat je wilt, zodat het resultaat past bij jouw haar en jouw routine. Of je nu komt voor een skin fade, een complete knipbeurt met baard of een kids cut: je loopt naar buiten met een cut waar je zelf blij mee bent.',
-      about_sign:'Oprichter van Fresh Fadez', about_link:'Boek een stoel bij mij',
-      team_title:'Ons team', team_lede:'Naast mij werkt er nog een barber in de zaak, met een eigen agenda: boek direct via Salonized.',
-      team_role_braider:'Braider', team_role_barber:'Barber', team_book:'Boek via Salonized',
-      work_title:'Echte klanten, echte resultaten', work_lede:'Een paar recente knipbeurten uit de zaak.',
-      gallery_1:'Skin fade met krullen', gallery_2:'Drop fade met highlights en baard', gallery_3:'Taper fade met textuur', gallery_4:'Locs met lijnwerk en baard',
-      visit_title:'Jouw volgende knipbeurt is een klik verwijderd', visit_body:'Kies een tijd die jou uitkomt en laat de rest aan ons over.',
-      fact_location:'Locatie', fact_hours:'Openingstijden', fact_hours_val:'Ma–Do 11:00–21:00<br>Vr 11:00–20:00<br>Za 10:00–14:00<br>Zo gesloten', fact_contact:'Contact', fact_bookings:'Boekingen', fact_bookings_val:'Alleen op afspraak',
-      footer_powered:'Aangedreven door', footer_barber:'Barber login',
-      policy_title:'Policy & voorwaarden',
-      policy_intro:'Om de kwaliteit van onze dienstverlening te waarborgen en onze planning efficiënt te laten verlopen, verzoeken wij iedere klant onderstaande voorwaarden zorgvuldig door te nemen. Bij het maken van een afspraak gaat de klant akkoord met de onderstaande bepalingen.',
-      pol1_title:'Op tijd aanwezig zijn',
-      pol1_body:'Wij verzoeken iedere klant om op tijd aanwezig te zijn op de geplande afspraak. Te laat komen wordt niet gewaardeerd. Bij een vertraging van 15 minuten of langer wordt de afspraak automatisch geannuleerd. Dit is nodig om de planning en de afspraken van andere klanten te respecteren. Bij het niet nakomen van de afspraak wordt het volledige bedrag in rekening gebracht.',
-      pol2_title:'Annuleren en wijzigen van afspraken',
-      pol2_body1:'Het annuleren of verplaatsen van een afspraak is uitsluitend kosteloos mogelijk tot uiterlijk 24 uur vóór het geplande tijdstip.',
-      pol2_body2:'Bij annulering of wijziging binnen 24 uur vóór de afspraak wordt het volledige bedrag van de geboekte behandeling in rekening gebracht.',
-      pol2_body3:'Annuleringen kunnen worden doorgegeven via een rechtstreeks bericht aan de kapper of via het online boekingssysteem.',
-      pol3_title:'Haarverzorging voorafgaand aan de behandeling',
-      pol3_body:'Klanten dienen ervoor te zorgen dat het haar vóór aanvang van de behandeling schoon en gewassen is. Indien hier niet aan wordt voldaan, kan dit invloed hebben op de uitvoering en kwaliteit van de behandeling.',
-      pol4_title:'Verstrekken van correcte contactgegevens',
-      pol4_body:'Bij het maken van een afspraak is de klant verplicht om juiste en actuele contactgegevens te verstrekken. Deze gegevens worden gebruikt om indien nodig contact op te nemen met de klant.',
-      pol5_title:'Akkoordverklaring',
-      pol5_body:'Door een afspraak te maken, verklaart de klant kennis te hebben genomen van deze voorwaarden en hiermee akkoord te gaan.',
-      policy_thanks:'Wij danken u voor uw begrip en medewerking en streven ernaar iedere klant een professionele en kwalitatieve behandeling te bieden.',
-      pol_fact1_num:'15 min', pol_fact1_label:'Te laat? Dan vervalt je afspraak.', pol_fact2_num:'24 uur', pol_fact2_label:'Tot zo lang vooraf kosteloos annuleren.',
-      footer_policy:'Voorwaarden', modal_agree:'Ik ga akkoord met de policy & voorwaarden*', modal_read_policy:'Lees de voorwaarden',
-      chip_haircut:'Knippen', chip_contour:'Contour', chip_beard:'Baard',
-      modal_step1_title:'KIES DIENSTEN', modal_step2_title:'KIES DATUM EN TIJD', modal_step3_title:'JOUW GEGEVENS', modal_step4_title:'Afspraak bevestigd',
-      modal_required:'*Verplicht', modal_total:'Totaal', modal_choose_time:'Kies een tijd', modal_restart:'Nog een afspraak boeken',
-      ph_first:'Voornaam*', ph_last:'Achternaam*', ph_email:'E-mailadres*', ph_phone:'Telefoonnummer*', ph_notes:'Opmerkingen',
-      modal_confirm:'Afspraak bevestigen', modal_close:'Sluiten',
-      pay_fee_label:'Reserveringskosten (nu online)', pay_in_store:'Je afspraak ({amount}) betaal je in de zaak.', pay_confirm:'Betaal {fee} en bevestig', pay_redirect:'Doorsturen naar betaling…',
-      pay_checking:'Betaling controleren…', pay_paid_sub:'{fee} reserveringskosten betaald · {amount} betaal je in de zaak',
-      pay_pending_title:'Betaling wordt verwerkt', pay_pending_body:'We hebben je betaling nog niet binnen. Ververs deze pagina over een minuutje om de status te zien.',
-      pay_failed_title:'Betaling niet gelukt', pay_failed_body:'Je afspraak is niet geboekt en er is niets afgeschreven. Probeer het opnieuw.', pay_retry:'Opnieuw boeken',
-      ui_minutes:'min', ui_available_times_on:'Beschikbare tijden op', ui_at:'om',
-      ui_loading:'Laden…', ui_load_error:'Kon gegevens niet laden. Probeer het opnieuw.', ui_retry:'Opnieuw proberen',
-      ui_booking_error:'Er ging iets mis. Probeer het opnieuw.', ui_slot_taken:'Dit tijdstip is net geboekt. Kies een andere tijd.', ui_booking_rejected:'Je afspraak kon niet worden geboekt. Ververs de pagina en probeer het opnieuw.',
-      ui_submitting:'Bezig…', ui_no_services:'Er zijn momenteel geen diensten beschikbaar.',
-      cat_contour:'Contour (alleen)', cat_baard:'Baard', cat_knippen:'Knippen (inclusief baard)', cat_kids:'Knipbeurt kinderen (tot 11 jaar)',
-      svc_contour:'Contour', svc_baard:'Baard trimmen', 'svc_knippen-baard':'Knippen (inclusief baard)', svc_kids:'Knipbeurt kids',
-      'desc_knippen-baard':'Een volledige knipbeurt met baardtrim, naadloos op elkaar afgestemd.', desc_contour:'Alleen de lijnen strak gezet: haarlijn, contouren en nek. Ideaal tussen twee knipbeurten door.', desc_baard:'Scherpe lijnen en een nette afwerking, passend bij jouw gezicht.',
-      book_prefix:'Boek ',
-      days:['Zo','Ma','Di','Wo','Do','Vr','Za'],
-      months:['JAN','FEB','MRT','APR','MEI','JUN','JUL','AUG','SEP','OKT','NOV','DEC'],
-      dayNamesFull:['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag']
-    },
-    en: {
-      nav_services:'Services', nav_about:'About', nav_work:'Our work', nav_visit:'Visit', nav_book:'Book now',
-      kicker:'Premium barbershop in Lelystad',
-      hero_title:'Book your appointment, right now',
-      hero_desc:'Pick your service and a time that works. No account needed, done in a few clicks.',
-      hero_cta:'Book an appointment', hero_link:'View services', hero_img_alt:'Barber at work at Fresh Fadez',
-      ticker_1:'Haircuts', ticker_2:'Skin fades', ticker_3:'Beard grooming', ticker_4:'By appointment only', ticker_5:'Open Mon–Sat',
-      svc_h2:'Find your cut',
-      svc_lede:'Every service starts with a quick consultation, so the result fits your face, your hair and your routine.',
-      svc_price_label:'Price', svc_time_label:'Time', svc_time_value:'about {n} min',
-      about_eyebrow:'About me', about_title:'Every cut, done with care',
-      about_p1:'Fresh Fadez is a barbershop in Lelystad, at De Waag 8. It is all about clean fades, sharp lines and a beard that suits your face. It is appointment only, so you never wait and the chair is all yours.',
-      about_p2:'Every appointment starts with a quick chat about what you want, so the result fits your hair and your routine. Whether you come in for a skin fade, a full cut with beard or a kids cut, you leave with a cut you are happy with.',
-      about_sign:'Founder of Fresh Fadez', about_link:'Book a chair with me',
-      team_title:'Our team', team_lede:'Another barber works alongside me in the shop, with their own calendar: book directly on Salonized.',
-      team_role_braider:'Braider', team_role_barber:'Barber', team_book:'Book on Salonized',
-      work_title:'Real clients, real results', work_lede:'A few recent cuts from the shop.',
-      gallery_1:'Skin fade with curls', gallery_2:'Drop fade with highlights and beard', gallery_3:'Textured taper fade', gallery_4:'Locs with line-up and beard',
-      visit_title:'Your next cut is a click away', visit_body:'Choose a time that works for you and let us take care of the rest.',
-      fact_location:'Location', fact_hours:'Opening hours', fact_hours_val:'Mon–Thu 11:00–21:00<br>Fri 11:00–20:00<br>Sat 10:00–14:00<br>Sun closed', fact_contact:'Contact', fact_bookings:'Bookings', fact_bookings_val:'By appointment only',
-      footer_powered:'Powered by', footer_barber:'Barber login',
-      policy_title:'Policy & terms',
-      policy_intro:'To protect the quality of our service and keep our schedule running smoothly, we ask every client to read the terms below carefully. By booking an appointment, the client agrees to the following terms.',
-      pol1_title:'Arrive on time',
-      pol1_body:'We ask every client to arrive on time for their scheduled appointment. Arriving late is not appreciated. If you are 15 minutes or more late, the appointment is cancelled automatically. This is necessary to respect the schedule and the appointments of other clients. If you miss your appointment, the full amount will be charged.',
-      pol2_title:'Cancelling and changing appointments',
-      pol2_body1:'Cancelling or rescheduling an appointment is only free of charge up to 24 hours before the scheduled time.',
-      pol2_body2:'If you cancel or reschedule within 24 hours of the appointment, the full price of the booked service will be charged.',
-      pol2_body3:'Cancellations can be made by sending a direct message to the barber or through the online booking system.',
-      pol3_title:'Hair care before your appointment',
-      pol3_body:'Clients must make sure their hair is clean and washed before the service begins. If it is not, this can affect how the service is carried out and its quality.',
-      pol4_title:'Correct contact details',
-      pol4_body:'When booking an appointment, the client must provide correct and up-to-date contact details. These details are used to contact the client when needed.',
-      pol5_title:'Agreement',
-      pol5_body:'By booking an appointment, the client confirms they have read these terms and agree to them.',
-      policy_thanks:'Thank you for your understanding and cooperation. We aim to give every client a professional, high-quality service.',
-      pol_fact1_num:'15 min', pol_fact1_label:'Late? Your appointment is cancelled.', pol_fact2_num:'24 hrs', pol_fact2_label:'Free to cancel up to this long before.',
-      footer_policy:'Terms', modal_agree:'I agree to the policy & terms*', modal_read_policy:'Read the terms',
-      chip_haircut:'Haircut', chip_contour:'Contour', chip_beard:'Beard',
-      modal_step1_title:'CHOOSE SERVICES', modal_step2_title:'CHOOSE DATE AND TIME', modal_step3_title:'YOUR DETAILS', modal_step4_title:'Appointment confirmed',
-      modal_required:'*Required', modal_total:'Total', modal_choose_time:'Choose a time', modal_restart:'Book another appointment',
-      ph_first:'First name*', ph_last:'Last name*', ph_email:'Email address*', ph_phone:'Phone number*', ph_notes:'Notes',
-      modal_confirm:'Confirm appointment', modal_close:'Close',
-      pay_fee_label:'Booking fee (paid online now)', pay_in_store:'You pay for your appointment ({amount}) in the shop.', pay_confirm:'Pay {fee} and confirm', pay_redirect:'Redirecting to payment…',
-      pay_checking:'Checking your payment…', pay_paid_sub:'{fee} booking fee paid · {amount} to pay in the shop',
-      pay_pending_title:'Payment is being processed', pay_pending_body:'We haven\u2019t received your payment yet. Refresh this page in a minute to see the status.',
-      pay_failed_title:'Payment not completed', pay_failed_body:'Your appointment was not booked and nothing was charged. Please try again.', pay_retry:'Book again',
-      ui_minutes:'min', ui_available_times_on:'Available times on', ui_at:'at',
-      ui_loading:'Loading…', ui_load_error:'Could not load data. Please try again.', ui_retry:'Try again',
-      ui_booking_error:'Something went wrong. Please try again.', ui_slot_taken:'That time slot was just booked. Please choose another.', ui_booking_rejected:'Your appointment couldn\u2019t be booked. Refresh the page and try again.',
-      ui_submitting:'Submitting…', ui_no_services:'No services are currently available.',
-      cat_contour:'Contour (only)', cat_baard:'Beard', cat_knippen:'Haircut (incl. beard)', cat_kids:'Kids haircut (up to 11 years)',
-      svc_contour:'Contour', svc_baard:'Beard trim', 'svc_knippen-baard':'Haircut (incl. beard)', svc_kids:'Kids haircut',
-      'desc_knippen-baard':'A complete haircut with a beard trim, blended seamlessly together.', desc_contour:'Just the lines sharpened up: hairline, edges and neck. Ideal between two haircuts.', desc_baard:'Sharp lines and a clean finish, shaped to suit your face.',
-      book_prefix:'Book ',
-      days:['Su','Mo','Tu','We','Th','Fr','Sa'],
-      months:['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],
-      dayNamesFull:['sunday','monday','tuesday','wednesday','thursday','friday','saturday']
-    }
-  };
-  var currentLang = 'nl';
-  try { currentLang = localStorage.getItem('ff-lang') || 'nl'; } catch(e){}
-  function t(key){ return I18N[currentLang][key]; }
-  function euro(n){ return currentLang === 'en' ? ('€ ' + n.toFixed(2)) : ('€ ' + n.toFixed(2).replace('.', ',')); }
-
-  function applyLanguage(){
-    document.documentElement.lang = currentLang;
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var key = el.dataset.i18n;
-      if (I18N[currentLang][key] === undefined) return;
-      if (key === 'fact_hours_val' || key === 'fact_bookings_val'){ el.innerHTML = I18N[currentLang][key]; return; }
-      el.textContent = I18N[currentLang][key];
-    });
-    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
-      var key = el.dataset.i18nAlt;
-      if (I18N[currentLang][key] !== undefined) el.alt = I18N[currentLang][key];
-    });
-    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
-      var key = el.dataset.i18nPh;
-      if (I18N[currentLang][key] !== undefined) el.placeholder = I18N[currentLang][key];
-    });
-    document.getElementById('lang-btn-label').textContent = currentLang.toUpperCase();
-    document.querySelectorAll('.lang-opt,[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang === currentLang ? 'true' : 'false'); });
-    renderTicker();
-    renderServices();
-    renderShowcase();
-    renderDates();
-    applyPaymentUi();
-    renderResult();
-  }
-  function setLanguage(lang){
-    currentLang = lang;
-    try { localStorage.setItem('ff-lang', lang); } catch(e){}
-    applyLanguage();
-  }
-  document.querySelectorAll('[data-lang]').forEach(function(b){
-    b.addEventListener('click', function(){ setLanguage(b.dataset.lang); closeLangMenu(); });
-  });
-  var langBtn = document.getElementById('lang-btn');
-  var langMenu = document.getElementById('lang-menu');
-  function closeLangMenu(){ langMenu.hidden = true; langBtn.setAttribute('aria-expanded','false'); }
-  langBtn.addEventListener('click', function(){
-    var open = langMenu.hidden;
-    langMenu.hidden = !open;
-    langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.addEventListener('click', function(e){
-    if (!langMenu.hidden && !langMenu.contains(e.target) && !langBtn.contains(e.target)) closeLangMenu();
-  });
-
-  function renderTicker(){
-    var items = [t('ticker_1'), t('ticker_2'), t('ticker_3'), t('ticker_4'), t('ticker_5')];
-    var html = '';
-    for (var r = 0; r < 4; r++){
-      items.forEach(function(label){
-        html += '<span class="ticker-item">' + label + '<svg width="16" height="16" aria-hidden="true"><use href="#ff-scissors"/></svg></span>';
-      });
-    }
-    document.getElementById('ticker-track').innerHTML = html;
-  }
-
-  /* ================= Booking engine (real backend) ================= */
-  var API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-    ? 'http://localhost:3000/api'
-    : 'https://freshfadez-api.onrender.com/api';
-
-  var SERVICES = [];
-  var servicesLoaded = false, servicesLoadFailed = false;
-  var selected = {};
-  var dateOffset = 0, selectedDateIdx = null, selectedTime = null;
-  var availabilityRequestId = 0;
-  var SHOWCASE = ['knippen-baard', 'contour', 'baard'];
-  var activeShowcase = 'knippen-baard';
-
-  function spinnerSvg(){
-    return '<svg class="bk-spin" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5" stroke-opacity=".25"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
-  }
-  function checkIconSvg(){ return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17.5 19 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
-  function clockIconSvg(){ return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.75"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
-
-  function loadServices(){
-    servicesLoaded = false; servicesLoadFailed = false;
-    return fetch(API_BASE + '/services').then(function(res){
-      if (!res.ok) throw new Error('Failed to load services');
-      return res.json();
-    }).then(function(data){
-      SERVICES = data.map(function(s){ return { id: s.slug, category: s.category, duration: s.duration, price: s.price }; });
-      servicesLoaded = true;
-    }).catch(function(err){
-      console.error(err);
-      servicesLoadFailed = true;
-    }).then(function(){
-      renderServices();
-      renderShowcase();
-    });
-  }
-
-  function categories(){
-    var seen = [], out = [];
-    SERVICES.forEach(function(s){ if (seen.indexOf(s.category) === -1){ seen.push(s.category); out.push(s.category); } });
-    return out;
-  }
-
-  function renderServices(){
-    var groups = document.getElementById('bk-service-groups');
-    var goBtn = document.getElementById('bk-go-time');
-    if (!servicesLoaded && !servicesLoadFailed){
-      groups.innerHTML = '<div class="bk-loading">' + spinnerSvg() + '<span>' + t('ui_loading') + '</span></div>';
-      document.getElementById('bk-total-price').textContent = euro(0);
-      goBtn.classList.add('disabled');
-      return;
-    }
-    if (servicesLoadFailed){
-      groups.innerHTML = '<div class="bk-loading"><span>' + t('ui_load_error') + '</span><button type="button" class="bk-retry" id="bk-retry-services">' + t('ui_retry') + '</button></div>';
-      document.getElementById('bk-total-price').textContent = euro(0);
-      goBtn.classList.add('disabled');
-      var retryBtn = document.getElementById('bk-retry-services');
-      if (retryBtn) retryBtn.addEventListener('click', loadServices);
-      return;
-    }
-    if (SERVICES.length === 0){
-      groups.innerHTML = '<div class="bk-loading"><span>' + t('ui_no_services') + '</span></div>';
-      document.getElementById('bk-total-price').textContent = euro(0);
-      goBtn.classList.add('disabled');
-      return;
-    }
-
-    groups.innerHTML = categories().map(function(cat){
-      var items = SERVICES.filter(function(s){ return s.category === cat; }).map(function(s){
-        var sel = !!selected[s.id];
-        return '<button type="button" class="bk-service-row" data-toggle="' + s.id + '">' +
-          '<span class="bk-check' + (sel ? ' on' : '') + '">' + (sel ? checkIconSvg() : '') + '</span>' +
-          '<span><span class="bk-svc-name">' + t('svc_' + s.id) + '</span>' +
-          '<div class="bk-svc-meta">' + s.duration + ' ' + t('ui_minutes') + '</div></span>' +
-          '<span class="bk-svc-price">' + euro(s.price) + '</span>' +
-        '</button>';
-      }).join('');
-      return '<div><div class="bk-cat-label">' + t('cat_' + cat) + '</div>' + items + '</div>';
-    }).join('');
-
-    groups.querySelectorAll('[data-toggle]').forEach(function(btn){
-      btn.addEventListener('click', function(){ toggleService(btn.dataset.toggle); });
-    });
-
-    var totalItems = SERVICES.filter(function(s){ return selected[s.id]; });
-    var total = totalItems.reduce(function(sum, s){ return sum + s.price; }, 0);
-    document.getElementById('bk-total-price').textContent = euro(total);
-    goBtn.classList.toggle('disabled', totalItems.length === 0);
-  }
-  function toggleService(id){ selected[id] = !selected[id]; renderServices(); }
-
-  function toISODate(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function bookingDates(){
-    var out = [], today = new Date();
-    for (var i = 0; i < 14; i++){
-      var d = new Date(today); d.setDate(today.getDate() + i);
-      out.push({ day: I18N[currentLang].days[d.getDay()], date: d.getDate(), month: I18N[currentLang].months[d.getMonth()], weekdayIdx: d.getDay(), iso: toISODate(d) });
-    }
-    return out;
-  }
-
-  function renderDates(){
-    var dates = bookingDates();
-    var strip = document.getElementById('bk-date-strip');
-    strip.innerHTML = dates.slice(dateOffset, dateOffset + 7).map(function(d, i){
-      var idx = dateOffset + i;
-      var active = idx === selectedDateIdx;
-      var closed = d.weekdayIdx === 0;
-      if (closed){
-        return '<div class="bk-date-closed"><div class="d1">' + d.day + '</div><div class="d2">' + d.date + '</div><div class="d3">' + d.month + '</div></div>';
-      }
-      return '<button type="button" class="bk-date-chip' + (active ? ' on' : '') + '" data-idx="' + idx + '"><div class="d1">' + d.day + '</div><div class="d2">' + d.date + '</div><div class="d3">' + d.month + '</div></button>';
-    }).join('');
-    strip.querySelectorAll('[data-idx]').forEach(function(btn){
-      btn.addEventListener('click', function(){ pickDate(parseInt(btn.dataset.idx, 10)); });
-    });
-    document.getElementById('bk-date-prev').disabled = dateOffset === 0;
-    document.getElementById('bk-date-next').disabled = dateOffset >= 7;
-    renderTimes();
-  }
-  function shiftDate(dir){ dateOffset = Math.max(0, Math.min(7, dateOffset + dir)); renderDates(); }
-  function clearTimeError(){ document.getElementById('time-error').classList.remove('show'); }
-  function pickDate(idx){ clearTimeError(); selectedDateIdx = idx; selectedTime = null; renderDates(); }
-
-  function renderTimes(){
-    var section = document.getElementById('bk-time-section');
-    if (selectedDateIdx == null){ section.hidden = true; return; }
-    section.hidden = false;
-    var d = bookingDates()[selectedDateIdx];
-    document.getElementById('bk-time-label').textContent = t('ui_available_times_on') + ' ' + I18N[currentLang].dayNamesFull[d.weekdayIdx] + ' ' + d.date + ' ' + d.month.toLowerCase();
-
-    var requestId = ++availabilityRequestId;
-    var grid = document.getElementById('bk-time-grid');
-    grid.innerHTML = '<div class="bk-loading" style="grid-column:1/-1">' + spinnerSvg() + '<span>' + t('ui_loading') + '</span></div>';
-
-    // Only offer start times where the full length of the chosen services fits.
-    var duration = SERVICES.filter(function(s){ return selected[s.id]; }).reduce(function(sum, s){ return sum + s.duration; }, 0);
-    fetch(API_BASE + '/availability?date=' + d.iso + (duration ? '&duration=' + duration : '')).then(function(res){
-      if (!res.ok) throw new Error('Failed to load availability');
-      return res.json();
-    }).then(function(data){
-      if (requestId !== availabilityRequestId) return;
-      grid.innerHTML = data.slots.map(function(s){
-        var active = s.time === selectedTime;
-        if (!s.available) return '<button type="button" class="bk-time-chip" disabled>' + s.time + '</button>';
-        return '<button type="button" class="bk-time-chip' + (active ? ' on' : '') + '" data-time="' + s.time + '">' + s.time + '</button>';
-      }).join('');
-      grid.querySelectorAll('[data-time]').forEach(function(btn){
-        btn.addEventListener('click', function(){ pickTime(btn.dataset.time); });
-      });
-    }).catch(function(err){
-      console.error(err);
-      if (requestId !== availabilityRequestId) return;
-      grid.innerHTML = '<div class="bk-loading" style="grid-column:1/-1"><span>' + t('ui_load_error') + '</span><button type="button" class="bk-retry" id="bk-retry-times">' + t('ui_retry') + '</button></div>';
-      var retryBtn = document.getElementById('bk-retry-times');
-      if (retryBtn) retryBtn.addEventListener('click', renderTimes);
-    });
-  }
-  function pickTime(time){ clearTimeError(); selectedTime = time; renderSummary(); goStep(3); }
-
-  function renderSummary(){
-    var d = bookingDates()[selectedDateIdx];
-    var label = I18N[currentLang].dayNamesFull[d.weekdayIdx] + ' ' + d.date + ' ' + d.month.toLowerCase() + ' ' + t('ui_at') + ' ' + selectedTime;
-    document.getElementById('summary-line').textContent = label;
-    var items = SERVICES.filter(function(s){ return selected[s.id]; });
-    var duration = items.reduce(function(sum, s){ return sum + s.duration; }, 0);
-    document.getElementById('summary-duration').innerHTML = clockIconSvg() + '<span>' + duration + ' ' + t('ui_minutes') + '</span>' +
-      '<img src="./images/ff-logo-white.svg" alt="" width="16" height="12" style="margin-left:6px">' + '<span>Fresh Fadez</span>';
-    document.getElementById('summary-items').innerHTML = items.map(function(s){
-      return '<div class="bk-summary-item"><span>' + t('svc_' + s.id) + '</span><span>' + euro(s.price) + '</span></div>';
-    }).join('');
-    var total = items.reduce(function(sum, s){ return sum + s.price; }, 0);
-    document.getElementById('summary-total').textContent = euro(total);
-    document.getElementById('confirm-line').textContent = label;
-    document.getElementById('confirm-total').textContent = t('modal_total') + ' ' + euro(total) + ' · Fresh Fadez';
-    document.getElementById('summary-fee-amount').textContent = euro(PAYMENT.fee);
-    document.getElementById('summary-fee-note').textContent = t('pay_in_store').replace('{amount}', euro(total));
-  }
-
-  /* ---- Reservation fee (Mollie): paid online, the appointment itself is paid in the shop ---- */
-  var PAYMENT = { enabled: false, fee: 0 };
-  function applyPaymentUi(){
-    document.getElementById('summary-fee').hidden = !PAYMENT.enabled;
-    var btn = document.getElementById('confirm-btn');
-    if (!btn.classList.contains('busy')) btn.textContent = PAYMENT.enabled ? t('pay_confirm').replace('{fee}', euro(PAYMENT.fee)) : t('modal_confirm');
-    if (selectedTime) renderSummary();
-  }
-  function loadPaymentConfig(){
-    fetch(API_BASE + '/payments/config').then(function(res){ return res.ok ? res.json() : null; })
-      .then(function(c){ if (c) PAYMENT = c; applyPaymentUi(); })
-      .catch(function(err){ console.error(err); });
-  }
-
-  function isoLabel(iso, time){
-    var p = iso.split('-'), d = new Date(+p[0], p[1] - 1, +p[2]);
-    return I18N[currentLang].dayNamesFull[d.getDay()] + ' ' + d.getDate() + ' ' + I18N[currentLang].months[d.getMonth()].toLowerCase() + ' ' + t('ui_at') + ' ' + time;
-  }
-  // What step 4 shows: 'confirmed' (no payment needed), or the outcome of the Mollie payment.
-  var result = null;
-  function showResult(state, data){
-    result = { state: state, data: data };
-    bookingDone = state === 'confirmed' || state === 'paid' || state === 'failed';
-    renderResult();
-    goStep(4);
-  }
-  function renderResult(){
-    if (!result) return;
-    var st = result.state, data = result.data || {};
-    var icons = { confirmed: 'ff-check', paid: 'ff-check', pending: 'ff-clock', failed: 'ff-close' };
-    var badge = document.getElementById('bk-result-badge');
-    badge.className = 'bk-check-badge' + (st === 'failed' ? ' fail' : st === 'checking' || st === 'pending' ? ' wait' : '');
-    badge.innerHTML = st === 'checking' ? spinnerSvg() : '<svg width="32" height="32" aria-hidden="true"><use href="#' + icons[st] + '"/></svg>';
-    var titles = { confirmed: 'modal_step4_title', paid: 'modal_step4_title', checking: 'pay_checking', pending: 'pay_pending_title', failed: 'pay_failed_title' };
-    document.getElementById('bk-result-title').textContent = t(titles[st]);
-    var line = document.getElementById('confirm-line'), sub = document.getElementById('confirm-total');
-    if (st === 'paid'){
-      line.textContent = isoLabel(data.date, data.time);
-      sub.textContent = t('pay_paid_sub').replace('{fee}', euro(data.fee)).replace('{amount}', euro(data.totalPrice));
-    } else if (st === 'pending' || st === 'failed'){
-      line.textContent = '';
-      sub.textContent = t(st === 'pending' ? 'pay_pending_body' : 'pay_failed_body');
-    }
-    line.hidden = !line.textContent;
-    document.getElementById('bk-receipt').hidden = st === 'checking';
-    document.getElementById('bk-done-actions').hidden = st === 'checking';
-    var restart = document.getElementById('bk-restart');
-    restart.hidden = st === 'pending';
-    restart.textContent = t(st === 'failed' ? 'pay_retry' : 'modal_restart');
-  }
-
-  // Mollie sends the customer back to /?booking=<id>. The id stays in the address until the outcome
-  // is final, so refreshing a payment that is still processing checks it again.
-  function checkPayment(id, attempt){
-    if (!attempt){ showResult('checking'); goToBooking(4); }
-    fetch(API_BASE + '/payments/bookings/' + encodeURIComponent(id)).then(function(res){
-      if (!res.ok) throw new Error('status ' + res.status);
-      return res.json();
-    }).then(function(b){
-      var failed = b.status === 'cancelled' || ['canceled','expired','failed'].indexOf(b.paymentStatus) !== -1;
-      if (b.paymentStatus === 'paid' && !failed) return finishPayment('paid', b);
-      if (failed) return finishPayment('failed', b);
-      if (attempt < 6) return setTimeout(function(){ checkPayment(id, attempt + 1); }, 2500);
-      showResult('pending', b);
-    }).catch(function(err){
-      console.error(err);
-      if (attempt < 2) return setTimeout(function(){ checkPayment(id, attempt + 1); }, 2500);
-      showResult('pending');
-    });
-  }
-  function finishPayment(state, b){
-    history.replaceState(null, '', location.pathname + location.hash);
-    showResult(state, b);
-  }
-
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  // Same rule as the backend: digits, spaces, dashes, brackets, optional leading +, and 9–15 digits.
-  function isValidPhone(v){
-    var digits = v.replace(/\D/g, '').length;
-    return /^\+?[\d\s()-]+$/.test(v) && digits >= 9 && digits <= 15;
-  }
-  var FIELD_CHECKS = {
-    'f-email': function(v){ return EMAIL_RE.test(v); },
-    'f-phone': isValidPhone
-  };
-  function checkForm(){
-    var ok = document.getElementById('f-first').value.trim() && document.getElementById('f-last').value.trim() &&
-      EMAIL_RE.test(document.getElementById('f-email').value.trim()) && isValidPhone(document.getElementById('f-phone').value.trim()) &&
-      document.getElementById('f-agree').checked;
-    document.getElementById('confirm-btn').classList.toggle('disabled', !ok);
-  }
-  // Flag email/phone only once the client leaves the field, and clear it as soon as it's fixed.
-  Object.keys(FIELD_CHECKS).forEach(function(id){
-    var el = document.getElementById(id);
-    function valid(){ var v = el.value.trim(); return !v || FIELD_CHECKS[id](v); }
-    el.addEventListener('blur', function(){ el.classList.toggle('invalid', !valid()); el.setAttribute('aria-invalid', valid() ? 'false' : 'true'); });
-    el.addEventListener('input', function(){ if (valid()){ el.classList.remove('invalid'); el.setAttribute('aria-invalid', 'false'); } });
-  });
-  ['f-first','f-last','f-email','f-phone'].forEach(function(id){
-    document.getElementById(id).addEventListener('input', checkForm);
-  });
-  document.getElementById('f-agree').addEventListener('change', checkForm);
-
-  function confirmBooking(){
-    var btn = document.getElementById('confirm-btn');
-    if (btn.classList.contains('disabled')) return;
-    var errorEl = document.getElementById('booking-error');
-    errorEl.classList.remove('show');
-    btn.classList.add('disabled','busy');
-    var originalLabel = btn.textContent;
-    btn.textContent = t('ui_submitting');
-
-    var d = bookingDates()[selectedDateIdx];
-    var payload = {
-      firstName: document.getElementById('f-first').value.trim(),
-      lastName: document.getElementById('f-last').value.trim(),
-      email: document.getElementById('f-email').value.trim(),
-      phone: document.getElementById('f-phone').value.trim(),
-      notes: document.getElementById('f-notes').value.trim(),
-      serviceSlugs: Object.keys(selected).filter(function(id){ return selected[id]; }),
-      acceptedPolicy: document.getElementById('f-agree').checked,
-      date: d.iso,
-      time: selectedTime,
-      lang: currentLang
-    };
-
-    fetch(API_BASE + '/bookings', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function(res){
-      return res.json().then(function(body){ return { res: res, body: body }; });
-    }).then(function(r){
-      if (!r.res.ok){
-        btn.textContent = originalLabel;
-        btn.classList.remove('disabled','busy');
-        // The time was taken (or ran out) meanwhile: explain it on the time step the client is sent back to.
-        if (r.res.status === 409){
-          var timeError = document.getElementById('time-error');
-          timeError.textContent = t('ui_slot_taken');
-          timeError.classList.add('show');
-          selectedTime = null;
-          goStep(2);
-          return;
-        }
-        errorEl.textContent = r.res.status === 400 ? t('ui_booking_rejected') : t('ui_booking_error');
-        errorEl.classList.add('show');
-        return;
-      }
-      if (r.body.checkoutUrl){
-        btn.textContent = t('pay_redirect');
-        window.location.href = r.body.checkoutUrl;
-        return;
-      }
-      btn.textContent = originalLabel;
-      btn.classList.remove('busy');
-      showResult('confirmed');
-    }).catch(function(err){
-      console.error(err);
-      errorEl.textContent = t('ui_booking_error');
-      errorEl.classList.add('show');
-      btn.textContent = originalLabel;
-      btn.classList.remove('disabled','busy');
-    });
-  }
-  document.getElementById('confirm-btn').addEventListener('click', confirmBooking);
-
-  /* ---- Showcase (hero chips + "Find your cut") driven by real data ---- */
-  function findService(slug){ return SERVICES.filter(function(s){ return s.id === slug; })[0]; }
-
-  function renderShowcase(){
-    SHOWCASE.forEach(function(slug){
-      var el = document.querySelector('[data-time-for="' + slug + '"]');
-      var s = findService(slug);
-      if (el) el.textContent = s ? (s.duration + ' ' + t('ui_minutes')) : '···';
-    });
-    updateShowcasePanel();
-  }
-  function updateShowcasePanel(){
-    var s = findService(activeShowcase);
-    document.getElementById('svc-name').textContent = t('svc_' + activeShowcase);
-    document.getElementById('svc-price').textContent = s ? euro(s.price) : '···';
-    document.getElementById('svc-desc').textContent = t('desc_' + activeShowcase) || '';
-    document.getElementById('svc-time').textContent = s ? t('svc_time_value').replace('{n}', s.duration) : '···';
-    document.getElementById('svc-book').textContent = t('book_prefix') + (t('svc_' + activeShowcase) || '').toLowerCase();
-  }
-
-  var tabs = document.querySelectorAll('.svc-tab');
-  var indicator = document.querySelector('.svc-indicator');
-  var blob = document.querySelector('.svc-blob');
-  function moveIndicator(squish){
-    if (!indicator || getComputedStyle(indicator).display === 'none') return;
-    var sel = document.querySelector('.svc-tab[aria-selected="true"]');
-    if (!sel) return;
-    indicator.style.width = sel.offsetWidth + 'px';
-    indicator.style.transform = 'translateX(' + sel.offsetLeft + 'px)';
-    if (squish && !reduce){ blob.classList.remove('squish'); void blob.offsetWidth; blob.classList.add('squish'); }
-  }
-  var animateSwap = false;
-  function selectShowcase(slug, focusTab){
-    activeShowcase = slug;
-    tabs.forEach(function(tb){
-      var on = tb.dataset.slug === slug;
-      tb.setAttribute('aria-selected', on ? 'true' : 'false');
-      tb.tabIndex = on ? 0 : -1;
-      if (on && focusTab) tb.focus();
-    });
-    document.getElementById('svc-panel').setAttribute('aria-labelledby', 'tab-' + slug);
-    moveIndicator(animateSwap && !focusTab);
-    updateShowcasePanel();
-    if (!reduce && animateSwap && !focusTab){
-      document.querySelectorAll('#svc-panel .svc-body').forEach(function(el, i){
-        el.classList.remove('svc-anim'); void el.offsetWidth;
-        el.style.animationDelay = (i * 60) + 'ms';
-        el.classList.add('svc-anim');
-      });
-    }
-  }
-  tabs.forEach(function(tb){
-    tb.addEventListener('click', function(){ if (tb.getAttribute('aria-selected') !== 'true') selectShowcase(tb.dataset.slug); });
-    tb.addEventListener('keydown', function(e){
-      var i = SHOWCASE.indexOf(tb.dataset.slug), n = null;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = SHOWCASE[(i + 1) % SHOWCASE.length];
-      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = SHOWCASE[(i - 1 + SHOWCASE.length) % SHOWCASE.length];
-      if (n){ e.preventDefault(); selectShowcase(n, true); }
-    });
-  });
-  document.getElementById('svc-book').addEventListener('click', function(){ quickBook(activeShowcase); });
-
-  function quickBook(slug){
-    bookingDone = false;
-    selected = {};
-    selected[slug] = true;
-    selectedTime = null; selectedDateIdx = null; dateOffset = 0;
-    renderServices();
-    goToBooking(2);
-  }
-
-  /* ================= Booking popup ================= */
-  var overlay = document.getElementById('bk-overlay');
-  var panel = document.getElementById('bk-panel');
-  var lastFocus = null, bookingDone = false;
-
-  function setPageInert(on){
-    Array.prototype.forEach.call(document.body.children, function(el){
-      if (el === overlay || el.tagName === 'SCRIPT' || el.tagName === 'svg') return;
-      if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
-    });
-  }
-  function goToBooking(step){
-    // A finished booking starts fresh next time the popup opens.
-    if (bookingDone && !step) resetBooking();
-    if (step) goStep(step);
-    if (overlay.classList.contains('open')) return;
-    lastFocus = document.activeElement;
-    setMenu(false);
-    closeLangMenu();
-    document.documentElement.style.overflow = 'hidden';
-    overlay.setAttribute('aria-hidden', 'false');
-    setPageInert(true);
-    overlay.classList.add('open');
-    panel.focus({preventScroll:true});
-  }
-  function closeBooking(){
-    if (!overlay.classList.contains('open')) return;
-    overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden', 'true');
-    setPageInert(false);
-    document.documentElement.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
-  }
-  overlay.addEventListener('mousedown', function(e){ if (e.target === overlay) closeBooking(); });
-  overlay.querySelectorAll('[data-bk-close]').forEach(function(b){ b.addEventListener('click', closeBooking); });
-  document.addEventListener('keydown', function(e){
-    if (!overlay.classList.contains('open')) return;
-    if (e.key === 'Escape'){ e.stopImmediatePropagation(); closeBooking(); return; }
-    if (e.key !== 'Tab') return;
-    var f = Array.prototype.filter.call(panel.querySelectorAll('button,input,[href],[tabindex]:not([tabindex="-1"])'), function(el){ return !el.disabled && el.offsetParent !== null; });
-    if (!f.length) return;
-    var first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)){ e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-  }, true);
-  function resetBooking(){
-    bookingDone = false;
-    result = null;
-    selected = {}; dateOffset = 0; selectedDateIdx = null; selectedTime = null;
-    ['f-first','f-last','f-email','f-phone','f-notes'].forEach(function(id){
-      var el = document.getElementById(id);
-      el.value = '';
-      el.classList.remove('invalid');
-      el.removeAttribute('aria-invalid');
-    });
-    document.getElementById('f-agree').checked = false;
-    checkForm();
-    document.getElementById('booking-error').classList.remove('show');
-    clearTimeError();
-    renderServices();
-    goStep(1);
-  }
-  function goStep(n){
-    document.querySelectorAll('.bk-step').forEach(function(s){ s.classList.remove('show','in'); });
-    var el = document.querySelector('.bk-step[data-step="' + n + '"]');
-    el.classList.add('show');
-    void el.offsetWidth;
-    el.classList.add('in');
-
-    var progress = document.getElementById('bk-progress');
-    if (n === 4){
-      progress.style.display = 'none';
-    } else {
-      progress.style.display = '';
-      [1,2,3].forEach(function(i){
-        var dot = document.querySelector('[data-dot="' + i + '"]');
-        dot.classList.toggle('active', i === n);
-        dot.classList.toggle('done', i < n);
-      });
-    }
-    document.getElementById('bk-panel').scrollTop = 0;
-    if (n === 2) renderDates();
-    if (n === 3) setTimeout(function(){ document.getElementById('f-first').focus(); }, 300);
-  }
-
-  document.getElementById('bk-back-2').addEventListener('click', function(){ goStep(1); });
-  document.getElementById('bk-back-3').addEventListener('click', function(){ goStep(2); });
-  document.getElementById('bk-go-time').addEventListener('click', function(){ if (!this.classList.contains('disabled')) goStep(2); });
-  document.getElementById('bk-date-prev').addEventListener('click', function(){ shiftDate(-1); });
-  document.getElementById('bk-date-next').addEventListener('click', function(){ shiftDate(1); });
-  document.getElementById('bk-restart').addEventListener('click', resetBooking);
-
-  ['hero-book-btn','nav-book-btn','menu-book-btn','visit-book-btn','mobile-cta-btn'].forEach(function(id){
-    document.getElementById(id).addEventListener('click', function(){ goToBooking(); });
-  });
-  document.getElementById('about-book-link').addEventListener('click', function(){ goToBooking(); });
-
-  /* ================= Mobile menu ================= */
-  var menuBtn = document.getElementById('menu-btn');
-  var sheet = document.getElementById('menu-sheet');
-  var topbarEl = document.getElementById('topbar');
-  function setMenu(open){
-    sheet.hidden = !open;
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
-    topbarEl.classList.toggle('open', open);
-  }
-  menuBtn.addEventListener('click', function(){ setMenu(sheet.hidden); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden){ setMenu(false); menuBtn.focus(); } });
-  matchMedia('(min-width: 761px)').addEventListener('change', function(m){ if (m.matches) setMenu(false); });
-
-  /* Eased scrolling to any section */
-  var scrolling = null;
-  function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
-  function scrollToEl(el){
-    var start = window.scrollY;
-    var end = el.id === 'top' ? 0 : el.getBoundingClientRect().top + start - 72;
-    end = Math.max(0, Math.min(end, document.documentElement.scrollHeight - innerHeight));
-    if (reduce){ window.scrollTo(0, end); return; }
-    var dist = end - start;
-    var dur = Math.min(1100, Math.max(500, Math.abs(dist) * 0.35));
-    var t0 = null;
-    if (scrolling) cancelAnimationFrame(scrolling);
-    function step(ts){
-      if (t0 === null) t0 = ts;
-      var p = Math.min(1, (ts - t0) / dur);
-      window.scrollTo(0, start + dist * ease(p));
-      if (p < 1) scrolling = requestAnimationFrame(step); else scrolling = null;
-    }
-    scrolling = requestAnimationFrame(step);
-  }
-  ['wheel','touchstart','keydown'].forEach(function(ev){
-    window.addEventListener(ev, function(){ if (scrolling){ cancelAnimationFrame(scrolling); scrolling = null; } }, {passive:true});
-  });
-
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      var href = a.getAttribute('href');
-      if (href === '#' || href.length < 2) return;
-      var el = document.getElementById(href.slice(1));
-      if (!el) return;
-      e.preventDefault();
-      setMenu(false);
-      scrollToEl(el);
-    });
-  });
-
-  /* Mobile booking bar */
-  var mcta = document.getElementById('mobile-cta');
-  var mctaBtn = document.getElementById('mobile-cta-btn');
-  var visitEl = document.getElementById('visit');
-  var bookHeroEl = document.querySelector('.book-hero');
-  function updateCta(){
-    var heroBottom = bookHeroEl.getBoundingClientRect().bottom;
-    var visitTop = visitEl.getBoundingClientRect().top;
-    var show = heroBottom < 0 && visitTop > innerHeight * 0.85;
-    mcta.classList.toggle('show', show);
-    mctaBtn.tabIndex = show ? 0 : -1;
-    var showTop = window.scrollY > innerHeight * 0.9;
-    toTop.classList.toggle('show', showTop);
-    toTop.tabIndex = showTop ? 0 : -1;
-  }
-  var toTop = document.getElementById('to-top');
-  toTop.addEventListener('click', function(){
-    scrollToEl(document.getElementById('top'));
-    var b = document.querySelector('.brand'); if (b) b.focus({preventScroll:true});
-  });
-  window.addEventListener('scroll', updateCta, {passive:true});
-  window.addEventListener('resize', updateCta);
-  updateCta();
-
-  /* Frosted nav on scroll */
-  var topbar = document.getElementById('topbar');
-  function updateTopbar(){
-    topbar.classList.toggle('scrolled', window.scrollY > 24);
-  }
-  window.addEventListener('scroll', function(){ requestAnimationFrame(updateTopbar); }, {passive:true});
-  updateTopbar();
-
-  /* Scroll reveal */
-  if (!reduce && 'IntersectionObserver' in window){
-    var groups = [['.svc-left','.svc-card'],['.about-img','.about-copy'],['.team-head','.team-people .person'],['.work-head'],['.gallery .shot'],['.visit-card'],['.policy-head','.policy-body'],['.footer-inner']];
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
-    groups.forEach(function(sels){
-      var n = 0;
-      sels.forEach(function(sel){
-        document.querySelectorAll(sel).forEach(function(el){
-          if (el.getBoundingClientRect().top < innerHeight) return;
-          el.style.setProperty('--d', (n++ * 90) + 'ms');
-          el.classList.add('reveal');
-          io.observe(el);
-        });
-      });
-    });
-  }
-
-  /* ================= Init ================= */
-  // The popup shows the same policy text as the page section; clone it before translating so both stay in sync.
-  var policyClone = document.getElementById('policy-list').cloneNode(true);
-  policyClone.removeAttribute('id');
-  // In the popup every rule is shown in full, so drop the accordion buttons and ids.
-  policyClone.querySelectorAll('.pol-q').forEach(function(b){ var h = b.parentNode; while (b.firstChild) h.insertBefore(b.firstChild, b); b.remove(); });
-  policyClone.querySelectorAll('.pol-a').forEach(function(a){ a.removeAttribute('inert'); a.removeAttribute('id'); a.removeAttribute('role'); a.removeAttribute('aria-labelledby'); a.classList.add('open'); });
-  document.getElementById('bk-policy-body').appendChild(policyClone);
-
-  /* Policy accordion */
-  function setPolicyItem(btn, open){
-    var panelEl = document.getElementById(btn.getAttribute('aria-controls'));
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    panelEl.classList.toggle('open', open);
-    if (open) panelEl.removeAttribute('inert'); else panelEl.setAttribute('inert', '');
-  }
-  document.querySelectorAll('#policy-list .pol-q').forEach(function(btn, i){
-    btn.addEventListener('click', function(){ setPolicyItem(btn, btn.getAttribute('aria-expanded') !== 'true'); });
-    if (i === 0) setPolicyItem(btn, true);
-  });
-  applyLanguage();
-  selectShowcase('knippen-baard');
-  goStep(1);
-  animateSwap = true;
-  requestAnimationFrame(function(){ moveIndicator(false); requestAnimationFrame(function(){ indicator.classList.add('ready'); }); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ moveIndicator(false); });
-  window.addEventListener('resize', function(){
-    indicator.classList.remove('ready'); moveIndicator(false);
-    requestAnimationFrame(function(){ indicator.classList.add('ready'); });
-  });
-  loadServices();
-  loadPaymentConfig();
-  var returnId = new URLSearchParams(location.search).get('booking');
-  if (returnId) checkPayment(returnId, 0);
-})();
-</script>
+<script type="application/json" id="ff-data">{"lang": "nl","base": "./","services": [{"id": "knippen-baard","category": "knippen","duration": 60,"price": 25},{"id": "contour","category": "contour","duration": 60,"price": 12.5},{"id": "baard","category": "baard","duration": 30,"price": 12.5},{"id": "kids","category": "kids","duration": 60,"price": 20}],"t": {"modal_agree": "Ik ga akkoord met de policy & voorwaarden*","modal_read_policy": "Lees de voorwaarden","modal_step1_title": "Kies diensten","modal_step2_title": "Kies datum en tijd","modal_step3_title": "Jouw gegevens","modal_step4_title": "Afspraak bevestigd","modal_required": "*Verplicht","modal_total": "Totaal","modal_choose_time": "Kies een tijd","modal_restart": "Nog een afspraak boeken","modal_confirm": "Afspraak bevestigen","modal_close": "Sluiten","pay_fee_label": "Reserveringskosten (nu online)","pay_in_store": "Je afspraak ({amount}) betaal je in de zaak.","pay_confirm": "Betaal {fee} en bevestig","pay_redirect": "Doorsturen naar betaling…","pay_checking": "Betaling controleren…","pay_paid_sub": "{fee} reserveringskosten betaald · {amount} betaal je in de zaak","pay_pending_title": "Betaling wordt verwerkt","pay_pending_body": "We hebben je betaling nog niet binnen. Ververs deze pagina over een minuutje om de status te zien.","pay_failed_title": "Betaling niet gelukt","pay_failed_body": "Je afspraak is niet geboekt en er is niets afgeschreven. Probeer het opnieuw.","pay_retry": "Opnieuw boeken","ui_minutes": "min","ui_available_times_on": "Beschikbare tijden op","ui_at": "om","ui_loading": "Laden…","ui_load_error": "Kon gegevens niet laden. Probeer het opnieuw.","ui_retry": "Opnieuw proberen","ui_booking_error": "Er ging iets mis. Probeer het opnieuw; je boekt niet per ongeluk dubbel.","ui_slot_taken": "Dit tijdstip is niet meer vrij. Kies een andere tijd.","ui_booking_rejected": "Je afspraak kon niet worden geboekt. Ververs de pagina en probeer het opnieuw.","ui_submitting": "Bezig…","ui_no_services": "Er zijn momenteel geen diensten beschikbaar.","cat_contour": "Contour (alleen)","cat_baard": "Baard","cat_knippen": "Knippen (inclusief baard)","cat_kids": "Knipbeurt kinderen (tot 11 jaar)","svc_contour": "Contour","svc_baard": "Baard trimmen","svc_knippen-baard": "Knippen (inclusief baard)","svc_kids": "Knipbeurt kids","days": ["Zo","Ma","Di","Wo","Do","Vr","Za"],"months": ["JAN","FEB","MRT","APR","MEI","JUN","JUL","AUG","SEP","OKT","NOV","DEC"],"dayNamesFull": ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"],"ui_waking": "De agenda wordt opgestart. Dit kan even duren…","err_first": "Vul je voornaam in.","err_last": "Vul je achternaam in.","err_email": "Vul een geldig e-mailadres in, zoals naam@voorbeeld.nl.","err_phone": "Vul een geldig telefoonnummer in, zoals 06 12345678.","err_agree": "Ga akkoord met de voorwaarden om te kunnen boeken.","menu_open": "Menu openen","menu_close": "Menu sluiten","price_fee": "Bij het boeken betaal je online {fee} reserveringskosten. De behandeling zelf betaal je in de zaak.","ui_no_times": "Geen vrije tijden op deze dag. Kies een andere dag.","ui_too_many": "Je hebt te vaak geprobeerd te boeken. Wacht een kwartier of bel 06 86 38 64 17.","ui_offline": "Je hebt geen internetverbinding. Probeer het opnieuw zodra je weer online bent.","ui_pay_down": "De betaling kon niet worden gestart. Er is niets afgeschreven. Probeer het zo opnieuw.","pay_dropped_title": "Afspraak geannuleerd","pay_dropped_body": "Je betaling van {fee} is gelukt, maar de afspraak is door de zaak geannuleerd. Bel 06 86 38 64 17, dan lossen we het op.","modal_keep": "Je krijgt geen bevestiging per mail of app. Maak een screenshot of zet de afspraak in je agenda. Iets wijzigen? Bel","pay_open_title": "Je betaling staat nog open","pay_open_body": "We houden deze tijd even voor je vast. Betaal {fee} om je afspraak te bevestigen.","pay_continue": "Verder met betalen"}}</script>
+<script src="./js/site.js" defer></script>
 <!-- chat-demo (hidden; uncomment to show): <script src="./chat-demo.js" defer></script> -->
 </body>
 </html>
