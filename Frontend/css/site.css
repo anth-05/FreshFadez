@@ -532,3 +532,13 @@ button,.btn,.nav-cta,.menu-btn,.to-top{user-select:none;-webkit-user-select:none
 /* Going on is the main choice while a payment is open or failed */
 .bk-done-actions.go-on #bk-restart{order:-1;background:var(--ice);border-color:var(--ice);color:var(--ice-ink)}
 .bk-done-actions.go-on [data-bk-close]{background:none;border:1px solid rgba(255,255,255,.4);color:var(--white)}
+
+/* cookie notice (js/track.js) */
+.ck{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;max-width:520px;padding:18px 20px;border-radius:18px;background:var(--white);color:var(--ink);box-shadow:0 14px 44px -10px rgba(8,9,11,.4);font-size:15px;line-height:1.5}
+.ck p{margin:0 0 14px}.ck a{color:inherit;text-decoration:underline}
+.ck-b{display:flex;gap:10px}
+.ck-b button{flex:1;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);font:600 15px/1 var(--font);cursor:pointer}
+@media (hover:hover){.ck-b button:hover{background:var(--ink);color:var(--white)}}
+.ck-set{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.ck~.to-top,.ck~.mobile-cta{visibility:hidden}
+@media print{.ck{display:none}}

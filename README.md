@@ -15,6 +15,8 @@ Website and booking system for barbershop Fresh Fadez in Lelystad.
 
 Prices also live in `Backend/src/scripts/seed.js` and hours in `Backend/src/config/businessHours.js`. Keep them the same.
 
+Google Analytics (GA4 `G-KCN221VXRF`, property "Fresh Fadez" in the Branch account) runs from `Frontend/js/track.js` and only loads after the visitor accepts the cookie notice. Empty `ga4` there to switch it off.
+
 `Frontend/google949aebf0c0a00c0a.html` proves ownership to Google Search Console. Don't remove it.
 
 ## Tests
