@@ -7,6 +7,7 @@ import { ApiError } from '../middleware/errors.js';
 import { barberAuth } from '../middleware/barberAuth.js';
 import { RESCHEDULE_DAYS_AHEAD, isClosedOn, nowInShop, addDays } from '../config/businessHours.js';
 import { createBooking, parseCustomer } from '../lib/newBooking.js';
+import { eraseUpdate } from '../lib/privacy.js';
 import {
   assertNoOverlap,
   assertSlotOpen,
@@ -154,7 +155,8 @@ router.patch(
     const current = { firstName: booking.firstName, lastName: booking.lastName, email: booking.email, phone: booking.phone, notes: booking.notes };
     const customer = parseCustomer({ ...current, ...body }, { emailRequired: false });
     const length = body.length === undefined ? lengthOf(booking) : body.length;
-    assertValidLength(length);
+    // Several services booked online can take longer than the barber can pick; keep that as it is.
+    if (length !== lengthOf(booking)) assertValidLength(length);
 
     const place = placement(booking.date, booking.time, length);
     if (length > lengthOf(booking)) {
@@ -166,7 +168,7 @@ router.patch(
       const updated = await Booking.findOneAndUpdate(
         { _id: booking._id, status: 'confirmed', date: booking.date, time: booking.time },
         { ...customer, length: place.length, end: place.end, slots: place.slots },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
       if (!updated) throw new ApiError(409, 'This booking changed in the meantime, please refresh');
       res.json(updated);
@@ -185,7 +187,7 @@ router.post(
     const updated = await Booking.findOneAndUpdate(
       { _id: booking._id, status: 'confirmed' },
       { status: 'cancelled', cancelledAt: new Date() },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!updated) throw new ApiError(409, 'This booking is already cancelled');
     res.json(updated);
@@ -207,7 +209,7 @@ router.post(
       const updated = await Booking.findOneAndUpdate(
         { _id: booking._id, status: 'confirmed', date: booking.date, time: booking.time },
         { ...placement(date, time, length), rescheduledFrom: { date: booking.date, time: booking.time } },
-        { new: true }
+        { returnDocument: 'after' }
       );
       if (!updated) throw new ApiError(409, 'This booking changed in the meantime, please refresh');
       res.json(updated);
@@ -215,6 +217,21 @@ router.post(
       if (err.code === 11000) throw new ApiError(409, 'That time is already taken by another booking');
       throw err;
     }
+  })
+);
+
+// Wipes a customer's details from an appointment that is over or cancelled, e.g. when they ask for it.
+router.post(
+  '/bookings/:id/erase',
+  asyncHandler(async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) throw new ApiError(404, 'Booking not found');
+    const booking = await Booking.findById(req.params.id).lean();
+    if (!booking) throw new ApiError(404, 'Booking not found');
+    if (booking.status === 'confirmed' && !hasEnded(booking)) {
+      throw new ApiError(400, 'This appointment is still to come');
+    }
+    const updated = await Booking.findOneAndUpdate({ _id: booking._id }, eraseUpdate(), { returnDocument: 'after' });
+    res.json(updated);
   })
 );
 

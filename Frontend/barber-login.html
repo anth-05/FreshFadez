@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Barber login — Fresh Fadez</title>
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://freshfadez-api.onrender.com http://localhost:3000; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#121417">
-<link rel="icon" type="image/png" sizes="512x512" href="./images/ff-icon.png">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32.png">
 <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
 <style>
+@font-face{font-family:'Archivo';src:url('./fonts/archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 /* Barber portal entry: single dark screen, same tokens as the public site. */
 :root{
   --ink:#121417;
@@ -97,7 +98,7 @@ input{caret-color:var(--ice)}
 <body>
 
 <header class="top">
-  <a class="brand" href="./index.html">
+  <a class="brand" href="./">
     <img src="./images/ff-logo-white.svg" alt="Fresh Fadez" width="33" height="24">
     <span class="bw"><span class="bn">FRESHFADEZ</span></span>
   </a>
@@ -106,7 +107,7 @@ input{caret-color:var(--ice)}
       <button type="button" data-lang="nl" aria-pressed="true">NL</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <a class="back" href="./index.html">
+    <a class="back" href="./" aria-label="Terug naar site">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
       <span data-i18n="back">Terug naar site</span>
     </a>
@@ -133,175 +134,17 @@ input{caret-color:var(--ice)}
         <p class="err" id="password-err" hidden></p>
       </div>
       <div class="row">
-        <label class="check" style="margin:0;font-weight:500"><input type="checkbox" id="remember"> <span data-i18n="remember">Ingelogd blijven</span></label>
+        <label class="check" style="margin:0;font-weight:500"><input type="checkbox" id="remember"> <span data-i18n="remember">7 dagen ingelogd blijven</span></label>
         <a href="#" id="forgot" data-i18n="forgot">Wachtwoord vergeten?</a>
       </div>
       <p class="notice" id="notice" role="status" hidden></p>
       <button type="submit" class="submit" id="submit" data-i18n="submit">Inloggen</button>
     </form>
 
-    <p class="help" data-i18n="help">Alleen voor medewerkers van Fresh Fadez.</p>
+    <p class="help" data-i18n="help">Alleen voor medewerkers van Fresh Fadez. Vink "ingelogd blijven" alleen aan op je eigen telefoon.</p>
   </div>
 </main>
 
-<script>
-(function(){
-  var I18N = {
-    nl: {
-      back:'Terug naar site', title:'Welkom terug',
-      lede:'Log in op het barber portal om je agenda, afspraken en beschikbaarheid te beheren.',
-      email:'E-mailadres', password:'Wachtwoord', show:'Toon', hide:'Verberg',
-      remember:'Ingelogd blijven', forgot:'Wachtwoord vergeten?', submit:'Inloggen',
-      help:'Alleen voor medewerkers van Fresh Fadez.',
-      err_email:'Vul een geldig e-mailadres in.', err_password:'Vul je wachtwoord in.',
-      forgot_note:'Neem contact op met je websitebeheerder om je wachtwoord te resetten.',
-      submitting:'Bezig met inloggen…',
-      bad_login:'E-mailadres of wachtwoord klopt niet.',
-      too_many:'Te veel pogingen. Probeer het over 15 minuten opnieuw.',
-      network:'Kan de server niet bereiken. Controleer je verbinding en probeer opnieuw.',
-      server:'Er ging iets mis. Probeer het later opnieuw.'
-    },
-    en: {
-      back:'Back to site', title:'Welcome back',
-      lede:'Sign in to the barber portal to manage your schedule, appointments and availability.',
-      email:'Email address', password:'Password', show:'Show', hide:'Hide',
-      remember:'Keep me signed in', forgot:'Forgot password?', submit:'Sign in',
-      help:'For Fresh Fadez staff only.',
-      err_email:'Enter a valid email address.', err_password:'Enter your password.',
-      forgot_note:'Contact your website admin to reset your password.',
-      submitting:'Signing in…',
-      bad_login:'Email or password is incorrect.',
-      too_many:'Too many attempts. Try again in 15 minutes.',
-      network:'Can’t reach the server. Check your connection and try again.',
-      server:'Something went wrong. Please try again later.'
-    }
-  };
-
-  var API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-    ? 'http://localhost:3000/api'
-    : 'https://freshfadez-api.onrender.com/api';
-  var SESSION_KEY = 'ff-barber-session';
-  var PORTAL_URL = './barber-portal.html';
-
-  // "Keep me signed in" keeps the session in localStorage; otherwise it dies with the browser session.
-  function readSession(){
-    var raw = null;
-    try { raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY); } catch(e){}
-    try {
-      var s = JSON.parse(raw);
-      return s && s.token && new Date(s.expiresAt) > new Date() ? s : null;
-    } catch(e){ return null; }
-  }
-  function saveSession(session, remember){
-    try {
-      localStorage.removeItem(SESSION_KEY);
-      sessionStorage.removeItem(SESSION_KEY);
-      (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(session));
-    } catch(e){}
-  }
-
-  if (readSession()) { location.replace(PORTAL_URL); return; }
-
-  var lang = 'nl';
-  try { lang = localStorage.getItem('ff-lang') || 'nl'; } catch(e){}
-  if (!I18N[lang]) lang = 'nl';
-  function t(k){ return I18N[lang][k]; }
-
-  var form = document.getElementById('login-form');
-  var email = document.getElementById('email');
-  var password = document.getElementById('password');
-  var pwToggle = document.getElementById('pw-toggle');
-  var notice = document.getElementById('notice');
-  var submitBtn = document.getElementById('submit');
-  var remember = document.getElementById('remember');
-  var noticeKey = null;
-
-  function applyLanguage(){
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var k = el.dataset.i18n;
-      if (el === pwToggle) k = password.type === 'password' ? 'show' : 'hide';
-      if (el === submitBtn && submitBtn.disabled) k = 'submitting';
-      el.textContent = t(k);
-    });
-    document.querySelectorAll('[data-lang]').forEach(function(b){
-      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
-    });
-    if (noticeKey) notice.textContent = t(noticeKey);
-    ['email','password'].forEach(function(id){
-      var err = document.getElementById(id + '-err');
-      if (!err.hidden) err.textContent = t('err_' + id);
-    });
-  }
-  document.querySelectorAll('[data-lang]').forEach(function(b){
-    b.addEventListener('click', function(){
-      lang = b.dataset.lang;
-      try { localStorage.setItem('ff-lang', lang); } catch(e){}
-      applyLanguage();
-    });
-  });
-
-  pwToggle.addEventListener('click', function(){
-    var show = password.type === 'password';
-    password.type = show ? 'text' : 'password';
-    pwToggle.setAttribute('aria-pressed', show ? 'true' : 'false');
-    pwToggle.textContent = t(show ? 'hide' : 'show');
-  });
-
-  function showNotice(k){ noticeKey = k; notice.textContent = t(k); notice.hidden = false; }
-  function setError(input, bad){
-    var err = document.getElementById(input.id + '-err');
-    input.setAttribute('aria-invalid', bad ? 'true' : 'false');
-    err.hidden = !bad;
-    err.textContent = bad ? t('err_' + input.id) : '';
-  }
-  [email, password].forEach(function(input){
-    input.addEventListener('input', function(){ if (input.getAttribute('aria-invalid') === 'true') setError(input, false); });
-  });
-
-  document.getElementById('forgot').addEventListener('click', function(e){
-    e.preventDefault();
-    showNotice('forgot_note');
-  });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-    var pwBad = !password.value;
-    setError(email, emailBad);
-    setError(password, pwBad);
-    if (emailBad) { email.focus(); return; }
-    if (pwBad) { password.focus(); return; }
-
-    notice.hidden = true; noticeKey = null;
-    submitBtn.disabled = true;
-    submitBtn.textContent = t('submitting');
-    fetch(API_BASE + '/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.value.trim(), password: password.value, remember: remember.checked })
-    }).then(function(res){
-      if (res.ok) return res.json().then(function(session){
-        saveSession(session, remember.checked);
-        location.replace(PORTAL_URL);
-      });
-      if (res.status === 401) { showNotice('bad_login'); password.value = ''; password.focus(); }
-      else if (res.status === 429) showNotice('too_many');
-      else showNotice('server');
-      resetSubmit();
-    }).catch(function(){
-      showNotice('network');
-      resetSubmit();
-    });
-  });
-
-  function resetSubmit(){
-    submitBtn.disabled = false;
-    submitBtn.textContent = t('submit');
-  }
-
-  applyLanguage();
-})();
-</script>
+<script src="./js/barber-login.js"></script>
 </body>
 </html>

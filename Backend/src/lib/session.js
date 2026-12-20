@@ -1,12 +1,13 @@
 import crypto from 'node:crypto';
 
 export const SHORT_SESSION_MS = 12 * 60 * 60 * 1000;
-export const LONG_SESSION_MS = 30 * 24 * 60 * 60 * 1000;
+export const LONG_SESSION_MS = 7 * 24 * 60 * 60 * 1000;
 
 function secret() {
   const s = process.env.SESSION_SECRET;
   if (!s) throw new Error('SESSION_SECRET is not set');
-  return s;
+  // The password is part of the key: changing it signs out every device at once, also a lost phone.
+  return crypto.createHash('sha256').update(`${s}\n${process.env.BARBER_PASSWORD ?? ''}`).digest();
 }
 
 function sign(data) {

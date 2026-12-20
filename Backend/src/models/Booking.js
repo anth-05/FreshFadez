@@ -31,11 +31,16 @@ const bookingSchema = new mongoose.Schema(
     // Every quarter-hour unit this booking occupies (see coveredSlots in lib/slots.js).
     slots: { type: [String], default: undefined },
     cancelledAt: { type: Date },
+    // When the customer's details were wiped (by the barber, or automatically; see lib/privacy.js).
+    erasedAt: { type: Date },
     rescheduledFrom: { date: String, time: String },
     source: { type: String, enum: ['online', 'barber'], default: 'online' },
     // When the customer ticked "I agree with the policy & terms" while booking online (proof for
     // e.g. the 24-hour cancellation rule). Not set for appointments the barber plans in.
     policyAcceptedAt: { type: Date },
+    // Made up by the website for each attempt. The same attempt sent twice (bad connection, back button)
+    // gives back the first booking instead of a "time taken" error.
+    requestId: { type: String },
     // The online reservation fee (Mollie). While it is unpaid the booking already holds its slot;
     // a failed, cancelled or expired payment cancels the booking. The appointment is paid in the shop.
     payment: {
@@ -64,6 +69,11 @@ bookingSchema.index(
 bookingSchema.index(
   { date: 1, slots: 1 },
   { unique: true, partialFilterExpression: { status: 'confirmed', slots: { $exists: true } } }
+);
+
+bookingSchema.index(
+  { requestId: 1 },
+  { unique: true, partialFilterExpression: { status: 'confirmed', requestId: { $exists: true } } }
 );
 
 export default mongoose.model('Booking', bookingSchema);

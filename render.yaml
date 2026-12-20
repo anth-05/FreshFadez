@@ -35,6 +35,9 @@ services:
       # test_… while trying it out, live_… to take real payments. Leave empty to book without paying.
       - key: MOLLIE_API_KEY
         sync: false
+      # Wipe customer details this many days after the appointment (30 or more). Leave empty to keep them.
+      - key: DATA_RETENTION_DAYS
+        sync: false
       - key: SESSION_SECRET
         generateValue: true
       - key: ADMIN_API_KEY

@@ -15,7 +15,7 @@ async function seed() {
   await connectDB(process.env.MONGODB_URI);
 
   for (const service of SERVICES) {
-    await Service.findOneAndUpdate({ slug: service.slug }, { ...service, active: true }, { upsert: true, new: true });
+    await Service.findOneAndUpdate({ slug: service.slug }, { ...service, active: true }, { upsert: true, returnDocument: 'after' });
   }
   // Services no longer offered stay in the database (old bookings refer to them) but can't be booked.
   const { modifiedCount } = await Service.updateMany({ slug: { $nin: SERVICES.map((s) => s.slug) } }, { active: false });

@@ -13,6 +13,11 @@ export function notFound(req, res) {
 // eslint-disable-next-line no-unused-vars
 export function errorHandler(err, req, res, next) {
   const status = err.status || 500;
-  if (status === 500) console.error(err);
-  res.status(status).json({ error: err.message || 'Server error', ...(err.details && { details: err.details }) });
+  // Only messages we wrote ourselves (ApiError) go to the visitor. Anything else could give away
+  // how the database is built or what is in it, so that stays in the server log.
+  if (!(err instanceof ApiError)) {
+    if (status >= 500) console.error(err);
+    return res.status(status).json({ error: status >= 500 ? 'Server error' : 'Invalid request' });
+  }
+  res.status(status).json({ error: err.message, ...(err.details && { details: err.details }) });
 }

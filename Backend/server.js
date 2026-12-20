@@ -3,6 +3,8 @@ import { createApp } from './src/app.js';
 import { connectDB } from './src/config/db.js';
 import Booking from './src/models/Booking.js';
 import { backfillBookingSlots } from './src/lib/slots.js';
+import { syncOpenPayments } from './src/lib/mollie.js';
+import { eraseOldCustomerDetails, retentionDays } from './src/lib/privacy.js';
 
 const PORT = process.env.PORT || 4000;
 
@@ -16,8 +18,23 @@ async function main() {
   const { updated, overlapping } = await backfillBookingSlots();
   if (updated) console.log(`Stored time slots for ${updated} existing booking(s).`);
   for (const b of overlapping) {
-    console.warn(`Overlapping booking: ${b.date} ${b.time} ${b.firstName} ${b.lastName} (${b._id}). Reschedule it in the portal.`);
+    console.warn(`Overlapping booking: ${b.date} ${b.time} (${b._id}). Reschedule it in the portal.`);
   }
+
+  if ((process.env.BARBER_PASSWORD ?? '').length < 12) console.warn('BARBER_PASSWORD is short. Use at least 12 characters: it protects all customer details.');
+
+  const wipe = () =>
+    eraseOldCustomerDetails()
+      .then((n) => n && console.log(`Wiped customer details from ${n} old booking(s).`))
+      .catch((err) => console.error('Wiping old customer details failed', err));
+  if (retentionDays()) {
+    await wipe();
+    setInterval(wipe, 24 * 60 * 60 * 1000).unref();
+  }
+
+  const checkPayments = () => syncOpenPayments().catch((err) => console.error('Checking open payments failed', err));
+  checkPayments();
+  setInterval(checkPayments, 10 * 60 * 1000).unref();
 
   const app = createApp();
   app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));

@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import Booking from '../models/Booking.js';
 import { ApiError } from '../middleware/errors.js';
 
@@ -23,6 +24,8 @@ async function mollie(path, { method = 'GET', body } = {}) {
       ...(body && { 'Content-Type': 'application/json' }),
     },
     body: body && JSON.stringify(body),
+    // Don't keep a customer waiting on a payment service that doesn't answer.
+    signal: AbortSignal.timeout(15_000),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -42,7 +45,7 @@ export async function createBookingPayment(booking, { redirectBase, locale = 'nl
     body: {
       amount: { currency: 'EUR', value: bookingFee().toFixed(2) },
       description: `Fresh Fadez reservering ${booking.date} ${booking.time}`,
-      redirectUrl: `${redirectBase.replace(/\/$/, '')}/?booking=${booking._id}`,
+      redirectUrl: `${redirectBase.replace(/\/$/, '')}/${locale === 'en' ? 'en/' : ''}?booking=${booking._id}`,
       ...(webhookBase && { webhookUrl: `${webhookBase.replace(/\/$/, '')}/api/payments/webhook` }),
       locale: locale === 'en' ? 'en_US' : 'nl_NL',
       metadata: { bookingId: String(booking._id) },
@@ -51,13 +54,28 @@ export async function createBookingPayment(booking, { redirectBase, locale = 'nl
   return { id: payment.id, status: payment.status, checkoutUrl: payment._links?.checkout?.href };
 }
 
+// The checkout link of a payment that was started earlier and is still open.
+export async function openCheckoutUrl(paymentId) {
+  const payment = await mollie(`/payments/${encodeURIComponent(paymentId)}`);
+  return payment.status === 'open' ? payment._links?.checkout?.href : undefined;
+}
+
 const FAILED = ['canceled', 'expired', 'failed'];
 
 // Reads a payment's current status from Mollie (never from the webhook body) and applies it:
 // a paid fee keeps the booking, a failed one cancels it so the slot opens up again.
 export async function syncPayment(paymentId) {
   const payment = await mollie(`/payments/${encodeURIComponent(paymentId)}`);
-  const booking = await Booking.findOne({ 'payment.molliePaymentId': payment.id });
+  let booking = await Booking.findOne({ 'payment.molliePaymentId': payment.id });
+  // Mollie can report back before we have stored the payment; the booking id we sent along finds it.
+  const bookingId = payment.metadata?.bookingId;
+  if (!booking && mongoose.isValidObjectId(bookingId)) {
+    booking = await Booking.findOneAndUpdate(
+      { _id: bookingId, payment: { $exists: false } },
+      { payment: { molliePaymentId: payment.id, status: 'open', amount: bookingFee() } },
+      { returnDocument: 'after' }
+    );
+  }
   if (!booking) throw new ApiError(404, 'No booking for this payment');
   if (booking.payment.status === payment.status) return booking;
 
@@ -69,4 +87,23 @@ export async function syncPayment(paymentId) {
   }
   await booking.save();
   return booking;
+}
+
+// Safety net for missed reports from Mollie: without it an abandoned payment could keep a time
+// occupied for good. Checks payments that have been open for over 20 minutes.
+export async function syncOpenPayments(now = new Date()) {
+  if (!paymentsEnabled()) return 0;
+  const stale = await Booking.find({
+    status: 'confirmed',
+    'payment.status': { $in: ['open', 'pending', 'authorized'] },
+    createdAt: { $lt: new Date(now.getTime() - 20 * 60 * 1000) },
+  }).limit(50);
+  for (const b of stale) {
+    try {
+      await syncPayment(b.payment.molliePaymentId);
+    } catch (err) {
+      console.error(`Could not check payment ${b.payment.molliePaymentId}: ${err.message}`);
+    }
+  }
+  return stale.length;
 }

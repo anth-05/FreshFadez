@@ -5,8 +5,13 @@ import { createApp } from '../../src/app.js';
 let mongod;
 
 export async function startTestServer() {
-  mongod = await MongoMemoryServer.create();
-  await mongoose.connect(mongod.getUri());
+  // TEST_MONGODB_URI points the tests at a database you already run; each test file gets its own name.
+  if (process.env.TEST_MONGODB_URI) {
+    await mongoose.connect(process.env.TEST_MONGODB_URI, { dbName: `ff-test-${process.pid}` });
+  } else {
+    mongod = await MongoMemoryServer.create();
+    await mongoose.connect(mongod.getUri());
+  }
   process.env.ADMIN_API_KEY = 'test-admin-key';
   process.env.SESSION_SECRET = 'test-session-secret';
   process.env.BARBER_EMAIL = 'saph@freshfadez.com';
