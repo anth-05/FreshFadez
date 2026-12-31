@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
 import Booking from '../models/Booking.js';
 import { ApiError } from '../middleware/errors.js';
+import { mailEnabled } from './mail.js';
+import { deliverMails } from './notify.js';
 
 const MOLLIE_API = 'https://api.mollie.com/v2';
 
@@ -16,12 +18,13 @@ export function bookingFee() {
   return Number.isFinite(fee) && fee > 0 ? Math.round(fee * 100) / 100 : 1.5;
 }
 
-async function mollie(path, { method = 'GET', body } = {}) {
+async function mollie(path, { method = 'GET', body, idempotencyKey } = {}) {
   const res = await fetch(`${MOLLIE_API}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${process.env.MOLLIE_API_KEY}`,
       ...(body && { 'Content-Type': 'application/json' }),
+      ...(idempotencyKey && { 'Idempotency-Key': idempotencyKey }),
     },
     body: body && JSON.stringify(body),
     // Don't keep a customer waiting on a payment service that doesn't answer.
@@ -60,6 +63,58 @@ export async function openCheckoutUrl(paymentId) {
   return payment.status === 'open' ? payment._links?.checkout?.href : undefined;
 }
 
+// Gives the reservation fee back. Looks at Mollie first, so trying again never pays back twice.
+export async function refundFee(booking) {
+  const path = `/payments/${encodeURIComponent(booking.payment.molliePaymentId)}/refunds`;
+  const { _embedded } = await mollie(path);
+  const earlier = (_embedded?.refunds ?? []).some((r) => !['failed', 'canceled'].includes(r.status));
+  if (!earlier) {
+    await mollie(path, {
+      method: 'POST',
+      idempotencyKey: `cancel-${booking._id}`,
+      body: {
+        amount: { currency: 'EUR', value: booking.payment.amount.toFixed(2) },
+        description: `Fresh Fadez geannuleerd ${booking.date} ${booking.time}`,
+      },
+    });
+  }
+}
+
+const RETRY_AFTER_MS = 10 * 60 * 1000;
+const GIVE_UP_AFTER_MS = 48 * 60 * 60 * 1000;
+
+// Sends back the fees that weren't used for a new appointment in time. Each one is claimed first
+// (`processing`): from then on it can't be spent any more, also when Mollie's answer gets lost.
+export async function refundDue(now = new Date()) {
+  if (!paymentsEnabled()) return;
+  const waiting = await Booking.find({
+    status: 'cancelled',
+    $or: [
+      { 'refund.status': 'pending', 'refund.dueAt': { $lte: now } },
+      { 'refund.status': 'processing', 'refund.at': { $lte: new Date(now.getTime() - RETRY_AFTER_MS) } },
+    ],
+  }).limit(50).lean();
+  for (const b of waiting) {
+    const startedAt = b.refund.startedAt ?? now;
+    const claimed = await Booking.findOneAndUpdate(
+      { _id: b._id, status: 'cancelled', 'refund.status': b.refund.status },
+      { 'refund.status': 'processing', 'refund.startedAt': startedAt, 'refund.at': now },
+      { returnDocument: 'after' }
+    ).lean();
+    if (!claimed) continue;
+    try {
+      await refundFee(claimed);
+      await Booking.updateOne({ _id: b._id }, { 'refund.status': 'done', 'refund.at': now });
+    } catch (err) {
+      console.error(`Refund for booking ${b._id}: ${err.message}`);
+      // Keeps failing: stop and ask the shop to look at it in Mollie.
+      if (now - startedAt >= GIVE_UP_AFTER_MS) {
+        await Booking.updateOne({ _id: b._id }, { $set: { 'refund.status': 'failed', 'refund.at': now }, ...(mailEnabled() && { $addToSet: { mailsDue: 'refundFailed' } }) });
+      }
+    }
+  }
+}
+
 const FAILED = ['canceled', 'expired', 'failed'];
 
 // Reads a payment's current status from Mollie (never from the webhook body) and applies it:
@@ -79,14 +134,25 @@ export async function syncPayment(paymentId) {
   if (!booking) throw new ApiError(404, 'No booking for this payment');
   if (booking.payment.status === payment.status) return booking;
 
-  booking.payment.status = payment.status;
-  if (payment.status === 'paid') booking.payment.paidAt = new Date(payment.paidAt ?? Date.now());
-  if (FAILED.includes(payment.status) && booking.status === 'confirmed') {
-    booking.status = 'cancelled';
-    booking.cancelledAt = new Date();
-  }
-  await booking.save();
-  return booking;
+  const paid = payment.status === 'paid';
+  const confirm = paid && booking.status === 'confirmed' && mailEnabled();
+  // Only if nobody else handled this change yet: Mollie's report and the returning customer often
+  // arrive together, and the confirmation email may only go out once.
+  const updated = await Booking.findOneAndUpdate(
+    { _id: booking._id, status: booking.status, 'payment.status': booking.payment.status },
+    {
+      $set: {
+        'payment.status': payment.status,
+        ...(paid && { 'payment.paidAt': new Date(payment.paidAt ?? Date.now()) }),
+        ...(FAILED.includes(payment.status) && booking.status === 'confirmed' && { status: 'cancelled', cancelledAt: new Date() }),
+      },
+      ...(confirm && { $addToSet: { mailsDue: 'confirmation' } }),
+    },
+    { returnDocument: 'after' }
+  );
+  if (!updated) return Booking.findById(booking._id);
+  if (confirm) deliverMails(updated._id);
+  return updated;
 }
 
 // Safety net for missed reports from Mollie: without it an abandoned payment could keep a time

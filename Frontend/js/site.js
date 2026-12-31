@@ -213,11 +213,46 @@
 
   /* ---- Reservation fee (Mollie): paid online, the appointment itself is paid in the shop ---- */
   var PAYMENT = { enabled: false, fee: 0 };
+  // Booking again after cancelling: the fee paid then counts for this appointment. The reference comes
+  // from the cancel page or email (#opnieuw=…); the booking system decides whether it is still good.
+  var CREDIT = null;
+  function setCredit(ref){
+    CREDIT = ref || null;
+    try { if (ref) sessionStorage.setItem('ff-credit', ref); else sessionStorage.removeItem('ff-credit'); } catch(e){}
+    applyPaymentUi();
+  }
+  function readCredit(){
+    var m = location.hash.match(/^#opnieuw=([\w.-]{20,100})$/), ref = m && m[1];
+    // Out of the address at once, so it isn't shared or counted along.
+    if (m) history.replaceState(null, '', location.pathname + location.search);
+    else { try { ref = sessionStorage.getItem('ff-credit'); } catch(e){} }
+    if (!ref) return;
+    setCredit(ref);
+    if (m){ if (bookingDone) resetBooking(); goToBooking(1); }
+    request('/cancel/view', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: ref }) }).then(function(res){
+      if (res.status !== 404 && !res.ok) throw new Error('status ' + res.status);
+      return res.ok ? res.json() : {};
+    }).then(function(b){
+      if (CREDIT !== ref) return;
+      if (b.refund !== 'pending' || b.state !== 'cancelled') return setCredit(null);
+      // Same services as before, unless the customer already chose something.
+      if (m && !Object.keys(selected).some(function(id){ return selected[id]; })){
+        b.services.forEach(function(s){ if (SERVICES.some(function(x){ return x.id === s.slug; })) selected[s.slug] = true; });
+        renderServices();
+      }
+    }).catch(function(err){ console.error(err); });
+  }
+  window.addEventListener('hashchange', function(){ if (/^#opnieuw=/.test(location.hash)) readCredit(); });
+
   function applyPaymentUi(){
     document.getElementById('summary-fee').hidden = !PAYMENT.enabled;
+    document.querySelectorAll('[data-credit]').forEach(function(el){ el.hidden = !(CREDIT && PAYMENT.enabled); });
+    document.getElementById('summary-fee-label').textContent = t(CREDIT ? 'pay_credit_label' : 'pay_fee_label');
     var btn = document.getElementById('confirm-btn');
     if (!btn.classList.contains('busy')) btn.textContent = confirmLabel();
     if (selectedTime) renderSummary();
+    // The emails can be off (see mailEnabled in the backend); then keep the built-in text.
+    if (PAYMENT.emails) document.getElementById('bk-keep').firstChild.nodeValue = t('modal_keep_mail') + ' ';
     var note = document.getElementById('fee-note');
     if (note){ note.hidden = !PAYMENT.enabled; note.textContent = t('price_fee').replace('{fee}', euro(PAYMENT.fee)); }
   }
@@ -360,7 +395,7 @@
     }
     return attempt.id;
   }
-  function confirmLabel(){ return PAYMENT.enabled ? t('pay_confirm').replace('{fee}', euro(PAYMENT.fee)) : t('modal_confirm'); }
+  function confirmLabel(){ return PAYMENT.enabled && !CREDIT ? t('pay_confirm').replace('{fee}', euro(PAYMENT.fee)) : t('modal_confirm'); }
   function resetConfirm(){
     var btn = document.getElementById('confirm-btn');
     btn.classList.remove('disabled','busy');
@@ -392,6 +427,7 @@
       lang: currentLang
     };
 
+    if (CREDIT) payload.creditRef = CREDIT;
     payload.requestId = requestIdFor(payload);
     request('/bookings', {
       method: 'POST',
@@ -402,6 +438,14 @@
       return res.json().catch(function(err){ if (res.ok) throw err; return {}; }).then(function(body){ return { res: res, body: body }; });
     }).then(function(r){
       if (!r.res.ok){
+        // The earlier fee was sent back or used meanwhile: say so and let the customer decide to pay.
+        if (r.res.status === 409 && r.body.details && r.body.details.credit === 'gone'){
+          setCredit(null);
+          resetConfirm();
+          errorEl.textContent = t('pay_credit_gone');
+          errorEl.classList.add('show');
+          return;
+        }
         resetConfirm();
         // The time was taken (or ran out) meanwhile: explain it on the time step the client is sent back to.
         if (r.res.status === 409){
@@ -423,8 +467,11 @@
         window.location.href = r.body.checkoutUrl;
         return;
       }
+      if (payload.creditRef) setCredit(null);
       resetConfirm();
-      showResult('confirmed');
+      var fee = r.body.payment;
+      if (fee && fee.status === 'paid') showResult('paid', { date: r.body.date, time: r.body.time, fee: fee.amount, totalPrice: r.body.totalPrice });
+      else showResult('confirmed');
     }).catch(function(err){
       console.error(err);
       errorEl.textContent = t(navigator.onLine === false ? 'ui_offline' : 'ui_booking_error');
@@ -669,4 +716,5 @@
   loadPaymentConfig();
   var returnId = new URLSearchParams(location.search).get('booking');
   if (returnId) checkPayment(returnId, 0); else resumePayment();
+  readCredit();
 })();

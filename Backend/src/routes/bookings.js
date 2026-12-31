@@ -6,6 +6,9 @@ import { ApiError } from '../middleware/errors.js';
 import { adminAuth } from '../middleware/adminAuth.js';
 import { BOOKABLE_DAYS_AHEAD } from '../config/businessHours.js';
 import { createBooking, parseCustomer } from '../lib/newBooking.js';
+import { mailEnabled } from '../lib/mail.js';
+import { deliverMails } from '../lib/notify.js';
+import { claimCredit, creditUsable } from '../lib/credit.js';
 import { bookingFee, createBookingPayment, openCheckoutUrl, paymentsEnabled, syncPayment } from '../lib/mollie.js';
 
 const router = Router();
@@ -18,6 +21,27 @@ function publicBooking(booking) {
   return Object.fromEntries(keep.filter((k) => b[k] !== undefined).map((k) => [k, b[k]]));
 }
 
+// The fee of an earlier, cancelled appointment was sent back (or used) in the meantime. The website
+// explains it and lets the customer pay as usual.
+const creditGone = () => new ApiError(409, 'The earlier booking fee is no longer available', { credit: 'gone' });
+
+// Books with the fee paid for an earlier appointment, so nothing has to be paid again.
+async function payWithCredit(req, res, booking) {
+  const payment = await claimCredit(req.body.creditRef, booking._id);
+  if (!payment) {
+    // Never send someone to a payment they weren't told about.
+    await Booking.updateOne({ _id: booking._id, payment: { $exists: false } }, { status: 'cancelled', cancelledAt: new Date() });
+    throw creditGone();
+  }
+  const { molliePaymentId, amount, paidAt } = payment;
+  await Booking.updateOne(
+    { _id: booking._id, payment: { $exists: false } },
+    { payment: { molliePaymentId, amount, paidAt, status: 'paid' }, ...(mailEnabled() && { mailsDue: ['confirmation'] }) }
+  );
+  deliverMails(booking._id);
+  res.status(201).json(publicBooking(await Booking.findById(booking._id)));
+}
+
 // Takes the customer to Mollie for the reservation fee, or straight to "confirmed" without payments.
 // Works for a new booking and for one whose answer never reached the customer.
 async function answer(req, res, booking) {
@@ -26,6 +50,8 @@ async function answer(req, res, booking) {
     const checkoutUrl = booking.payment.status === 'open' ? await openCheckoutUrl(booking.payment.molliePaymentId) : undefined;
     return res.status(201).json({ ...publicBooking(booking), checkoutUrl });
   }
+
+  if (req.body.creditRef !== undefined) return payWithCredit(req, res, booking);
 
   // The booking holds its slot while the customer pays the reservation fee at Mollie.
   const redirectBase = process.env.FRONTEND_URL || req.get('origin');
@@ -71,6 +97,7 @@ router.post(
 
     const earlier = await earlierAttempt(requestId);
     if (earlier) return answer(req, res, earlier);
+    if (req.body.creditRef !== undefined && paymentsEnabled() && !(await creditUsable(req.body.creditRef))) throw creditGone();
     let booking;
     try {
       booking = await createBooking({
@@ -79,7 +106,13 @@ router.post(
         date,
         time,
         maxDaysAhead: BOOKABLE_DAYS_AHEAD,
-        extra: { policyAcceptedAt: new Date(), ...(requestId && { requestId }) },
+        extra: {
+          policyAcceptedAt: new Date(),
+          lang: req.body.lang === 'en' ? 'en' : 'nl',
+          ...(requestId && { requestId }),
+          // With a fee to pay, the confirmation goes out once that is paid (see syncPayment).
+          ...(!paymentsEnabled() && mailEnabled() && { mailsDue: ['confirmation'] }),
+        },
       });
     } catch (err) {
       // Sent twice at the same moment: the "other" booking in the way is this customer's own.
@@ -87,6 +120,7 @@ router.post(
       if (!own) throw err;
       booking = own;
     }
+    if (booking.mailsDue?.length) deliverMails(booking._id);
     return answer(req, res, booking);
   })
 );
@@ -129,7 +163,7 @@ router.patch(
     try {
       booking = await Booking.findByIdAndUpdate(
         req.params.id,
-        status === 'cancelled' ? { status, cancelledAt: new Date() } : { status, $unset: { cancelledAt: 1 } },
+        status === 'cancelled' ? { status, cancelledAt: new Date() } : { status, $unset: { cancelledAt: 1, cancelledBy: 1, cancelledLate: 1 } },
         { returnDocument: 'after' }
       );
     } catch (err) {

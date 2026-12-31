@@ -8,7 +8,9 @@ import P from './pages.mjs';
 import S from './strings.mjs';
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'Frontend');
-const FILES = { home: { nl: '', en: 'en/' }, work: { nl: 'ons-werk.html', en: 'en/our-work.html' }, prices: { nl: 'prijzen.html', en: 'en/prices.html' }, about: { nl: 'over-ons.html', en: 'en/about.html' }, faq: { nl: 'vragen.html', en: 'en/faq.html' }, contact: { nl: 'contact.html', en: 'en/contact.html' }, terms: { nl: 'voorwaarden.html', en: 'en/terms.html' }, privacy: { nl: 'privacy.html', en: 'en/privacy.html' } };
+const FILES = { home: { nl: '', en: 'en/' }, work: { nl: 'ons-werk.html', en: 'en/our-work.html' }, prices: { nl: 'prijzen.html', en: 'en/prices.html' }, about: { nl: 'over-ons.html', en: 'en/about.html' }, faq: { nl: 'vragen.html', en: 'en/faq.html' }, contact: { nl: 'contact.html', en: 'en/contact.html' }, terms: { nl: 'voorwaarden.html', en: 'en/terms.html' }, privacy: { nl: 'privacy.html', en: 'en/privacy.html' }, cancel: { nl: 'annuleren.html', en: 'en/cancel.html' } };
+// Reached from the confirmation email only: kept out of search engines, the sitemap and statistics.
+const PRIVATE = ['cancel'];
 const url = (page, lang) => `${C.site}/${FILES[page][lang]}`;
 const vars = { ...C, legal: C.legalName || 'Fresh Fadez' };
 const fill = (s, u = {}) => s.replace(/\{(\w+)\}/g, (m, k) => { const v = { ...vars, ...u }[k]; return typeof v === 'string' ? v : m; });
@@ -32,7 +34,7 @@ ${Object.entries({ back: 'M19 12H5M11 6l-6 6 6 6', 'chev-l': 'M15 6l-6 6 6 6', '
 const icon = (id, size) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#ff-${id}"/></svg>`;
 
 function head({ page, lang, title, desc, base, extra = '', robots = 'index,follow,max-image-preview:large' }) {
-  const links = page ? `<link rel="canonical" href="${url(page, lang)}">
+  const links = page && !PRIVATE.includes(page) ? `<link rel="canonical" href="${url(page, lang)}">
 <link rel="alternate" hreflang="nl" href="${url(page, 'nl')}">
 <link rel="alternate" hreflang="en" href="${url(page, 'en')}">
 <link rel="alternate" hreflang="x-default" href="${url(page, 'nl')}">
@@ -102,6 +104,7 @@ function popup(lang, base) {
 
     <div class="bk-step" id="bk-step-1" data-step="1">
       <div class="bk-head"><h2 class="bk-head-title">${s.modal_step1_title}</h2>${close}</div>
+      <p class="bk-credit" data-credit hidden>${s.pay_credit_note}</p>
       <div class="bk-service-groups" id="bk-service-groups"></div>
       <div class="bk-footer">
         <div><div class="bk-total-label">${s.modal_total}</div><div class="bk-total-price" id="bk-total-price">${euro(0, lang)}</div></div>
@@ -112,6 +115,7 @@ function popup(lang, base) {
     <div class="bk-step" id="bk-step-2" data-step="2">
       <div class="bk-head">${back(2)}<h2 class="bk-head-title">${s.modal_step2_title}</h2>${close}</div>
       <div class="bk-info-row"><span class="bk-info-mark"><img src="${base}images/ff-logo-white.svg" alt="" width="23" height="17"></span><div><div class="bk-info-name">Fresh Fadez</div><div class="bk-info-sub">${C.street}, ${C.city}</div></div></div>
+      <p class="bk-credit" data-credit hidden>${s.pay_credit_note}</p>
       <div class="bk-date-row">
         <button type="button" class="bk-date-nav" id="bk-date-prev" aria-label="${t.bkWeekPrev}">${icon('chev-l', 16)}</button>
         <div class="bk-date-strip" id="bk-date-strip"></div>
@@ -138,7 +142,7 @@ function popup(lang, base) {
           <div class="bk-summary-meta" id="summary-duration"></div>
           <div id="summary-items"></div>
           <div class="bk-summary-total"><span>${s.modal_total}</span><span id="summary-total"></span></div>
-          <div class="bk-fee" id="summary-fee" hidden><div class="bk-fee-row"><span>${s.pay_fee_label}</span><span id="summary-fee-amount"></span></div><div class="bk-fee-note" id="summary-fee-note"></div></div>
+          <div class="bk-fee" id="summary-fee" hidden><div class="bk-fee-row"><span id="summary-fee-label">${s.pay_fee_label}</span><span id="summary-fee-amount"></span></div><div class="bk-fee-note" id="summary-fee-note"></div></div>
         </div>
         <label class="bk-checkline"><input id="f-agree" type="checkbox" required aria-describedby="f-agree-msg"><span>${esc(s.modal_agree)}</span></label>
         <span class="bk-msg" id="f-agree-msg" role="alert"></span>
@@ -192,7 +196,7 @@ const bookBtn = (lang, cls) => `<button type="button" class="btn ${cls}" data-op
 function shell({ page, lang, base, headHtml, hero = '', body }) {
   const t = P[lang], s = S[lang];
   const nav = NAV.map(([p, k]) => `<a href="${to(p, lang, base)}"${p === page ? ' aria-current="page"' : ''}>${t[k]}</a>`).join('');
-  const runtime = Object.fromEntries(Object.entries(s).filter(([k]) => /^(ui_|pay_|modal_|svc_|cat_|days|months|dayNames|err_|menu_|price_)/.test(k)));
+  const runtime = Object.fromEntries(Object.entries(s).filter(([k]) => /^(ui_|pay_|can_|modal_|svc_|cat_|days|months|dayNames|err_|menu_|price_)/.test(k)));
   return `${headHtml}
 <body${hero ? '' : ' class="plain"'} id="${hero ? 'body' : 'top'}">
 <a class="skip" href="#main">${t.skip}</a>
@@ -220,7 +224,7 @@ ${body}
 ${footer(lang, base)}
 <script type="application/json" id="ff-data">${json({ lang, base, services: C.services, t: runtime }).replace(/\n\s*/g, '')}</script>
 <script src="${base}js/site.js" defer></script>
-<script src="${base}js/track.js" defer></script>
+${page === 'cancel' ? `<script src="${base}js/cancel.js" defer></script>` : `<script src="${base}js/track.js" defer></script>`}
 <!-- chat-demo (hidden; uncomment to show): <script src="${base}chat-demo.js" defer></script> -->
 </body>
 </html>
@@ -257,7 +261,23 @@ const visitSection = (lang, h, p) => `<section class="visit wrap" id="visit">
       ${facts(lang)}
     </div>
   </section>`;
-const teamLine = (lang, base) => { const t = P[lang], j = C.jonevan; return `<div class="team-line" id="team">${j.photo ? `<img src="${base}images/${j.photo}" alt="Jonevan" width="88" height="110" loading="lazy">` : ''}<p>${t.team}${j.salonized ? ` <a href="${esc(j.salonized)}" target="_blank" rel="noopener">${t.teamBook}</a>` : ''}</p></div>`; };
+const teamLine = (lang, base) => {
+  const t = P[lang];
+  const row = (b) => `<li>${b.photo ? `<img src="${base}images/${b.photo}" alt="${esc(b.name)}" width="88" height="110" loading="lazy">` : ''}<a href="${esc(b.booking)}" target="_blank" rel="noopener">${t.teamBook.replace('{name}', esc(b.name))}</a></li>`;
+  return C.barbers.length ? `<div class="team-line" id="team"><p>${t.team}</p><ul>${C.barbers.map(row).join('')}</ul></div>` : '';
+};
+
+// Homepage, straight after the prices: portrait, name and booking link per barber.
+const barberSection = (lang, base) => {
+  const t = P[lang];
+  if (!C.barbers.length) return '';
+  const names = new Intl.ListFormat(lang).format(C.barbers.map((b) => b.name));
+  const card = (b) => `<li class="barber">${b.photo ? `<img class="barber-pic" src="${base}images/${b.photo}" alt="${esc(b.name)}, barber" width="720" height="900" loading="lazy" decoding="async">` : `<div class="barber-pic empty" aria-hidden="true"><img src="${base}images/ff-logo-white.svg" alt="" width="96" height="72" loading="lazy"></div>`}<h3>${esc(b.name)}</h3><a class="btn btn-ink" href="${esc(b.booking)}" target="_blank" rel="noopener" aria-label="${esc(t.teamBook.replace('{name}', b.name))}">${t.book}</a></li>`;
+  return `<section class="barbers wrap" id="barbers">
+    <div><h2 class="h2">${t.barbersH}</h2><p class="lede">${t.barbersP.replace('{names}', esc(names))}</p></div>
+    <ul class="barber-list">${C.barbers.map(card).join('')}</ul>
+  </section>`;
+};
 
 /* ---------- Pages ---------- */
 function home(lang) {
@@ -274,6 +294,8 @@ function home(lang) {
 </header>
 <div class="ticker" aria-hidden="true"><div class="ticker-track">${tick}</div></div>`;
   const body = `  <section class="prices wrap" id="prices"><h2 class="h2">${t.priceH}</h2><p class="lede">${t.priceP}</p>${priceList(lang)}${more('prices', t.morePrices, lang, base)}</section>
+
+  ${barberSection(lang, base)}
 
   <section class="work wrap" id="work">
     <div class="work-head"><h2 class="h2">${t.workH}</h2><p class="lede">${t.workP}</p></div>
@@ -306,7 +328,7 @@ function home(lang) {
 
 function sub({ page, lang, title, desc, name, body, extra = '', robots, base: b }) {
   const base = b ?? (lang === 'en' ? '../' : './');
-  return shell({ page, lang, base, body, headHtml: head({ page, lang, title, desc, base, robots, extra: `${page ? crumbs(page, lang, name) : ''}${extra}` }) });
+  return shell({ page, lang, base, body, headHtml: head({ page, lang, title, desc, base, robots, extra: `${page && !PRIVATE.includes(page) ? crumbs(page, lang, name) : ''}${extra}` }) });
 }
 const intro = (h1, p = '') => `  <header class="page-head wrap"><h1>${h1}</h1>${p ? `<p class="lede">${p}</p>` : ''}</header>`;
 
@@ -333,14 +355,20 @@ for (const lang of ['nl', 'en']) {
   <section class="contact wrap"><div class="visit-card">${facts(lang)}<div class="visit-copy"><h2>${t.parkH}</h2><p>${t.parkP}</p>${bookBtn(lang, 'btn-white')}</div></div></section>` }));
   write(FILES.terms[lang], sub({ page: 'terms', lang, name: t.terms, title: t.termsTitle, desc: t.termsDesc, body: `<div class="doc wrap"><h1>${t.terms}</h1><p class="lede">${t.termsLede}</p>${[1, 2, 3, 4, 5].map((n) => `<h2>${s[`pol${n}_title`]}</h2>${termBodies(s, n)}`).join('\n')}</div>` }));
   write(FILES.privacy[lang], sub({ page: 'privacy', lang, name: t.privacy, title: t.privacyTitle, desc: t.privacyDesc, body: `<div class="doc wrap"><h1>${t.privacy}</h1>${fill(t.privacyBody)}<p class="meta">${t.updated}</p></div>` }));
+  write(FILES.cancel[lang], sub({ page: 'cancel', lang, title: t.cancelTitle, robots: 'noindex,nofollow', body: `<div class="doc cancel wrap" id="cancel" data-phone="${C.phone}" data-phone-label="${C.phoneLabel}" data-home="${to('home', lang, base) || './'}">
+    <h1 id="cancel-h" tabindex="-1">${t.cancelH}</h1>
+    <div class="cancel-card" id="cancel-card" hidden><div class="cancel-when" id="cancel-when"></div><div class="cancel-what" id="cancel-what"></div></div>
+    <div id="cancel-text" aria-live="polite"><p class="lede">${s.can_loading}</p></div>
+    <div id="cancel-actions"></div>
+  </div>` }));
 }
 // Served for any address that doesn't exist, so it uses paths from the root.
 write('404.html', sub({ lang: 'nl', title: P.nl.nfTitle, base: '/', robots: 'noindex', body: `<div class="doc wrap"><h1>${P.nl.nfH}</h1><p class="lede">${P.nl.nfP}</p><a class="btn btn-ink" href="/">${P.nl.nfBtn}</a><p>${P.nl.nfAlt}</p></div>` }));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${Object.keys(FILES).flatMap((p) => ['nl', 'en'].map((l) => `  <url><loc>${url(p, l)}</loc><lastmod>${C.updated}</lastmod>${['nl', 'en'].map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${url(p, a)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${url(p, 'nl')}"/></url>`)).join('\n')}
+${Object.keys(FILES).filter((p) => !PRIVATE.includes(p)).flatMap((p) => ['nl', 'en'].map((l) => `  <url><loc>${url(p, l)}</loc><lastmod>${C.updated}</lastmod>${['nl', 'en'].map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${url(p, a)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${url(p, 'nl')}"/></url>`)).join('\n')}
 </urlset>
 `);
 
-const missing = [['legalName', C.legalName], ['kvk', C.kvk], ['btw', C.btw], ['jonevan.salonized', C.jonevan.salonized], ['jonevan.photo', C.jonevan.photo]].filter(([, v]) => !v).map(([k]) => k);
+const missing = [['legalName', C.legalName], ['kvk', C.kvk], ['btw', C.btw], ...C.barbers.map((b) => [`photo ${b.name}`, b.photo])].filter(([, v]) => !v).map(([k]) => k);
 console.log(`Built ${Object.keys(FILES).length * 2 + 1} pages.${missing.length ? ` Still empty in config.mjs: ${missing.join(', ')}` : ''}`);

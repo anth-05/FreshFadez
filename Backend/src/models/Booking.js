@@ -31,6 +31,26 @@ const bookingSchema = new mongoose.Schema(
     // Every quarter-hour unit this booking occupies (see coveredSlots in lib/slots.js).
     slots: { type: [String], default: undefined },
     cancelledAt: { type: Date },
+    // Set when the customer cancelled through the link in the confirmation email.
+    cancelledBy: { type: String, enum: ['customer'] },
+    cancelledLate: { type: Boolean }, // within 24 hours of the appointment
+    // What happens to the reservation fee after cancelling on time (see lib/credit.js).
+    refund: {
+      type: new mongoose.Schema(
+        {
+          status: { type: String, enum: ['pending', 'used', 'processing', 'done', 'failed'] },
+          dueAt: { type: Date }, // from then on it goes back to the customer
+          startedAt: { type: Date }, // first attempt to send it back
+          at: { type: Date }, // last change
+          usedBy: { type: mongoose.Schema.Types.ObjectId }, // the new booking it was spent on
+        },
+        { _id: false }
+      ),
+      default: undefined,
+    },
+    // Emails that still have to go out (see lib/notify.js), and the language the customer booked in.
+    mailsDue: { type: [String], default: undefined },
+    lang: { type: String, enum: ['nl', 'en'], default: 'nl' },
     // When the customer's details were wiped (by the barber, or automatically; see lib/privacy.js).
     erasedAt: { type: Date },
     rescheduledFrom: { date: String, time: String },

@@ -4,6 +4,7 @@ export default {
     title: 'Kapper Lelystad voor fades en baard | Fresh Fadez',
     desc: 'Kapper in Lelystad voor taper fades, skin fades en baard. Barbershop Fresh Fadez, De Waag 8. Knippen met baard € 25. Boek direct online.',
     og: 'Knippen, skin fades en baard aan De Waag 8 in Lelystad. Bekijk de prijzen en boek direct online.',
+    cancelTitle: 'Afspraak annuleren | Fresh Fadez', cancelH: 'Afspraak annuleren',
     noscript: 'Online boeken werkt alleen met JavaScript. Bel voor een afspraak', skip: 'Naar de inhoud', home: 'Fresh Fadez, home', nav: 'Hoofdmenu', langs: 'Taal',
     n_work: 'Ons werk', n_prices: 'Prijzen', n_about: 'Over ons', n_faq: 'Vragen', n_contact: 'Contact',
     cta: 'Afspraak maken', toTop: 'Naar boven',
@@ -21,7 +22,7 @@ export default {
     about: ['Fresh Fadez is een barbershop in Lelystad, aan De Waag 8. Hier draait alles om strakke fades, scherpe lijnen en een baard die bij je gezicht past. Je komt hier alleen op afspraak, dus de stoel is op dat moment helemaal voor jou.',
       'Of je nu komt voor een skin fade, een complete knipbeurt met baard of een kids cut: we bespreken eerst wat je wilt en gaan dan pas knippen.'],
     sign: 'Oprichter van Fresh Fadez', aboutAlt: 'De oprichter van Fresh Fadez in een kappersstoel voor de muur met het logo',
-    team: '<strong>Jonevan</strong> knipt ook in de zaak, met een eigen agenda.', teamBook: 'Boek bij Jonevan via Salonized',
+    team: 'Ook in de zaak, elk met een eigen agenda:', teamBook: 'Boek bij {name} via Calendly', barbersH: 'Boek bij een andere barber', barbersP: '{names} knippen ook bij Fresh Fadez. Ze hebben een eigen agenda op Calendly.',
     whyH: 'Op afspraak of een inloopkapper?', whyP: 'Allebei kan goed zijn. Dit is het verschil als je bij ons boekt.',
     whyUs: 'Fresh Fadez, op afspraak', whyThem: 'Inloopkapper',
     why: [['Wachten', 'Je kiest zelf je tijd en die is voor jou gereserveerd', 'Je wacht op je beurt, kort of lang'],
@@ -38,7 +39,7 @@ export default {
     faq: [['Wat kost een knipbeurt bij Fresh Fadez?', 'Knippen inclusief baard kost € 25. Een contour of baardtrim kost € 12,50 en een knipbeurt voor kinderen tot 11 jaar € 20.'],
       ['Kan ik ook zonder afspraak langskomen?', 'Nee, Fresh Fadez werkt alleen op afspraak. Je boekt online en kunt tot 14 dagen vooruit een tijd kiezen.'],
       ['Hoe lang duurt een afspraak?', 'Voor knippen met baard, een contour of een kids cut staat een uur. Een baardtrim duurt ongeveer 30 minuten.'],
-      ['Kan ik mijn afspraak verzetten of annuleren?', 'Ja, tot 24 uur van tevoren kan dat kosteloos. Bel of stuur een bericht naar {phoneLabel}. Daarna gelden de <a href="{u_terms}">voorwaarden</a>.'],
+      ['Kan ik mijn afspraak verzetten of annuleren?', 'Ja, je afspraak annuleren of verzetten kan gratis tot 24 uur van tevoren. Annuleren doe je met de link in je bevestigingsmail. Verzetten? Bel of stuur een bericht naar {phoneLabel}. Binnen 24 uur gelden de <a href="{u_terms}">voorwaarden</a>.'],
       ['Wat als ik te laat ben?', 'Ben je 15 minuten of meer te laat, dan vervalt je afspraak. Bel dus even als je vertraging hebt.'],
       ['Moet ik mijn haar van tevoren wassen?', 'Ja, kom met schoon en gewassen haar. Dat is beter voor het resultaat.'],
       ['Waar zit Fresh Fadez?', 'Aan De Waag 8, 8232 DG in Lelystad. Open van maandag tot en met zaterdag, zondag gesloten.']],
@@ -65,14 +66,14 @@ export default {
     termsTitle: 'Voorwaarden | Fresh Fadez Lelystad', termsDesc: 'De voorwaarden voor een afspraak bij barbershop Fresh Fadez in Lelystad: op tijd komen, annuleren, verzetten en contactgegevens.',
     termsLede: 'Deze voorwaarden gelden voor elke afspraak bij Fresh Fadez. Bij het boeken ga je ermee akkoord.',
     privacyTitle: 'Privacyverklaring | Fresh Fadez Lelystad', privacyDesc: 'Welke gegevens barbershop Fresh Fadez in Lelystad gebruikt als je online een afspraak boekt, waarvoor, en wat je rechten zijn.',
-    updated: 'Laatst bijgewerkt: 20 december 2026',
+    updated: 'Laatst bijgewerkt: 31 december 2026',
     privacyBody: `<p class="lede">Als je online een afspraak maakt, hebben we een paar gegevens van je nodig. Hier lees je welke, waarvoor en wat je rechten zijn.</p>
 <h2>Wie is verantwoordelijk?</h2><p>{legal}, {street}, {postcode} {city}. Vragen over je gegevens? Mail <a href="mailto:{email}">{email}</a> of bel <a href="tel:{phone}">{phoneLabel}</a>.</p>
 <h2>Welke gegevens gebruiken we?</h2><ul><li>Je voor- en achternaam, e-mailadres en telefoonnummer</li><li>De behandeling, datum en tijd die je kiest</li><li>Wat je zelf bij de opmerkingen invult</li><li>Wanneer je akkoord ging met de voorwaarden</li><li>Als je reserveringskosten betaalt: het bedrag en of de betaling is gelukt</li></ul><p>Vul bij de opmerkingen geen medische of andere gevoelige gegevens in.</p>
 <h2>Waarvoor en waarom mag dat?</h2><p>We gebruiken je gegevens om je afspraak in te plannen, uit te voeren en contact op te nemen als er iets verandert. Dat is nodig voor de overeenkomst die je met ons maakt. Gegevens over betalingen bewaren we omdat de belastingwet dat vraagt. We beveiligen het boekingssysteem tegen misbruik; daar hebben we een gerechtvaardigd belang bij. We gebruiken je gegevens niet voor reclame.</p>
-<h2>Wie ziet je gegevens?</h2><p>De barber die je afspraak beheert. Daarnaast werken we met bedrijven die de techniek verzorgen: Render voor de website en het boekingssysteem, MongoDB voor de database, Mollie voor online betalingen, en Google Analytics voor bezoekersstatistieken als je daarmee akkoord gaat. Branch bouwt en onderhoudt de website. Render, MongoDB en Google zijn Amerikaanse bedrijven, dus je gegevens kunnen buiten de EU worden verwerkt. We verkopen je gegevens nooit.</p><p>Boek je via Salonized bij een andere barber in de zaak, dan geldt daar ook de privacyverklaring van Salonized.</p>
+<h2>Wie ziet je gegevens?</h2><p>De barber die je afspraak beheert. Daarnaast werken we met bedrijven die de techniek verzorgen: Render voor de website en het boekingssysteem, MongoDB voor de database, Mollie voor online betalingen, en Google Analytics voor bezoekersstatistieken als je daarmee akkoord gaat. Branch bouwt en onderhoudt de website en verstuurt de e-mails over je afspraak via Gmail van Google. Render, MongoDB en Google zijn Amerikaanse bedrijven, dus je gegevens kunnen buiten de EU worden verwerkt. We verkopen je gegevens nooit.</p><p>Boek je via Calendly bij een andere barber in de zaak, dan geldt daar ook de privacyverklaring van Calendly.</p>
 <h2>Hoe lang bewaren we ze?</h2><p>Niet langer dan nodig is voor je afspraak en het contact daarover. Gegevens die bij onze administratie horen, bewaren we 7 jaar, omdat de Belastingdienst dat vraagt.</p>
-<h2>Cookies en statistieken</h2><p>Alleen als je in de cookiemelding op Accepteren klikt, gebruiken we Google Analytics om te zien hoe bezoekers de website gebruiken, bijvoorbeeld welke pagina’s ze bekijken en of ze de afspraakknop openen. Google plaatst daarvoor cookies (_ga), die maximaal 2 jaar blijven staan. Google-signalen en advertentiepersonalisatie staan uit, en wat je invult bij het boeken gaat nooit naar Google. Google kan gegevens in de Verenigde Staten verwerken; Google is aangesloten bij het EU-VS Data Privacy Framework. Klik je op Weigeren, dan plaatsen we niets. Je kunt je keuze altijd wijzigen via Cookie-instellingen onderaan de pagina. Tijdens een betaling onthoudt je browser alleen welke afspraak erbij hoort, tot je klaar bent of het tabblad sluit.</p>
+<h2>Cookies en statistieken</h2><p>Alleen als je in de cookiemelding op Accepteren klikt, gebruiken we Google Analytics om te zien hoe bezoekers de website gebruiken, bijvoorbeeld welke pagina’s ze bekijken en of ze de afspraakknop openen. Google plaatst daarvoor cookies (_ga), die maximaal 2 jaar blijven staan. Google-signalen en advertentiepersonalisatie staan uit, en wat je invult bij het boeken gaat nooit naar Google Analytics. Google kan gegevens in de Verenigde Staten verwerken; Google is aangesloten bij het EU-VS Data Privacy Framework. Klik je op Weigeren, dan plaatsen we niets. Je kunt je keuze altijd wijzigen via Cookie-instellingen onderaan de pagina. Tijdens een betaling, of als je na het annuleren opnieuw boekt, onthoudt je browser alleen welke afspraak erbij hoort, tot je klaar bent of het tabblad sluit.</p>
 <h2>Je rechten</h2><p>Je mag je gegevens inzien, laten verbeteren, laten verwijderen of meenemen. Ook mag je bezwaar maken of vragen om het gebruik te beperken. Stuur een mail en we reageren binnen een maand. Kom je er met ons niet uit, dan kun je een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>`,
     nfTitle: 'Pagina niet gevonden | Fresh Fadez', nfH: 'Deze pagina bestaat niet', nfP: 'De link klopt niet of de pagina is verplaatst. Vanaf de homepage kun je meteen een afspraak maken.', nfBtn: 'Naar de homepage',
     nfAlt: 'This page does not exist. <a href="/en/" lang="en">Go to the English homepage</a>.',
@@ -81,6 +82,7 @@ export default {
     title: 'Barber in Lelystad for fades and beards | Fresh Fadez',
     desc: 'Barber in Lelystad for taper fades, skin fades and beards. Fresh Fadez, De Waag 8. Haircut with beard €25. Book online, no account needed.',
     og: 'Haircuts, skin fades and beards at De Waag 8 in Lelystad. See the prices and book online.',
+    cancelTitle: 'Cancel your appointment | Fresh Fadez', cancelH: 'Cancel appointment',
     noscript: 'Online booking needs JavaScript. To make an appointment, call', skip: 'Skip to content', home: 'Fresh Fadez, home', nav: 'Main menu', langs: 'Language',
     n_work: 'Our work', n_prices: 'Prices', n_about: 'About', n_faq: 'Questions', n_contact: 'Contact',
     cta: 'Book an appointment', toTop: 'Back to top',
@@ -98,7 +100,7 @@ export default {
     about: ['Fresh Fadez is a barbershop in Lelystad, at De Waag 8. It’s all about clean fades, sharp lines and a beard that suits your face. We work by appointment only, so at that moment the chair is all yours.',
       'Whether you come in for a skin fade, a full cut with beard or a kids cut: we talk through what you want first, and only then start cutting.'],
     sign: 'Founder of Fresh Fadez', aboutAlt: 'The founder of Fresh Fadez in a barber chair in front of the logo wall',
-    team: '<strong>Jonevan</strong> also cuts in the shop, with his own calendar.', teamBook: 'Book with Jonevan on Salonized',
+    team: 'Also in the shop, each with their own calendar:', teamBook: 'Book with {name} on Calendly', barbersH: 'Book another barber', barbersP: '{names} also cut at Fresh Fadez. They have their own calendars on Calendly.',
     whyH: 'By appointment or walk-in?', whyP: 'Both can be good. This is what’s different when you book with us.',
     whyUs: 'Fresh Fadez, by appointment', whyThem: 'Walk-in barber',
     why: [['Waiting', 'You choose your time and it’s reserved for you', 'You wait for your turn, short or long'],
@@ -115,7 +117,7 @@ export default {
     faq: [['How much is a haircut at Fresh Fadez?', 'A haircut including beard is €25. A contour or beard trim is €12.50 and a haircut for children up to 11 is €20.'],
       ['Can I come by without an appointment?', 'No, Fresh Fadez works by appointment only. You book online and can pick a time up to 14 days ahead.'],
       ['How long does an appointment take?', 'A haircut with beard, a contour or a kids cut is an hour. A beard trim takes about 30 minutes.'],
-      ['Can I move or cancel my appointment?', 'Yes, that’s free up to 24 hours before. Call or message {phoneLabel}. After that, the <a href="{u_terms}">terms</a> apply.'],
+      ['Can I move or cancel my appointment?', 'Yes, you can cancel or move your appointment for free up to 24 hours before. To cancel, use the link in your confirmation email. To move it, call or message {phoneLabel}. Within 24 hours, the <a href="{u_terms}">terms</a> apply.'],
       ['What if I’m late?', 'If you’re 15 minutes late or more, your appointment is cancelled. So give us a call if you’re delayed.'],
       ['Should I wash my hair first?', 'Yes, come with clean, washed hair. It’s better for the result.'],
       ['Where is Fresh Fadez?', 'At De Waag 8, 8232 DG in Lelystad. Open Monday to Saturday, closed on Sunday.']],
@@ -142,14 +144,14 @@ export default {
     termsTitle: 'Terms | Fresh Fadez Lelystad', termsDesc: 'The terms for an appointment at Fresh Fadez barbershop in Lelystad: arriving on time, cancelling, rescheduling and contact details.',
     termsLede: 'These terms apply to every appointment at Fresh Fadez. You agree to them when you book.',
     privacyTitle: 'Privacy policy | Fresh Fadez Lelystad', privacyDesc: 'Which details Fresh Fadez barbershop in Lelystad uses when you book an appointment online, what for, and what your rights are.',
-    updated: 'Last updated: 20 December 2026',
+    updated: 'Last updated: 31 December 2026',
     privacyBody: `<p class="lede">When you book online, we need a few details from you. Here you can read which ones, what for and what your rights are.</p>
 <h2>Who is responsible?</h2><p>{legal}, {street}, {postcode} {city}, the Netherlands. Questions about your data? Email <a href="mailto:{email}">{email}</a> or call <a href="tel:{phone}">{phoneLabel}</a>.</p>
 <h2>Which details do we use?</h2><ul><li>Your first and last name, email address and phone number</li><li>The service, date and time you choose</li><li>Anything you write in the notes</li><li>When you agreed to the terms</li><li>If you pay a booking fee: the amount and whether the payment went through</li></ul><p>Please don’t put medical or other sensitive information in the notes.</p>
 <h2>What for, and on what basis?</h2><p>We use your details to plan and carry out your appointment, and to contact you if something changes. That is necessary for the agreement you make with us. We keep payment records because tax law requires it. We protect the booking system against abuse, which is our legitimate interest. We don’t use your details for advertising.</p>
-<h2>Who sees your details?</h2><p>The barber who manages your appointment. We also work with companies that provide the technology: Render for the website and booking system, MongoDB for the database, Mollie for online payments, and Google Analytics for visitor statistics if you agree to it. Branch builds and maintains the website. Render, MongoDB and Google are American companies, so your data may be processed outside the EU. We never sell your data.</p><p>If you book another barber in the shop through Salonized, Salonized’s own privacy policy applies there too.</p>
+<h2>Who sees your details?</h2><p>The barber who manages your appointment. We also work with companies that provide the technology: Render for the website and booking system, MongoDB for the database, Mollie for online payments, and Google Analytics for visitor statistics if you agree to it. Branch builds and maintains the website and sends the emails about your appointment through Google’s Gmail. Render, MongoDB and Google are American companies, so your data may be processed outside the EU. We never sell your data.</p><p>If you book another barber in the shop through Calendly, Calendly’s own privacy policy applies there too.</p>
 <h2>How long do we keep them?</h2><p>No longer than needed for your appointment and any contact about it. Records that belong to our accounts are kept for 7 years, because the Dutch tax authority requires it.</p>
-<h2>Cookies and statistics</h2><p>Only if you click Accept in the cookie notice do we use Google Analytics to see how visitors use the website, for example which pages they view and whether they open the booking button. Google places cookies for this (_ga), which stay for up to 2 years. Google signals and ad personalisation are off, and what you enter when booking is never sent to Google. Google may process data in the United States; Google participates in the EU-US Data Privacy Framework. If you click Decline, we place nothing. You can change your choice at any time via Cookie settings at the bottom of the page. During a payment, your browser only remembers which appointment it belongs to, until you’re done or close the tab.</p>
+<h2>Cookies and statistics</h2><p>Only if you click Accept in the cookie notice do we use Google Analytics to see how visitors use the website, for example which pages they view and whether they open the booking button. Google places cookies for this (_ga), which stay for up to 2 years. Google signals and ad personalisation are off, and what you enter when booking is never sent to Google Analytics. Google may process data in the United States; Google participates in the EU-US Data Privacy Framework. If you click Decline, we place nothing. You can change your choice at any time via Cookie settings at the bottom of the page. During a payment, or when you book again after cancelling, your browser only remembers which appointment it belongs to, until you’re done or close the tab.</p>
 <h2>Your rights</h2><p>You can see, correct, delete or take your data with you. You can also object, or ask us to limit how we use it. Send an email and we’ll reply within a month. If we can’t work it out together, you can complain to the Dutch data protection authority, <a href="https://www.autoriteitpersoonsgegevens.nl/en" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>`,
   },
 };

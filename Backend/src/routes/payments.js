@@ -3,13 +3,15 @@ import mongoose from 'mongoose';
 import Booking from '../models/Booking.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import { ApiError } from '../middleware/errors.js';
+import { mailEnabled } from '../lib/mail.js';
 import { bookingFee, openCheckoutUrl, paymentsEnabled, syncPayment } from '../lib/mollie.js';
 
 const router = Router();
 
 // Tells the website whether booking asks for the reservation fee, and how much it is.
 router.get('/config', (req, res) => {
-  res.json({ enabled: paymentsEnabled(), fee: bookingFee() });
+  // `emails`: the customer gets a confirmation by email, with a link to cancel.
+  res.json({ enabled: paymentsEnabled(), fee: bookingFee(), ...(mailEnabled() && { emails: true }) });
 });
 
 // Mollie posts `id=tr_…` whenever a payment changes. Only the id is trusted; the status is
