@@ -27,6 +27,12 @@ services:
         value: https://freshfadezstudios.nl
       - key: API_PUBLIC_URL
         value: https://freshfadez-api.onrender.com
+      # Emails (confirmation with cancel link, cancellations) go out through Branch's server.
+      - key: MAIL_URL
+        value: https://www.branch.nu/api/mail/freshfadez
+      # Where the shop gets its cancellations.
+      - key: SHOP_EMAIL
+        value: barbersaph@hotmail.com
       # Secrets: Render asks for these when the Blueprint is created; they never go in git.
       - key: MONGODB_URI
         sync: false
@@ -34,6 +40,9 @@ services:
         sync: false
       # test_… while trying it out, live_… to take real payments. Leave empty to book without paying.
       - key: MOLLIE_API_KEY
+        sync: false
+      # The same secret as FRESHFADEZ_MAIL_KEY on Branch's server. Leave empty to switch emails off.
+      - key: MAIL_KEY
         sync: false
       # Wipe customer details this many days after the appointment (30 or more). Leave empty to keep them.
       - key: DATA_RETENTION_DAYS

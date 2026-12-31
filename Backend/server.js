@@ -3,7 +3,9 @@ import { createApp } from './src/app.js';
 import { connectDB } from './src/config/db.js';
 import Booking from './src/models/Booking.js';
 import { backfillBookingSlots } from './src/lib/slots.js';
-import { syncOpenPayments } from './src/lib/mollie.js';
+import { refundDue, syncOpenPayments } from './src/lib/mollie.js';
+import { mailEnabled } from './src/lib/mail.js';
+import { deliverDueMails } from './src/lib/notify.js';
 import { eraseOldCustomerDetails, retentionDays } from './src/lib/privacy.js';
 
 const PORT = process.env.PORT || 4000;
@@ -35,6 +37,11 @@ async function main() {
   const checkPayments = () => syncOpenPayments().catch((err) => console.error('Checking open payments failed', err));
   checkPayments();
   setInterval(checkPayments, 10 * 60 * 1000).unref();
+
+  if (!mailEnabled()) console.warn('Emails are off: set MAIL_URL, MAIL_KEY, SHOP_EMAIL and FRONTEND_URL.');
+  const catchUp = () => refundDue().then(() => deliverDueMails()).catch((err) => console.error('Catching up on refunds and emails failed', err));
+  catchUp();
+  setInterval(catchUp, 10 * 60 * 1000).unref();
 
   const app = createApp();
   app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));

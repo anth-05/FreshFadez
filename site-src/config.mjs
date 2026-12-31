@@ -11,8 +11,11 @@ export default {
   street: 'De Waag 8',
   postcode: '8232 DG',
   city: 'Lelystad',
-  // Second barber. With a link he gets a booking link; with a photo in Frontend/images he gets a picture.
-  jonevan: { salonized: '', photo: '' },
+  // The other barbers in the shop, each with their own Calendly. photo: a portrait (4:5, 720x900 webp) in Frontend/images; without one the logo shows.
+  barbers: [
+    { name: 'Jonevan', booking: 'https://calendly.com/jonevanmartina/30min', photo: '' },
+    { name: 'Zahir', booking: 'https://calendly.com/zarracutzz/30-min', photo: '' },
+  ],
   // Keep these the same as Backend/src/scripts/seed.js. The page refreshes them from the booking system.
   services: [
     { id: 'knippen-baard', category: 'knippen', duration: 60, price: 25 },
@@ -26,5 +29,5 @@ export default {
     { days: ['Friday'], nl: 'Vr', en: 'Fri', open: '11:00', close: '20:00' },
     { days: ['Saturday'], nl: 'Za', en: 'Sat', open: '10:00', close: '14:00' },
   ],
-  updated: '2026-12-20',
+  updated: '2026-12-31',
 };

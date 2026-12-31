@@ -24,7 +24,7 @@
       yesterday:'Gisteren', count_one:'1 afspraak', count_many:'{n} afspraken',
       today:'Vandaag', tomorrow:'Morgen', min:'min', in_progress:'Nu bezig',
       move:'Verplaatsen', cancel:'Annuleren',
-      moved_from:'Verplaatst van {when}', cancelled_on:'Geannuleerd op {when}',
+      moved_from:'Verplaatst van {when}', cancelled_on:'Geannuleerd op {when}', by_customer:'door de klant', by_customer_late:'door de klant, binnen 24 uur', fee_done:'Reserveringskosten teruggestort', fee_processing:'Reserveringskosten worden teruggestort', fee_pending:'Reserveringskosten: klant kan ze nog gebruiken, daarna automatisch terug', fee_used:'Reserveringskosten gebruikt voor een nieuwe afspraak', fee_failed:'Terugstorten reserveringskosten niet gelukt, doe dit zelf in Mollie',
       cancel_h:'Afspraak annuleren?', tell_customer:'De klant krijgt geen automatisch bericht. Bel of app zelf even.', refund_fee:'De reserveringskosten (€{fee}) zijn betaald. Terugbetalen doe je in Mollie.', cancel_p:'Het tijdstip komt weer vrij voor andere klanten. Dit kan niet ongedaan worden gemaakt.',
       keep:'Behouden', cancel_confirm:'Ja, annuleren', cancelling:'Annuleren…', cancelled_toast:'Afspraak geannuleerd',
       move_h:'Afspraak verplaatsen', move_date:'Nieuwe datum', close:'Sluiten', move_confirm:'Verplaatsen', moving:'Verplaatsen…',
@@ -72,7 +72,7 @@
       yesterday:'Yesterday', count_one:'1 appointment', count_many:'{n} appointments',
       today:'Today', tomorrow:'Tomorrow', min:'min', in_progress:'In progress',
       move:'Reschedule', cancel:'Cancel',
-      moved_from:'Moved from {when}', cancelled_on:'Cancelled on {when}',
+      moved_from:'Moved from {when}', cancelled_on:'Cancelled on {when}', by_customer:'by the customer', by_customer_late:'by the customer, within 24 hours', fee_done:'Booking fee refunded', fee_processing:'Booking fee is being refunded', fee_pending:'Booking fee: customer can still use it, then refunded automatically', fee_used:'Booking fee used for a new appointment', fee_failed:'Booking fee refund failed, please do it in Mollie',
       cancel_h:'Cancel appointment?', tell_customer:'The customer doesn’t get an automatic message. Call or text them yourself.', refund_fee:'The booking fee (€{fee}) was paid. You can refund it in Mollie.', cancel_p:'The time slot opens up for other customers again. This can’t be undone.',
       keep:'Keep', cancel_confirm:'Yes, cancel', cancelling:'Cancelling…', cancelled_toast:'Appointment cancelled',
       move_h:'Reschedule appointment', move_date:'New date', close:'Close', move_confirm:'Reschedule', moving:'Rescheduling…',
@@ -362,7 +362,8 @@
       var history = [];
       if (b.erasedAt) history.push(t('erased_on', { when: new Date(b.erasedAt).toLocaleDateString(locale(), { dateStyle:'medium' }) }));
       if (moved) history.push(t('moved_from', { when: fmtWhen(b.rescheduledFrom.date, b.rescheduledFrom.time) }));
-      if (b.status === 'cancelled' && b.cancelledAt) history.push(t('cancelled_on', { when: new Date(b.cancelledAt).toLocaleString(locale(), { dateStyle:'medium', timeStyle:'short' }) }));
+      if (b.status === 'cancelled' && b.cancelledAt) history.push(t('cancelled_on', { when: new Date(b.cancelledAt).toLocaleString(locale(), { dateStyle:'medium', timeStyle:'short' }) }) + (b.cancelledBy === 'customer' ? ' ' + t(b.cancelledLate ? 'by_customer_late' : 'by_customer') : ''));
+      if (b.status === 'cancelled' && b.refund) history.push(t('fee_' + b.refund.status));
       html += '<div class="row">' +
         '<button type="button" class="row-main" aria-expanded="false" aria-controls="d-' + id + '">' +
           '<span class="r-time">' + esc(b.time) + '</span>' +

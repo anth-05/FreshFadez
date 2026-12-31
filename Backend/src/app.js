@@ -8,6 +8,7 @@ import bookingsRouter from './routes/bookings.js';
 import authRouter from './routes/auth.js';
 import barberRouter from './routes/barber.js';
 import paymentsRouter from './routes/payments.js';
+import cancelRouter from './routes/cancel.js';
 import { notFound, errorHandler } from './middleware/errors.js';
 
 export function createApp({ rateLimits = true } = {}) {
@@ -64,6 +65,16 @@ export function createApp({ rateLimits = true } = {}) {
     skip: (req) => !rateLimits || req.path === '/webhook',
   });
 
+  // Opening the cancel link and confirming it.
+  const cancelLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 40,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Too many requests, please try again later' },
+    skip: () => !rateLimits,
+  });
+
   // Plenty for someone working in the portal, too little for pulling out data in bulk.
   const barberLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -79,6 +90,7 @@ export function createApp({ rateLimits = true } = {}) {
   app.use('/api/availability', availabilityRouter);
   app.use('/api/bookings', bookingLimiter, bookingsRouter);
   app.use('/api/payments', paymentLimiter, paymentsRouter);
+  app.use('/api/cancel', cancelLimiter, cancelRouter);
   app.use('/api/auth/login', loginLimiter);
   app.use('/api/auth', authRouter);
   app.use('/api/barber', barberLimiter, barberRouter);

@@ -7,11 +7,11 @@ var d=document,KEY='ff-consent',MAX=180*864e5;
 var en=d.documentElement.lang.slice(0,2)==='en';
 var TXT=en?{
   label:'Cookies',
-  text:'May we use Google Analytics cookies to see how visitors use this website? What you enter when booking is never sent to Google.',
+  text:'May we use Google Analytics cookies to see how visitors use this website? What you enter when booking is never sent to Google Analytics.',
   yes:'Accept',no:'Decline',more:'Privacy',set:'Cookie settings'
 }:{
   label:'Cookies',
-  text:'Mogen we cookies van Google Analytics gebruiken om te zien hoe bezoekers deze website gebruiken? Wat je invult bij het boeken, gaat nooit naar Google.',
+  text:'Mogen we cookies van Google Analytics gebruiken om te zien hoe bezoekers deze website gebruiken? Wat je invult bij het boeken, gaat nooit naar Google Analytics.',
   yes:'Accepteren',no:'Weigeren',more:'Privacy',set:'Cookie-instellingen'
 };
 var on=false,bar=null,memo=null;

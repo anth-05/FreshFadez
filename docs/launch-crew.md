@@ -26,7 +26,7 @@ Google Keyword Planner through Adspirer, 20 December 2026. Average monthly searc
 |---|---|
 | Privacy policy, no cookies or trackers, fonts self-hosted | Green, once the owner confirms the text matches how he works |
 | KVK number, VAT id and registered name on the site ([ACM](https://www.acm.nl/nl/onderwerpen/verkoop-aan-consumenten/verkopen-aan-consumenten/uw-bedrijf-vindbaar-en-aanspreekbaar/)) | **Red** until filled in |
-| Terms promise cancelling through the booking system; that doesn't exist | **Red** until changed or built |
+| Terms promise cancelling through the booking system | Built 31 December 2026: link in the confirmation email. Green once the emails are switched on (`MAIL_KEY`) |
 | Full price charged for a no-show or late cancellation | Amber: have a lawyer check that this is reasonable |
 | 14-day withdrawal right, and the withdrawal button required since 19 June 2026 ([ACM](https://www.acm.nl/nl/node/29267)) | Amber: unsure whether a dated barber appointment is exempt; ask a lawyer |
 | Permission from the people in the haircut photos | Amber: ask the owner |
