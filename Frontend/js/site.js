@@ -16,7 +16,7 @@
   var SERVICES = FF.services.slice();
   var servicesLoaded = true, servicesLoadFailed = false;
   var selected = {};
-  var dateOffset = 0, selectedDate = null, selectedTime = null;
+  var dateOffset = null, selectedDate = null, selectedTime = null;
   var availabilityRequestId = 0;
 
   function spinnerSvg(){
@@ -120,18 +120,40 @@
   }
   function bookingDates(){
     var out = [], start = new Date(shopToday() + 'T12:00:00Z').getTime();
-    for (var i = 0; i < 14; i++) out.push(dateInfo(new Date(start + i * 864e5).toISOString().slice(0, 10)));
+    function iso(i){ return new Date(start + i * 864e5).toISOString().slice(0, 10); }
+    // During a holiday the two weeks count from the first day back (bookableDaysAhead in the backend).
+    var away = 0;
+    while (holidayOn(iso(away))) away++;
+    for (var i = 0; i < away + 14; i++) out.push(dateInfo(iso(i)));
     return out;
+  }
+  function holidayOn(iso){ return (FF.holidays || []).filter(function(h){ return h.from <= iso && iso <= h.to; })[0]; }
+  function isClosed(d){ return d.weekdayIdx === 0 || !!holidayOn(d.iso); }
+  function longDate(iso){ var d = dateInfo(iso); return I18N.dayNamesFull[d.weekdayIdx] + ' ' + d.date + ' ' + d.month.toLowerCase(); }
+  function renderHoliday(dates){
+    var note = document.getElementById('bk-holiday'), h = dates.map(function(d){ return holidayOn(d.iso); }).filter(Boolean)[0];
+    note.hidden = !h;
+    if (!h) return;
+    var back = new Date(h.to + 'T12:00:00Z').getTime(), first;
+    do { back += 864e5; first = new Date(back).toISOString().slice(0, 10); } while (isClosed(dateInfo(first)));
+    note.textContent = t('ui_holiday').replace('{last}', longDate(h.to)).replace('{first}', longDate(first));
   }
 
   function renderDates(){
     var dates = bookingDates();
-    var strip = document.getElementById('bk-date-strip');
+    var strip = document.getElementById('bk-date-strip'), lastOffset = Math.max(0, dates.length - 7);
+    // Opens on the first week with a day that can be booked.
+    if (dateOffset === null){
+      var firstOpen = 0;
+      while (firstOpen < dates.length - 1 && isClosed(dates[firstOpen])) firstOpen++;
+      dateOffset = Math.min(lastOffset, Math.floor(firstOpen / 7) * 7);
+    }
+    dateOffset = Math.max(0, Math.min(lastOffset, dateOffset));
+    renderHoliday(dates);
     strip.innerHTML = dates.slice(dateOffset, dateOffset + 7).map(function(d){
       var active = d.iso === selectedDate;
-      var closed = d.weekdayIdx === 0;
-      if (closed){
-        return '<div class="bk-date-closed"><div class="d1">' + d.day + '</div><div class="d2">' + d.date + '</div><div class="d3">' + d.month + '</div></div>';
+      if (isClosed(d)){
+        return '<div class="bk-date-closed"' + (holidayOn(d.iso) ? ' title="' + t('ui_holiday_short') + '"' : '') + '><div class="d1">' + d.day + '</div><div class="d2">' + d.date + '</div><div class="d3">' + d.month + '</div></div>';
       }
       return '<button type="button" class="bk-date-chip' + (active ? ' on' : '') + '" aria-pressed="' + active + '" data-date="' + d.iso + '"><div class="d1">' + d.day + '</div><div class="d2">' + d.date + '</div><div class="d3">' + d.month + '</div></button>';
     }).join('');
@@ -139,10 +161,10 @@
       btn.addEventListener('click', function(){ pickDate(btn.dataset.date); });
     });
     document.getElementById('bk-date-prev').disabled = dateOffset === 0;
-    document.getElementById('bk-date-next').disabled = dateOffset >= 7;
+    document.getElementById('bk-date-next').disabled = dateOffset >= lastOffset;
     renderTimes();
   }
-  function shiftDate(dir){ dateOffset = Math.max(0, Math.min(7, dateOffset + dir * 7)); renderDates(); }
+  function shiftDate(dir){ dateOffset += dir * 7; renderDates(); }
   function clearTimeError(){ document.getElementById('time-error').classList.remove('show'); }
   function pickDate(iso){ clearTimeError(); selectedDate = iso; selectedTime = null; renderDates(); }
 
@@ -501,7 +523,7 @@
     result = null;
     selected = {};
     selected[slug] = true;
-    selectedTime = null; selectedDate = null; dateOffset = 0;
+    selectedTime = null; selectedDate = null; dateOffset = null;
     renderServices();
     goToBooking(2);
   }
@@ -553,7 +575,7 @@
   function resetBooking(){
     bookingDone = false;
     result = null;
-    selected = {}; dateOffset = 0; selectedDate = null; selectedTime = null;
+    selected = {}; dateOffset = null; selectedDate = null; selectedTime = null;
     ['f-first','f-last','f-email','f-phone','f-notes'].forEach(function(id){
       var el = document.getElementById(id);
       el.value = '';

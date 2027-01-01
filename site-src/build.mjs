@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import C from './config.mjs';
 import P from './pages.mjs';
 import S from './strings.mjs';
+import { HOLIDAYS } from '../Backend/src/config/businessHours.js';
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'Frontend');
 const FILES = { home: { nl: '', en: 'en/' }, work: { nl: 'ons-werk.html', en: 'en/our-work.html' }, prices: { nl: 'prijzen.html', en: 'en/prices.html' }, about: { nl: 'over-ons.html', en: 'en/about.html' }, faq: { nl: 'vragen.html', en: 'en/faq.html' }, contact: { nl: 'contact.html', en: 'en/contact.html' }, terms: { nl: 'voorwaarden.html', en: 'en/terms.html' }, privacy: { nl: 'privacy.html', en: 'en/privacy.html' }, cancel: { nl: 'annuleren.html', en: 'en/cancel.html' } };
@@ -116,6 +117,7 @@ function popup(lang, base) {
       <div class="bk-head">${back(2)}<h2 class="bk-head-title">${s.modal_step2_title}</h2>${close}</div>
       <div class="bk-info-row"><span class="bk-info-mark"><img src="${base}images/ff-logo-white.svg" alt="" width="23" height="17"></span><div><div class="bk-info-name">Fresh Fadez</div><div class="bk-info-sub">${C.street}, ${C.city}</div></div></div>
       <p class="bk-credit" data-credit hidden>${s.pay_credit_note}</p>
+      <p class="bk-credit" id="bk-holiday" hidden></p>
       <div class="bk-date-row">
         <button type="button" class="bk-date-nav" id="bk-date-prev" aria-label="${t.bkWeekPrev}">${icon('chev-l', 16)}</button>
         <div class="bk-date-strip" id="bk-date-strip"></div>
@@ -222,7 +224,7 @@ ${body}
 <button type="button" class="to-top" id="to-top" aria-label="${t.toTop}" tabindex="-1">${icon('up', 20)}</button>
 <div class="mobile-cta" id="mobile-cta"><button type="button" class="btn" id="mobile-cta-btn" tabindex="-1" data-open-booking>${t.cta}</button></div>
 ${footer(lang, base)}
-<script type="application/json" id="ff-data">${json({ lang, base, services: C.services, t: runtime }).replace(/\n\s*/g, '')}</script>
+<script type="application/json" id="ff-data">${json({ lang, base, services: C.services, holidays: HOLIDAYS, t: runtime }).replace(/\n\s*/g, '')}</script>
 <script src="${base}js/site.js" defer></script>
 ${page === 'cancel' ? `<script src="${base}js/cancel.js" defer></script>` : `<script src="${base}js/track.js" defer></script>`}
 <!-- chat-demo (hidden; uncomment to show): <script src="${base}chat-demo.js" defer></script> -->

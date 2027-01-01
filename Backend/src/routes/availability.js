@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import { ApiError } from '../middleware/errors.js';
-import { isClosedOn } from '../config/businessHours.js';
+import { isClosedOn, isHoliday } from '../config/businessHours.js';
 import { isValidDate, onlineLength, slotStatuses } from '../lib/slots.js';
 import { SLOT_MINUTES } from '../config/businessHours.js';
 
@@ -20,7 +20,7 @@ router.get(
       throw new ApiError(400, 'duration must be a whole number of minutes between 1 and 600');
     }
 
-    if (isClosedOn(date)) {
+    if (isClosedOn(date) || isHoliday(date)) {
       return res.json({ date, closed: true, slots: [] });
     }
 

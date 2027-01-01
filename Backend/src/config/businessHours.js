@@ -11,6 +11,11 @@ export const OPENING_HOURS = {
 export const CLOSED_WEEKDAYS = [0, 1, 2, 3, 4, 5, 6].filter((d) => !OPENING_HOURS[d]);
 export const SLOT_MINUTES = 60;
 export const BOOKABLE_DAYS_AHEAD = 14;
+// Days the barber is away, first and last day included. Customers can't book these; the barber still
+// can, from the portal. The website greys them out: run `node site-src/build.mjs` after a change and
+// deploy both. Periods that are over can stay.
+export const HOLIDAYS = [{ from: '2027-01-01', to: '2027-01-17' }];
+
 // The barber can move appointments further out than customers can book.
 export const RESCHEDULE_DAYS_AHEAD = 60;
 export const SHOP_TIMEZONE = 'Europe/Amsterdam';
@@ -25,6 +30,18 @@ export function isClosedOn(dateStr) {
 
 export function hoursOn(dateStr) {
   return OPENING_HOURS[weekdayOf(dateStr)] ?? null;
+}
+
+export function isHoliday(dateStr) {
+  return HOLIDAYS.some((h) => h.from <= dateStr && dateStr <= h.to);
+}
+
+// How many days ahead customers can book. During a holiday the two weeks start counting on the first
+// day back, so there is always something to choose. Keep the same as bookingDates() in site.js.
+export function bookableDaysAhead(today = nowInShop().date) {
+  let away = 0;
+  while (isHoliday(addDays(today, away))) away++;
+  return away + BOOKABLE_DAYS_AHEAD;
 }
 
 // Whole-hour start times customers can book on a weekday: every hour from opening until the

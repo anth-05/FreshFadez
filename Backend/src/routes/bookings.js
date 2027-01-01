@@ -4,7 +4,7 @@ import Booking from '../models/Booking.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import { ApiError } from '../middleware/errors.js';
 import { adminAuth } from '../middleware/adminAuth.js';
-import { BOOKABLE_DAYS_AHEAD } from '../config/businessHours.js';
+import { bookableDaysAhead } from '../config/businessHours.js';
 import { createBooking, parseCustomer } from '../lib/newBooking.js';
 import { mailEnabled } from '../lib/mail.js';
 import { deliverMails } from '../lib/notify.js';
@@ -105,7 +105,7 @@ router.post(
         serviceSlugs,
         date,
         time,
-        maxDaysAhead: BOOKABLE_DAYS_AHEAD,
+        maxDaysAhead: bookableDaysAhead(),
         extra: {
           policyAcceptedAt: new Date(),
           lang: req.body.lang === 'en' ? 'en' : 'nl',
