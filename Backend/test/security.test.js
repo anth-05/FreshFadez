@@ -144,6 +144,8 @@ test('the answer after booking does not repeat the customer details', async () =
   const { default: Block } = await import('../src/models/Block.js');
   mock.method(Block, 'find', () => chain([]));
   mock.method(Booking, 'create', async (doc) => new Booking(doc));
+  const { HOLIDAYS } = await import('../src/config/businessHours.js');
+  HOLIDAYS.length = 0; // the real ones may cover the day booked here
   const d = new Date(Date.now() + 3 * 864e5);
   if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() + 1);
   const res = await request(app).post('/api/bookings').send({ ...customer, acceptedPolicy: true, serviceSlugs: ['contour'], date: d.toISOString().slice(0, 10), time: '12:00' });

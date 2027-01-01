@@ -1,7 +1,7 @@
 import Block from '../models/Block.js';
 import Booking from '../models/Booking.js';
 import { ApiError } from '../middleware/errors.js';
-import { SLOT_MINUTES, isClosedOn, hoursOn, timeSlotsOn, nowInShop, addDays, addMinutes } from '../config/businessHours.js';
+import { SLOT_MINUTES, isClosedOn, isHoliday, hoursOn, timeSlotsOn, nowInShop, addDays, addMinutes } from '../config/businessHours.js';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const STAMP_RE = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})$/;
@@ -170,6 +170,7 @@ export async function assertSlotOpen(date, time, { maxDaysAhead, length, quarter
     throw new ApiError(400, `date must be within ${maxDaysAhead} days`);
   }
   if (isClosedOn(date)) throw new ApiError(400, 'Selected date is closed');
+  if (!quarters && isHoliday(date)) throw new ApiError(409, 'The barber is away on that date, please pick another one');
   if (hasStarted(date, time, now)) throw new ApiError(409, 'That time has already passed, please pick another one');
   if (!quarters && !endsByClosing(date, time, length)) {
     throw new ApiError(409, 'That appointment would run past closing time, please pick an earlier one');
