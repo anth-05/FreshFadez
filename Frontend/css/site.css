@@ -568,3 +568,4 @@ button,.btn,.nav-cta,.menu-btn,.to-top{user-select:none;-webkit-user-select:none
 .cancel .btn[disabled]{opacity:.6;cursor:default}
 @media (max-width:760px){.cancel .btn{width:100%}}
 .bk-credit{margin:14px 20px 8px;padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--white);font-size:15px;line-height:1.45}
+.team-line li:has(img)+li{margin-top:14px}
