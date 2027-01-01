@@ -13,8 +13,8 @@ export default {
   city: 'Lelystad',
   // The other barbers in the shop, each with their own Calendly. photo: a portrait (4:5, 720x900 webp) in Frontend/images; without one the logo shows.
   barbers: [
-    { name: 'Jonevan', booking: 'https://calendly.com/jonevanmartina/30min', photo: '' },
-    { name: 'Zahir', booking: 'https://calendly.com/zarracutzz/30-min', photo: '' },
+    { name: 'Jonevan', booking: 'https://calendly.com/jonevanmartina/30min', photo: 'barber-jonevan.webp' },
+    { name: 'Zahir', booking: 'https://calendly.com/zarracutzz/30-min', photo: 'barber-zahir.webp' },
   ],
   // Keep these the same as Backend/src/scripts/seed.js. The page refreshes them from the booking system.
   services: [
